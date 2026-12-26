@@ -13,7 +13,9 @@
 <!-- /github-readme-svg -->
 </p>
 
-An agent skill that draws the figures of a GitHub README as SVG. Titles, headings, diagrams and animated illustrations are drawn for each screen width, in light and dark, and checked on a real GitHub page as the work goes on.
+An agent skill that makes the figures for a GitHub README as SVG.
+
+Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page.
 
 ```sh
 npx skills add Soki0909/github-readme-svg
@@ -25,14 +27,17 @@ npx skills add Soki0909/github-readme-svg
 <!-- /github-readme-svg -->
 </p>
 
-The author's profile README as GitHub shows it. When the screen width changes, it switches to the figures drawn for that width.
+This is the author's profile README, as GitHub shows it. When the screen width changes, it switches to the figures drawn for that width.
 
 <p>
 <!-- github-readme-svg:toc-usage -->
 <a href="#usage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-usage-narrow-dark.svg"><img src="assets/readme/toc-usage-narrow-light.svg" width="49%" align="absbottom" alt="Usage"></picture></a>
 <!-- /github-readme-svg -->
+<!-- github-readme-svg:toc-can -->
+<a href="#can"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-can-narrow-dark.svg"><img src="assets/readme/toc-can-narrow-light.svg" width="49%" align="absbottom" alt="What it does"></picture></a>
+<!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-problems -->
-<a href="#problems"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-problems-narrow-dark.svg"><img src="assets/readme/toc-problems-narrow-light.svg" width="49%" align="absbottom" alt="Clear figures"></picture></a>
+<a href="#problems"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-problems-narrow-dark.svg"><img src="assets/readme/toc-problems-narrow-light.svg" width="49%" align="absbottom" alt="Problems"></picture></a>
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-flow -->
 <a href="#flow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-flow-narrow-dark.svg"><img src="assets/readme/toc-flow-narrow-light.svg" width="49%" align="absbottom" alt="How it works"></picture></a>
@@ -40,14 +45,11 @@ The author's profile README as GitHub shows it. When the screen width changes, i
 <!-- github-readme-svg:toc-design -->
 <a href="#design"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-design-narrow-dark.svg"><img src="assets/readme/toc-design-narrow-light.svg" width="49%" align="absbottom" alt="Design, text"></picture></a>
 <!-- /github-readme-svg -->
-<!-- github-readme-svg:toc-github -->
-<a href="#github"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-github-narrow-dark.svg"><img src="assets/readme/toc-github-narrow-light.svg" width="49%" align="absbottom" alt="What works"></picture></a>
-<!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-needs -->
 <a href="#needs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-needs-narrow-dark.svg"><img src="assets/readme/toc-needs-narrow-light.svg" width="49%" align="absbottom" alt="Requirements"></picture></a>
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-elsewhere -->
-<a href="#elsewhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-elsewhere-narrow-dark.svg"><img src="assets/readme/toc-elsewhere-narrow-light.svg" width="49%" align="absbottom" alt="Other tools"></picture></a>
+<a href="#elsewhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-elsewhere-narrow-dark.svg"><img src="assets/readme/toc-elsewhere-narrow-light.svg" width="49%" align="absbottom" alt="Other ways"></picture></a>
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-license -->
 <a href="#license"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-license-narrow-dark.svg"><img src="assets/readme/toc-license-narrow-light.svg" width="49%" align="absbottom" alt="License"></picture></a>
@@ -63,8 +65,8 @@ The author's profile README as GitHub shows it. When the screen width changes, i
 Once the skill is installed, ask your agent like this.
 
 <p>
-<!-- github-readme-svg:usage -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/usage-narrow-dark.svg"><img src="assets/readme/usage-narrow-light.svg" width="100%" align="absbottom" alt="Examples of what you can ask for: 1. A whole README, 2. A flow diagram, 3. A profile, 4. Clear in dark mode"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/usage-compact-dark.svg"><img src="assets/readme/usage-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/usage-mid-dark.svg"><img src="assets/readme/usage-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/usage-dark.svg"><img src="assets/readme/usage-light.svg" align="absbottom" alt=""></picture>
+<!-- github-readme-svg:use-1 -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-1-narrow-dark.svg"><img src="assets/readme/use-1-narrow-light.svg" width="100%" align="absbottom" alt="Design a whole README: Makes everything together, from the title to headings, figures and buttons."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-1-compact-dark.svg"><img src="assets/readme/use-1-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-1-mid-dark.svg"><img src="assets/readme/use-1-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-1-dark.svg"><img src="assets/readme/use-1-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -72,31 +74,91 @@ Once the skill is installed, ask your agent like this.
 Make this README look like a landing page
 ```
 
+<p>
+<!-- github-readme-svg:use-2 -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-narrow-dark.svg"><img src="assets/readme/use-2-narrow-light.svg" width="100%" align="absbottom" alt="Turn a process into a figure: Puts a flow that is explained in text into one figure."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-compact-dark.svg"><img src="assets/readme/use-2-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-mid-dark.svg"><img src="assets/readme/use-2-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-dark.svg"><img src="assets/readme/use-2-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</p>
+
 ```text
 Turn the processing flow into a figure for the README. It should be readable on phones too
 ```
+
+<p>
+<!-- github-readme-svg:use-3 -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-3-narrow-dark.svg"><img src="assets/readme/use-3-narrow-light.svg" width="100%" align="absbottom" alt="Rebuild a profile: Carries the colours and feel of your portfolio site over to the README."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-3-compact-dark.svg"><img src="assets/readme/use-3-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-3-mid-dark.svg"><img src="assets/readme/use-3-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-3-dark.svg"><img src="assets/readme/use-3-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</p>
 
 ```text
 Redesign my profile README to match my portfolio site
 ```
 
+<p>
+<!-- github-readme-svg:use-4 -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-4-narrow-dark.svg"><img src="assets/readme/use-4-narrow-light.svg" width="100%" align="absbottom" alt="Repair existing figures: Redraws figures that are hard to read on phones or in dark mode."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-4-compact-dark.svg"><img src="assets/readme/use-4-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-4-mid-dark.svg"><img src="assets/readme/use-4-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-4-dark.svg"><img src="assets/readme/use-4-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</p>
+
 ```text
-Make the README figures easy to read on phones in dark mode
+The README figures are unreadable on phones in dark mode. Fix them
 ```
 
-You can ask for a single figure or for the whole README.
+You can ask for a single figure or for a whole README.
 
-<h2><a id="problems"></a>
-<!-- github-readme-svg:h-problems -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-narrow-dark.svg"><img src="assets/readme/h-problems-narrow-light.svg" width="100%" align="absbottom" alt="How it keeps figures clear"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-compact-dark.svg"><img src="assets/readme/h-problems-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-mid-dark.svg"><img src="assets/readme/h-problems-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-dark.svg"><img src="assets/readme/h-problems-light.svg" align="absbottom" alt=""></picture>
+<h2><a id="can"></a>
+<!-- github-readme-svg:h-can -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-can-narrow-dark.svg"><img src="assets/readme/h-can-narrow-light.svg" width="100%" align="absbottom" alt="What it can do"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-can-compact-dark.svg"><img src="assets/readme/h-can-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-can-mid-dark.svg"><img src="assets/readme/h-can-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-can-dark.svg"><img src="assets/readme/h-can-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </h2>
 
+A GitHub README is written in Markdown, which gives you no control over the colour, size or position of text. To add design to a README, you put that part in as an image.
+
+This skill makes those images as SVG. An SVG stays sharp at any size and can be animated. Paragraphs and commands stay in Markdown, so readers can copy commands as before, however many figures you add.
+
+These are the kinds of things it can draw.
+
 <p>
-<!-- github-readme-svg:problems -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-narrow-dark.svg"><img src="assets/readme/problems-narrow-light.svg" width="100%" align="absbottom" alt="1. Text is easy to read on phones: Each figure is drawn for every column width, with text shown at 12.5px or more. 2. Figures are clear in dark mode: Light and dark versions are drawn to suit each background. 3. Every screen gets the right version: &lt;picture&gt; is written in a form that switches correctly on GitHub. 4. Photos and fonts arrive intact: They are embedded in the SVG, so GitHub shows them too. 5. Text fits its box: Figures are tested in several fonts for cut-off and overlapping text. 6. Commands are ready to copy: Commands and code stay in Markdown. Every figure has alt text that says what it shows."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-compact-dark.svg"><img src="assets/readme/problems-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-mid-dark.svg"><img src="assets/readme/problems-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-dark.svg"><img src="assets/readme/problems-light.svg" align="absbottom" alt=""></picture>
+<!-- github-readme-svg:can -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-narrow-dark.svg"><img src="assets/readme/can-narrow-light.svg" width="100%" align="absbottom" alt="Titles: show the name and introduction large. Headings: give each section a picture and colour. Diagrams: show a flow or a structure. Screens: put screenshots in a frame. Tables: make comparisons and links clear. Animation: make figures and characters move."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-compact-dark.svg"><img src="assets/readme/can-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-mid-dark.svg"><img src="assets/readme/can-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-dark.svg"><img src="assets/readme/can-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
+
+<h3><a id="problems"></a>
+<!-- github-readme-svg:h-problems -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-narrow-dark.svg"><img src="assets/readme/h-problems-narrow-light.svg" width="100%" align="absbottom" alt="Common problems, and what the skill does"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-compact-dark.svg"><img src="assets/readme/h-problems-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-mid-dark.svg"><img src="assets/readme/h-problems-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-problems-dark.svg"><img src="assets/readme/h-problems-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</h3>
+
+A single image pasted into a README can break, depending on the reader's screen and settings. These are the usual cases, and what the skill does about each.
+
+<p>
+<!-- github-readme-svg:problems -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-narrow-dark.svg"><img src="assets/readme/problems-narrow-light.svg" width="100%" align="absbottom" alt="1. A figure made for desktops shrinks, and its text is unreadable on phones: Draws the figure for each column width and keeps text at 12.5px or more at all of them. 2. Text and lines disappear into the background in dark mode: Draws light and dark versions separately. 3. &lt;picture&gt; is set up, yet desktops show the phone version: Writes &lt;picture&gt; in a form that GitHub does not rewrite. 4. Photos and fonts that show locally are missing on GitHub: Embeds photos and fonts in the SVG. 5. Text runs out of its box on another machine: Checks for cut-off and overlapping text in several fonts. 6. Commands can no longer be copied once they are drawn: Keeps commands and code in Markdown, and gives each figure alt text with its content."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-compact-dark.svg"><img src="assets/readme/problems-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-mid-dark.svg"><img src="assets/readme/problems-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/problems-dark.svg"><img src="assets/readme/problems-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</p>
+
+<h3><a id="github"></a>
+<!-- github-readme-svg:h-github -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-narrow-dark.svg"><img src="assets/readme/h-github-narrow-light.svg" width="100%" align="absbottom" alt="Working the way GitHub does"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-compact-dark.svg"><img src="assets/readme/h-github-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-mid-dark.svg"><img src="assets/readme/h-github-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-dark.svg"><img src="assets/readme/h-github-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</h3>
+
+GitHub shows an SVG in a README as one image, not as part of the web page. Motion and fonts therefore have to be added in a way that works there. The following have been confirmed on GitHub itself.
+
+<p>
+<!-- github-readme-svg:github -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-narrow-dark.svg"><img src="assets/readme/github-narrow-light.svg" width="100%" align="absbottom" alt="Make a figure move: Write CSS animation inside the SVG (Checked: 2026-11). Point something out: Add animation that plays by itself (hover effects do not work there) (Checked: 2026-12). Use photos and your own fonts: Embed the files in the SVG (Checked: 2026-12). Open and close a section from its heading: Use a &lt;picture&gt; as the heading of &lt;details&gt; (Checked: 2026-12). Put an SVG in a README: Save it as a file and load it as an image (Checked: 2026-12)."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-compact-dark.svg"><img src="assets/readme/github-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-mid-dark.svg"><img src="assets/readme/github-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-dark.svg"><img src="assets/readme/github-light.svg" align="absbottom" alt=""></picture>
+<!-- /github-readme-svg -->
+</p>
+
+<p>
+<!-- github-readme-svg:b-facts -->
+<a href="skills/github-readme-svg/references/github-constraints.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-facts-dark.svg"><img src="assets/readme/b-facts-light.svg" align="absbottom" alt="See all the results"></picture></a>
+<!-- /github-readme-svg -->
+</p>
+
+Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest keeping a text-only version alongside, as this README does.
 
 <h2><a id="flow"></a>
 <!-- github-readme-svg:h-flow -->
@@ -104,17 +166,17 @@ You can ask for a single figure or for the whole README.
 <!-- /github-readme-svg -->
 </h2>
 
+When you make a request, the agent works in this order.
+
 <p>
 <!-- github-readme-svg:flow -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/flow-narrow-dark.svg"><img src="assets/readme/flow-narrow-light.svg" width="100%" align="absbottom" alt="1. Read: the text, code and screens. 2. Discuss: how much to draw. 3. Set a direction: from drafts on one image. 4. Draw: every width, both themes. 5. Check: on a GitHub page. 6. Refine: whatever needs it. Steps 4 to 6 repeat until it all looks right."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/flow-compact-dark.svg"><img src="assets/readme/flow-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/flow-mid-dark.svg"><img src="assets/readme/flow-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/flow-dark.svg"><img src="assets/readme/flow-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
 
-Along the way, the agent asks you about two things.
+Along the way, it checks two things with you.
 
-1. **How much to draw.** Choose one of the four levels below. Paragraphs and commands stay in Markdown at every level.
-
-2. **The design direction.** You can look over drafts for desktop and phone, light and dark, on one image.
+**How much to draw.** You choose one of four levels. Paragraphs and commands stay in Markdown at every level.
 
 <p>
 <!-- github-readme-svg:levels -->
@@ -122,45 +184,25 @@ Along the way, the agent asks you about two things.
 <!-- /github-readme-svg -->
 </p>
 
+**What it should look like.** Before drawing everything, the agent shows you drafts on one image. You see how they look on desktop and phone, in light and dark, before it goes on to the rest.
+
 <p>
 <!-- github-readme-svg:direction -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-narrow-dark.svg"><img src="assets/readme/direction-narrow-light.svg" width="100%" align="absbottom" alt="An example of the image used to settle on a direction: the sample README for desktop and phone, in light and dark, side by side."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-compact-dark.svg"><img src="assets/readme/direction-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-mid-dark.svg"><img src="assets/readme/direction-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-dark.svg"><img src="assets/readme/direction-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
 
-Once the direction is settled, the agent draws the remaining figures. It takes screenshots of them on a GitHub page and refines them until everything looks right.
-
 <h2><a id="design"></a>
 <!-- github-readme-svg:h-design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-narrow-dark.svg"><img src="assets/readme/h-design-narrow-light.svg" width="100%" align="absbottom" alt="Design and text"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-compact-dark.svg"><img src="assets/readme/h-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-mid-dark.svg"><img src="assets/readme/h-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-dark.svg"><img src="assets/readme/h-design-light.svg" align="absbottom" alt=""></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-narrow-dark.svg"><img src="assets/readme/h-design-narrow-light.svg" width="100%" align="absbottom" alt="It keeps your design and your text"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-compact-dark.svg"><img src="assets/readme/h-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-mid-dark.svg"><img src="assets/readme/h-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-dark.svg"><img src="assets/readme/h-design-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </h2>
 
-This skill takes care of showing figures correctly on GitHub. The design is yours to choose, to suit what you are making.
+This skill does not make up a design or text of its own. It turns the text you already have into figures, in keeping with your product.
 
 <p>
 <!-- github-readme-svg:design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-narrow-dark.svg"><img src="assets/readme/design-narrow-light.svg" width="100%" align="absbottom" alt="Design: Comes from your request, the repository's DESIGN.md, or the product's screens and logo. If you have a design skill installed, the agent uses that too. When there is little to go on, it suggests options and talks them over with you. Text: Figures are drawn from finished text. When more content would help, the agent tells you before drawing and asks who will write it."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-compact-dark.svg"><img src="assets/readme/design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-mid-dark.svg"><img src="assets/readme/design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-dark.svg"><img src="assets/readme/design-light.svg" align="absbottom" alt=""></picture>
-<!-- /github-readme-svg -->
-</p>
-
-<h2><a id="github"></a>
-<!-- github-readme-svg:h-github -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-narrow-dark.svg"><img src="assets/readme/h-github-narrow-light.svg" width="100%" align="absbottom" alt="What you can do in a GitHub README"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-compact-dark.svg"><img src="assets/readme/h-github-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-mid-dark.svg"><img src="assets/readme/h-github-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-github-dark.svg"><img src="assets/readme/h-github-light.svg" align="absbottom" alt=""></picture>
-<!-- /github-readme-svg -->
-</h2>
-
-GitHub shows the SVGs in a README as images. These are ways of working that suit that.
-
-<p>
-<!-- github-readme-svg:github -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-narrow-dark.svg"><img src="assets/readme/github-narrow-light.svg" width="100%" align="absbottom" alt="Make a figure move: Write CSS animation inside the SVG (Checked: 2026-11). Draw attention to something: Use animation that plays by itself, in place of hover (Checked: 2026-12). Use photos and your own fonts: Embed them in the SVG (Checked: 2026-12). Open and close a section from its heading: Combine &lt;details&gt; with &lt;picture&gt; (Checked: 2026-12). Put an SVG in a README: Save it as a file and load it as an image (Checked: 2026-12)."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-compact-dark.svg"><img src="assets/readme/github-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-mid-dark.svg"><img src="assets/readme/github-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-dark.svg"><img src="assets/readme/github-light.svg" align="absbottom" alt=""></picture>
-<!-- /github-readme-svg -->
-</p>
-
-<p>
-<!-- github-readme-svg:b-facts -->
-<a href="skills/github-readme-svg/references/github-constraints.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-facts-dark.svg"><img src="assets/readme/b-facts-light.svg" align="absbottom" alt="See all the results"></picture></a>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-narrow-dark.svg"><img src="assets/readme/design-narrow-light.svg" width="100%" align="absbottom" alt="The design follows your product: Colours and feel come from the product's screens and logo, or the repository's DESIGN.md. When there is nothing to follow, the agent suggests a few options and draws once you have chosen. The text is the text you wrote: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-compact-dark.svg"><img src="assets/readme/design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-mid-dark.svg"><img src="assets/readme/design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-dark.svg"><img src="assets/readme/design-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -172,25 +214,25 @@ GitHub shows the SVGs in a README as images. These are ways of working that suit
 
 <p>
 <!-- github-readme-svg:needs -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-narrow-dark.svg"><img src="assets/readme/needs-narrow-light.svg" width="100%" align="absbottom" alt="An agent that supports Agent Skills: Tested with Claude Code. Node.js 18 or later: Generates and checks the figures. Playwright: Checks that text fits, and takes screenshots. GitHub CLI (gh), logged in: Shows your README on a GitHub page before you push it."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-compact-dark.svg"><img src="assets/readme/needs-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-mid-dark.svg"><img src="assets/readme/needs-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-dark.svg"><img src="assets/readme/needs-light.svg" align="absbottom" alt=""></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-narrow-dark.svg"><img src="assets/readme/needs-narrow-light.svg" width="100%" align="absbottom" alt="An agent that supports Agent Skills: Tested with Claude Code. Node.js 18 or later: Used to make the figures and to check them. Playwright: Used to check for cut-off text and to take screenshots. GitHub CLI (gh), logged in: Used to see your README on a GitHub page before you push it."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-compact-dark.svg"><img src="assets/readme/needs-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-mid-dark.svg"><img src="assets/readme/needs-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/needs-dark.svg"><img src="assets/readme/needs-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
 
-Playwright can be installed in the skill's own folder, so your repository stays as it is.
+Playwright can be installed in the skill's own folder, so nothing is added to the repository you work on.
 
 <h2><a id="elsewhere"></a>
 <!-- github-readme-svg:h-elsewhere -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-narrow-dark.svg"><img src="assets/readme/h-elsewhere-narrow-light.svg" width="100%" align="absbottom" alt="Where other tools fit better"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-compact-dark.svg"><img src="assets/readme/h-elsewhere-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-mid-dark.svg"><img src="assets/readme/h-elsewhere-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-dark.svg"><img src="assets/readme/h-elsewhere-light.svg" align="absbottom" alt=""></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-narrow-dark.svg"><img src="assets/readme/h-elsewhere-narrow-light.svg" width="100%" align="absbottom" alt="Better done another way"></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-compact-dark.svg"><img src="assets/readme/h-elsewhere-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-mid-dark.svg"><img src="assets/readme/h-elsewhere-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-elsewhere-dark.svg"><img src="assets/readme/h-elsewhere-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </h2>
 
+This skill is for making README figures. For the following, we suggest other ways.
+
 <p>
 <!-- github-readme-svg:elsewhere -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-narrow-dark.svg"><img src="assets/readme/elsewhere-narrow-light.svg" width="100%" align="absbottom" alt="Writing the README text: Your usual agent can do this directly. Adding badges: Services such as Shields.io are handy. Figures for a website: HTML and CSS let you match the site."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-compact-dark.svg"><img src="assets/readme/elsewhere-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-mid-dark.svg"><img src="assets/readme/elsewhere-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-dark.svg"><img src="assets/readme/elsewhere-light.svg" align="absbottom" alt=""></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-narrow-dark.svg"><img src="assets/readme/elsewhere-narrow-light.svg" width="100%" align="absbottom" alt="Writing the README text: Ask your agent directly, without the skill. Adding badges: Services such as Shields.io make them for you. Making figures for a website: HTML and CSS can go straight into the site."></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-compact-dark.svg"><img src="assets/readme/elsewhere-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-mid-dark.svg"><img src="assets/readme/elsewhere-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/elsewhere-dark.svg"><img src="assets/readme/elsewhere-light.svg" align="absbottom" alt=""></picture>
 <!-- /github-readme-svg -->
 </p>
-
-Find-in-page, copying and automatic translation work on Markdown text. For a README made mostly of figures, the agent offers to add a text-only version.
 
 <h2><a id="license"></a>
 <!-- github-readme-svg:h-license -->
@@ -198,7 +240,7 @@ Find-in-page, copying and automatic translation work on Markdown text. For a REA
 <!-- /github-readme-svg -->
 </h2>
 
-The figures in this README were made with this skill.
+The figures in this README were made with this skill too.
 
 <p>
 <!-- github-readme-svg:b-mit -->
@@ -212,7 +254,7 @@ The figures in this README were made with this skill.
 <!-- /github-readme-svg -->
 </p>
 
-"sprout" is a made-up sample for this README. The page background and the text keep GitHub's colours; only the design of the figures changes.
+The "sprout" in this README is a made-up sample used for explanation. Its content stays the same; only the design of the figures changes.
 
 <p>
 <!-- github-readme-svg:closing -->

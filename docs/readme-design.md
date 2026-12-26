@@ -13,13 +13,12 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 
 | File | What it holds |
 |---|---|
+| `pages.mjs` | The manuscript. It writes `README.md`, `README.ja.md` and the two text-only versions, so edit it and not those files |
 | `content.mjs` | Every word in the figures, in both languages. The alt texts come from the same data |
 | `looks.mjs` | The sample README "sprout", laid out for a desktop or a phone, in six looks |
 | `marks.mjs` | The section marks |
 | `figures.mjs` | Every figure, as a function of width, theme and language |
 | `breaks.py` | Phrase breaks for the Japanese text (BudouX), saved to `src/breaks.json`. Run it after changing Japanese text |
-
-When the text changes, change `README-text.md` and `README-text.ja.md` too.
 
 ## Concept
 
@@ -27,7 +26,7 @@ When the text changes, change `README-text.md` and `README-text.ja.md` too.
 
 - **Element**: a README page and its parts. The opening shows a sample README turning from text only into five different designs. A desktop and a phone stand side by side, because the same parts are arranged differently for each width.
 - **Page colour**: GitHub decides it, so the sample never changes it: white in light, `#0d1117` in dark, with GitHub's own text colours. Only the pictures (the hero, the steps, the button) take on a look.
-- **Wording**: say what works and how, in whole, everyday sentences. Limits are given as the way to do it.
+- **Wording**: whole, everyday sentences that start from the premise. A figure stands next to the text it belongs to and shows the same thing.
 - **Subject of the sample**: a pot plant. It can be drawn in any style, and seed, sprout, flower makes a figure of steps. "sprout" is made up, and the README says so.
 - **Section marks**: always the same page, with the part that the section is about in its colour.
 - **Explanations**: the same pot plant README goes from hard to read to clear, gains parts level by level, and goes through the six steps.
@@ -51,3 +50,4 @@ When the text changes, change `README-text.md` and `README-text.ja.md` too.
 | 5. Element | `#` as the mark; a README page and its parts | The page. `#` stands for writing Markdown, not for drawing figures for each width and theme. |
 | 6. On GitHub | Every width, both themes, both languages | Section lines removed, as GitHub already draws one under each heading; the contents list set in two columns; buttons given room to wrap; Japanese lines broken between phrases. |
 | 7. Honesty and wording | The finished README | The sample had painted whole pages cream, blue and green, which no README can do; the page now keeps GitHub's colours. Text rewritten in natural, positive sentences: the "problems" and "not for" sections became "How it keeps figures clear" and "Where other tools fit better". |
+| 8. Order and premises | The reworded README | Common problems restored to its first wording. Usage first, then "What it can do", which starts from why a README needs images and holds the problems and the GitHub methods. Each request has its own figure right above it, instead of one numbered figure for four. The steps figure is the model for the other explanations: a picture, a short name, one line. The design section says that nothing is made up. |

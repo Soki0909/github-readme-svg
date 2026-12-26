@@ -5,7 +5,7 @@ js = "import('./content.mjs').then(({C})=>{const o=[];const w=(v)=>typeof v==='s
 strings = json.loads(subprocess.run(["node", "-e", js], cwd=here, capture_output=True, check=True).stdout.decode("utf8"))
 parser = budoux.load_default_japanese_parser()
 # words that must stay in one piece
-GLUE = ["はみ出し", "として", "それぞれ"]
+GLUE = ["はみ出し", "はみ出す", "として", "それぞれ", "見出し"]
 # a comma is always a good place to break, and a tag is never left alone with its particle
 def parts(s):
     out = [q for p in parser.parse(s.replace("<picture> を", "\ue000を")) for q in re.findall(r"[^、]+、?", p.replace("\ue000", "<picture> "))]

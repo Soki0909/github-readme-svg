@@ -96,10 +96,10 @@ export function title(W, d) {
 }
 
 // ---------------------------------------------------------------- headings and the table of contents
-export function head(W, d, l, i) {
-  const g = GH(d), z = W < 400 ? 25 : 30, x = W < 400 ? 90 : 98, ls = wrap(C[l].heads[i], W - x, z, true), lh = z * 1.3;
-  const H = Math.max(74, 16 + ls.length * lh + 8), top = ls.length > 1 ? 14 : 14 + (56 - lh) / 2;
-  return svg(W, H, `${mark(i, d, 0, 14)}${ls.map((s, k) => txt(x, r1(top + lh * (k + 0.5) + z * 0.36), z, esc(s), g.ink, B)).join("")}`);
+export function head(W, d, l, i, small) {
+  const g = GH(d), k = small ? 0.72 : 1, z = small ? (W < 400 ? 20.5 : 23) : W < 400 ? 25 : 30, x = (W < 400 ? 90 : 98) * k, ls = wrap(C[l].heads[i], W - x, z, true), lh = z * 1.3, pad = small ? 8 : 14;
+  const H = Math.max(pad + 60 * k, pad + 2 + ls.length * lh + 8), top = ls.length > 1 ? pad : pad + (56 * k - lh) / 2;
+  return svg(W, H, `<g transform="translate(0 ${pad}) scale(${k})">${mark(i, d, 0, 0)}</g>${ls.map((s, n) => txt(x, r1(top + lh * (n + 0.5) + z * 0.36), z, esc(s), g.ink, B)).join("")}`);
 }
 export function toc(d, l, i) {
   const g = GH(d);
@@ -126,27 +126,41 @@ export function widths(W, d) {
   return svg(W, H, `<path d="M0 ${top - bh - 8}H${W}" stroke="${g.ln}" stroke-width="3"/>${out}`, kf);
 }
 
-// ---------------------------------------------------------------- usage: what each request turns into
-export function usage(W, d, l) {
-  const g = GH(d), n = W >= 555 ? 4 : 2, gap = W < 400 ? 14 : 18, cw = (W - gap * (n - 1)) / n, ph = r1(cw * 0.72), a = ACC[0][d ? 1 : 0], z = size(W).b, id = `u${W}`;
-  const soft = d ? "#1c232d" : "#eef1f4", s = cw / 190;
+// ---------------------------------------------------------------- usage: one figure above each request, showing before and after
+export function use(W, d, l, i) {
+  const g = GH(d), a = ACC[0][d ? 1 : 0], M = g.mu, T = g.ink, { b, t } = size(W), low = W < 400, s = low ? 0.62 : W < 555 ? 0.8 : 0.92, soft = d ? "#1c232d" : "#eef1f4", n = "#0d1117", dim = "#262e39";
+  const phone = (x, on) => `${frame(x, 1, 62, 116, n, d ? "#59636e" : n, 9)}${on ? pot(x + 31, 62, 0.42, a) : pot(x + 31, 62, 0.42, dim).replace(/#3d9a5f|#e0705a|#ffe2a0/g, dim)}${bar(x + 9, 72, 44, 9, on ? "#f0f6fc" : dim)}${bar(x + 9, 88, 44, 5, on ? "#aeb8c4" : dim)}${bar(x + 9, 99, 30, 5, on ? "#aeb8c4" : dim)}`;
   const pic = [
-    () => `<g transform="scale(${r1((cw / 400) * 1000) / 1000})">${page("pop", d, 400, 288, id)}</g>`,
-    () => `<rect width="${cw}" height="${ph}" fill="${g.bg}"/><g transform="scale(${s})">${[0, 1, 2].map((i) => `<rect x="${14 + i * 58}" y="42" width="46" height="50" rx="5" fill="${g.bg}" stroke="${g.mu}" stroke-width="1.6"/>${pot(37 + i * 58, 88, 0.4, a, i)}${i < 2 ? `<path d="M${61.5 + i * 58} 67h9" stroke="${a}" stroke-width="2.6"/>` : ""}`).join("")}${bar(14, 18, 70, 8, g.ink)}${[0, 1, 2].map((i) => bar(18 + i * 58, 104, 38, 5, g.mu)).join("")}</g>`,
-    () => `<rect width="${cw}" height="${ph}" fill="${g.bg}"/><g transform="scale(${s})"><circle cx="38" cy="42" r="23" fill="${soft}" stroke="${a}" stroke-width="2.4"/>${pot(38, 59, 0.34, a)}${bar(74, 26, 74, 10, g.ink)}${bar(74, 45, 96, 5, g.mu)}${bar(74, 56, 66, 5, g.mu)}${[0, 1, 2].map((i) => `<rect x="${14 + i * 56}" y="82" width="50" height="40" rx="4" fill="${[a, soft, g.mu][i]}"/>`).join("")}</g>`,
-    () => `<rect width="${cw}" height="${ph}" fill="#0d1117"/><g transform="scale(${s})"><path d="M95 14v110" stroke="#59636e" stroke-width="1.6" stroke-dasharray="5 5"/>${[0, 1].map((k) => `${bar(14 + k * 96, 24, 40, 9, k ? "#f0f6fc" : "#232b36")}${k ? pot(162, 88, 0.5, a) : pot(66, 88, 0.5, "#232b36").replace(/#3d9a5f|#e0705a|#ffe2a0/g, "#232b36")}${[0, 1].map((i) => bar(14 + k * 96, 100 + i * 12, [66, 46][i], 5, k ? "#aeb8c4" : "#232b36")).join("")}`).join("")}</g>`,
+    () => sheet(1, 12, 0.62, {}, a, g) + arrow(86, 59, a) + `<svg x="118" y="16" width="112" height="86" viewBox="0 0 400 307">${page("pop", d, 400, 307, `v${W}`)}</svg>` + frame(118, 16, 112, 86, "none", M, 4),
+    () => sheet(1, 12, 0.62, {}, a, g) + arrow(86, 59, a) + frame(118, 16, 112, 86, g.bg, M) + [0, 1, 2].map((k) => `<rect x="${125 + k * 35}" y="44" width="27" height="34" rx="3" fill="${soft}"/>${pot(138.5 + k * 35, 75, 0.27, a, k)}${bar(128 + k * 35, 85, 21, 4, M)}${k < 2 ? `<path d="M${153.500 + k * 35} 61h5" stroke="${a}" stroke-width="2.4"/>` : ""}`).join("") + bar(126, 27, 44, 7, T),
+    () => frame(1, 20, 78, 78, g.bg, M) + `<path d="M1.800 33V26a5.200 5.200 0 0 1 5.200 -5.200h66a5.200 5.200 0 0 1 5.200 5.200v7z" fill="${soft}"/>${[0, 1, 2].map((k) => `<circle cx="${9 + k * 7}" cy="27" r="2" fill="${M}"/>`).join("")}<rect x="9" y="40" width="62" height="22" fill="${a}"/>${pot(60, 60, 0.18, g.bg)}${bar(14, 47, 26, 6, g.bg)}${[0, 1, 2].map((k) => `<rect x="${9 + k * 22}" y="68" width="18" height="21" fill="${k === 1 ? a : soft}"/>`).join("")}` + arrow(88, 59, a) + frame(118, 8, 112, 102, g.bg, M) + `<rect x="127" y="17" width="94" height="36" fill="${a}"/>${pot(204, 51, 0.29, g.bg)}${bar(135, 27, 40, 9, g.bg)}${bar(135, 41, 28, 4, g.bg)}${bar(127, 60, 90, 5, M)}${bar(127, 69, 64, 5, M)}${[0, 1, 2].map((k) => `<rect x="${127 + k * 33}" y="81" width="28" height="20" fill="${k === 1 ? a : soft}"/>`).join("")}`,
+    () => phone(8, false) + arrow(94, 59, a) + phone(142, true),
+  ][i]();
+  const tx = 230 * s + (low ? 16 : 24), h = 118 * s, A = block(C[l].usage[i][0], 0, 0, W - tx, t + (low ? 0 : 1), T, true, 1.4), Q = block(C[l].usage[i][1], 0, 0, low ? W : W - tx, b, M);
+  const ty = low ? (h - A.h) / 2 : Math.max(0, (h - A.h - Q.h - 4) / 2);
+  const up = i ? 26 : 0; // a line sets each request apart from the one before
+  return svg(W, up + (low ? h + 8 + Q.h + 2 : Math.max(h, ty + A.h + Q.h + 6) + 2), `${i ? `<path d="M0 1H${W}" stroke="${g.ln}" stroke-width="1.5"/>` : ""}<g transform="translate(0 ${up})"><g transform="scale(${s})">${pic}</g>${block(C[l].usage[i][0], tx, ty, W - tx, t + (low ? 0 : 1), T, true, 1.4).svg}${block(C[l].usage[i][1], low ? 0 : tx, low ? h + 8 : ty + A.h + 4, low ? W : W - tx, b, M).svg}</g>`);
+}
+
+// ---------------------------------------------------------------- what it can draw, set like the steps of "how it works"
+export function can(W, d, l) {
+  const g = GH(d), a = ACC[8][d ? 1 : 0], M = g.mu, T = g.ink, { b, t } = size(W), n = W > 700 ? 6 : W > 400 ? 3 : 2, cw = W / n, soft = d ? "#1c232d" : "#eef1f4";
+  const css = `.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}`;
+  const pic = [ // 84 x 84 each
+    () => frame(1, 14, 82, 58, soft, M) + bar(10, 33, 38, 10, T) + bar(10, 49, 28, 5, M) + pot(66, 71, 0.46, a),
+    () => frame(1, 5, 82, 74, g.bg, M) + [0, 1].map((k) => `<rect x="10" y="${14 + k * 33}" width="13" height="13" rx="3" fill="${a}"/>${bar(28, 17 + k * 33, [42, 34][k], 7, T)}${bar(10, 33 + k * 33, [60, 48][k], 4, M)}`).join(""),
+    () => [0, 1, 2].map((k) => frame(1 + k * 29, 24, 24, 38, g.bg, M, 4) + pot(13 + k * 29, 59, 0.3, a, k) + (k < 2 ? `<path d="M${25.500 + k * 29} 43h4" stroke="${a}" stroke-width="2.6"/>` : "")).join("") + bar(1, 9, 46, 7, T) + [0, 1, 2].map((k) => bar(4 + k * 29, 69, 18, 4, M)).join(""),
+    () => frame(1, 10, 62, 58, g.bg, M) + `<path d="M1.800 23V16a5.200 5.200 0 0 1 5.200 -5.200h50a5.200 5.200 0 0 1 5.200 5.200v7z" fill="${soft}"/>${[0, 1, 2].map((k) => `<circle cx="${9 + k * 7}" cy="17" r="2" fill="${M}"/>`).join("")}${bar(9, 32, 24, 6, T)}${bar(9, 44, 20, 4, M)}` + frame(48, 24, 34, 56, g.bg, T, 6) + pot(65, 62, 0.36, a) + bar(55, 68, 20, 4, M),
+    () => frame(1, 8, 82, 44, g.bg, M) + `<path d="M1.800 21V14a5.200 5.200 0 0 1 5.200 -5.200h70a5.200 5.200 0 0 1 5.200 5.200v7z" fill="${soft}"/><path d="M2 36.500h80M36 21v30" stroke="${M}" stroke-width="1.200"/>${bar(9, 13, 18, 4, T)}${bar(43, 13, 24, 4, T)}${[0, 1].map((k) => bar(9, 27 + k * 15, 18, 4, M) + bar(43, 27 + k * 15, [30, 22][k], 4, M)).join("")}<rect x="1" y="59" width="50" height="20" rx="6" fill="${a}"/>${arrow(17, 69, g.bg, 17, 2.4).replace("m-7 -6l7 6l-7 6", "m-5 -4.500l5 4.500l-5 4.500")}`,
+    () => `<g class="sw">${pot(42, 78, 0.6, a)}</g><path d="M16 14q-9 12 -7 26M68 14q9 12 7 26" fill="none" stroke="${a}" stroke-width="2.8" stroke-linecap="round"/>`,
   ];
-  let out = "", y = 0, defs = `<clipPath id="${id}c"><rect width="${r1(cw)}" height="${ph}" rx="8"/></clipPath>`;
-  for (let r = 0; r < 4; r += n) {
+  let out = "", y = 0;
+  for (let r = 0; r < 6; r += n) {
     let h = 0;
-    for (let k = 0; k < n; k++) {
-      const i = r + k, x = k * (cw + gap), t = block(C[l].usage[i], x + 28, y + ph + 9, cw - 22, z, g.ink, true, 1.4);
-      out += `<g transform="translate(${r1(x)} ${r1(y)})"><g clip-path="url(#${id}c)">${pic[i]()}</g><rect x=".75" y=".75" width="${r1(cw - 1.5)}" height="${r1(ph - 1.5)}" rx="8" fill="none" stroke="${g.ln}" stroke-width="1.5"/></g><circle cx="${r1(x + 11)}" cy="${r1(y + ph + 19.5)}" r="10.5" fill="${a}"/><text x="${r1(x + 11)}" y="${r1(y + ph + 24.5)}" font-size="${tiny(W)}" ${B} text-anchor="middle" fill="${d ? "#0d1117" : "#fff"}">${i + 1}</text>${t.svg}`;
-      h = Math.max(h, ph + 9 + Math.max(t.h, 22));
-    }
-    y += h + 20;
+    for (let k = 0; k < n; k++) { const [p, q] = C[l].can[r + k], x = k * cw + cw / 2, m = cw - 12, A = block(p, x, y + 92, m, t, T, true, 1.35, true), Q = block(q, x, y + 94 + A.h, m, b - (n === 6 ? 0.5 : 0), M, false, 1.42, true); out += `<g transform="translate(${r1(x - 42)} ${r1(y)})">${pic[r + k]()}</g>${A.svg}${Q.svg}`; h = Math.max(h, 94 + A.h + Q.h); }
+    y += h + 22;
   }
-  return svg(W, y - 16, out, "", defs);
+  return svg(W, y - 16, out, css);
 }
 
 // ---------------------------------------------------------------- problems: the sample README breaks and is mended
