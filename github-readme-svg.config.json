@@ -1,0 +1,85 @@
+{
+  "figures": {
+    "title": {
+      "alt": "github-readme-svg",
+      "native": true
+    },
+    "h-before": {
+      "alt": "Every width and theme",
+      "native": true
+    },
+    "h-gives": {
+      "alt": "What GitHub allows",
+      "native": true
+    },
+    "h-rounds": {
+      "alt": "How a session goes",
+      "native": true
+    },
+    "h-fixed": {
+      "alt": "Fixed, and yours",
+      "native": true
+    },
+    "h-install": {
+      "alt": "Install",
+      "native": true
+    },
+    "h-tools": {
+      "alt": "Bundled tools",
+      "native": true
+    },
+    "h-contents": {
+      "alt": "Contents",
+      "native": true
+    },
+    "h-license": {
+      "alt": "License",
+      "native": true
+    },
+    "widths": {
+      "alt": "The author's GitHub profile README as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are redrawn for each width rather than shrunk, and the works switch from two columns to one."
+    },
+    "rounds": {
+      "alt": "1. Read (text, code, screens), 2. Ask (how far to draw), 3. Direction (one image, your go-ahead), 4. Draw (every width, both themes), 5. Check (inside a github.com page), 6. Fix (every fault that was found). Steps 4 to 6 repeat until the README is clean."
+    },
+    "ja-h-before": {
+      "alt": "全部の幅、両方のテーマ",
+      "native": true
+    },
+    "ja-h-gives": {
+      "alt": "GitHub でできること",
+      "native": true
+    },
+    "ja-h-rounds": {
+      "alt": "作業の進み方",
+      "native": true
+    },
+    "ja-h-fixed": {
+      "alt": "決めることと任せること",
+      "native": true
+    },
+    "ja-h-install": {
+      "alt": "導入",
+      "native": true
+    },
+    "ja-h-tools": {
+      "alt": "同梱の道具",
+      "native": true
+    },
+    "ja-h-contents": {
+      "alt": "構成",
+      "native": true
+    },
+    "ja-h-license": {
+      "alt": "ライセンス",
+      "native": true
+    },
+    "ja-widths": {
+      "files": "widths",
+      "alt": "作者の GitHub プロフィールの README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は幅ごとに描き分けてあり、縮めてはいない。作品の欄は2列から1列に変わる。"
+    },
+    "ja-rounds": {
+      "alt": "1. 読む (文章、コード、画面), 2. 聞く (どこまで図にするか), 3. 方向の確認 (一覧画像を見せて許可を取る), 4. 描く (全部の幅と両テーマで), 5. 確かめる (GitHub のページにはめ込んで), 6. 直す (見つけた崩れを全部)。4〜6 をきれいになるまで繰り返す。"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# LF everywhere, so that generated files and the copied hide.svg never differ by line endings only.
+* text=auto eol=lf
