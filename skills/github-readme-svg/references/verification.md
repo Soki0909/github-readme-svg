@@ -163,6 +163,9 @@ a pair should match, unless the jump is meant. Check that the first frame is com
 readable, that nothing overlaps during movement, that landings and loops are seamless, and that
 the reduced-motion state (`preview.mjs --reduced-motion`) shows all content.
 
+Use that option rather than a script of your own: Playwright's `reducedMotion` setting changes the page but does not
+reach inside an SVG shown as an image, so the figure keeps moving there although it is correct.
+
 ## 8. After pushing: `preview.mjs --url`
 
 ```sh
