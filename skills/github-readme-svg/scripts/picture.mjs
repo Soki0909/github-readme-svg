@@ -120,7 +120,9 @@ export function buildFigure(region, opts = {}, file = cfg.readme) {
   const hideSrc = rel(file, cfg.hide);
   const align = fig.align === undefined ? cfg.align : fig.align;
   const alt = (fig.alt ?? "").replace(/"/g, "&quot;");
-  let first = true;
+  // One version carries the alt text, or a screen reader reads it once per version (hidden ones too). It is
+  // the desktop one, so that most readers see it when an image fails to load.
+  let named = false;
   const pic = (g, light, dark, extra) => {
     const hide = complement(g.intervals);
     const conds = [extra, hide.length ? mediaOf(hide) : null].filter(Boolean).join(", ");
@@ -131,8 +133,8 @@ export function buildFigure(region, opts = {}, file = cfg.readme) {
     if (g.width) s += ` width="${g.width}"`;
     if (g.height) s += ` height="${g.height}"`;
     if (align) s += ` align="${align}"`;
-    s += ` alt="${first ? String(alt).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : ""}"></picture>`;
-    first = false;
+    s += ` alt="${!named && g === groups.at(-1) ? String(alt).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : ""}"></picture>`;
+    if (g === groups.at(-1)) named = true;
     if (fig.href) s = `<a href="${fig.href}">${s}</a>`;
     return s;
   };
@@ -229,7 +231,8 @@ function check(file) {
     const line = text.slice(lineStart, lineEnd < 0 ? undefined : lineEnd);
     const inTextHeading = /^\s*(#{1,6}\s|<h[1-6]\b)/i.test(line) && line.replace(/<picture\b[\s\S]*?<\/picture>|<[^>]+>|^\s*#{1,6}/g, "").trim() !== "";
     if (!named.length && !inTextHeading) warns.push(`${where} every version has alt="" (fine for decoration or a slice of a pieced figure; otherwise describe the figure)`);
-    else if (named.length && (g[0].alt === "" || named.length > 1)) warns.push(`${where} put the alt text on the first <picture> only, and alt="" on the rest`);
+    else if (named.length > 1) warns.push(`${where} put the alt text on one version only, and alt="" on the rest: screen readers read the hidden ones too`);
+    else if (named.length && named[0].sources.some((s) => s.zero && s.media && matches(s.media, 1400, false) && matches(s.media, 1400, true))) warns.push(`${where} the alt text is not on the desktop version, so nothing shows there when the image fails to load (picture.mjs rebuild moves it)`);
     if (g.length < 2 && !g[0].sources.some((s) => s.zero)) continue;
     // Exactly one version must show at every width, in both motion settings.
     for (const reduce of [false, true]) {

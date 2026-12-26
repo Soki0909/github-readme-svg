@@ -50,8 +50,8 @@ How to do each one is in the other references.
 
 ## 4. Nothing is lost
 
-- **Every image has alt text that carries its content** (numbers, names, steps), on the first version only,
-  so that screen readers and failed loads still get the information.
+- **Every image has alt text that carries its content** (numbers, names, steps), on the desktop version only,
+  so that a screen reader reads it once (it reads hidden versions too) and a failed load still shows it to most readers.
 - **Copyable things stay text**: commands, code, configuration and version numbers people type. A figure may
   introduce a step; the command itself follows it as text.
 - **Links keep working.** A drawn link is wrapped in its own `<a>` and can be recognised as a link; a drawn

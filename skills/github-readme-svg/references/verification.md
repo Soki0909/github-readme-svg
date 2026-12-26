@@ -42,7 +42,7 @@ At level 4 set `"textLinks": false` in the config. Every link that is still text
 
 Images outside `<picture>` (`<img>`, `![alt](file)`) are checked for a missing file or `alt` as well.
 
-Warnings are worth reading: alt text repeated on every version, or an alt-less group that shows
+Warnings are worth reading: alt text repeated on every version or missing from the desktop one, or an alt-less group that shows
 nothing at some width (fine for slices of a pieced figure).
 
 ## 2. Text size: `text-size.mjs`
@@ -171,7 +171,9 @@ node <skill>/scripts/preview.mjs --url https://github.com/<owner>/<repo>/tree/<b
 The real thing, with GitHub's sanitizer and CDN, opened by a signed-out browser: it needs a
 public repository (the script stops with a message otherwise). For a private repository, open the
 branch page in a browser where the user is signed in, with their consent, and confirm that every
-figure loads in both themes. Images are cached for about 5 minutes, so a just-pushed figure may still
+figure loads in both themes. If they do not load for the user, fetch each file's `download_url` from
+`gh api repos/<owner>/<repo>/contents/<folder>?ref=<branch>`: a 200 with `image/svg+xml` means that the files are
+fine and the fault is in how that page is served. Images are cached for about 5 minutes, so a just-pushed figure may still
 show its old version; wait or check the file's own URL. Use a branch (and a pull request) rather than the default branch while iterating.
 
 ## 9. A real phone
