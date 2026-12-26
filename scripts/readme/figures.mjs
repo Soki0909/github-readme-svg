@@ -132,8 +132,8 @@ export function usage(W, d, l) {
   const soft = d ? "#1c232d" : "#eef1f4", s = cw / 190;
   const pic = [
     () => `<g transform="scale(${r1((cw / 400) * 1000) / 1000})">${page("pop", d, 400, 288, id)}</g>`,
-    () => `<rect width="${cw}" height="${ph}" fill="${g.pa}"/><g transform="scale(${s})">${[0, 1, 2].map((i) => `<rect x="${14 + i * 58}" y="42" width="46" height="50" rx="5" fill="${g.bg}" stroke="${g.mu}" stroke-width="1.6"/>${pot(37 + i * 58, 88, 0.4, a, i)}${i < 2 ? `<path d="M${61.5 + i * 58} 67h9" stroke="${a}" stroke-width="2.6"/>` : ""}`).join("")}${bar(14, 18, 70, 8, g.ink)}${[0, 1, 2].map((i) => bar(18 + i * 58, 104, 38, 5, g.mu)).join("")}</g>`,
-    () => `<rect width="${cw}" height="${ph}" fill="${g.pa}"/><g transform="scale(${s})"><circle cx="38" cy="42" r="23" fill="${soft}" stroke="${a}" stroke-width="2.4"/>${pot(38, 59, 0.34, a)}${bar(74, 26, 74, 10, g.ink)}${bar(74, 45, 96, 5, g.mu)}${bar(74, 56, 66, 5, g.mu)}${[0, 1, 2].map((i) => `<rect x="${14 + i * 56}" y="82" width="50" height="40" rx="4" fill="${[a, soft, g.mu][i]}"/>`).join("")}</g>`,
+    () => `<rect width="${cw}" height="${ph}" fill="${g.bg}"/><g transform="scale(${s})">${[0, 1, 2].map((i) => `<rect x="${14 + i * 58}" y="42" width="46" height="50" rx="5" fill="${g.bg}" stroke="${g.mu}" stroke-width="1.6"/>${pot(37 + i * 58, 88, 0.4, a, i)}${i < 2 ? `<path d="M${61.5 + i * 58} 67h9" stroke="${a}" stroke-width="2.6"/>` : ""}`).join("")}${bar(14, 18, 70, 8, g.ink)}${[0, 1, 2].map((i) => bar(18 + i * 58, 104, 38, 5, g.mu)).join("")}</g>`,
+    () => `<rect width="${cw}" height="${ph}" fill="${g.bg}"/><g transform="scale(${s})"><circle cx="38" cy="42" r="23" fill="${soft}" stroke="${a}" stroke-width="2.4"/>${pot(38, 59, 0.34, a)}${bar(74, 26, 74, 10, g.ink)}${bar(74, 45, 96, 5, g.mu)}${bar(74, 56, 66, 5, g.mu)}${[0, 1, 2].map((i) => `<rect x="${14 + i * 56}" y="82" width="50" height="40" rx="4" fill="${[a, soft, g.mu][i]}"/>`).join("")}</g>`,
     () => `<rect width="${cw}" height="${ph}" fill="#0d1117"/><g transform="scale(${s})"><path d="M95 14v110" stroke="#59636e" stroke-width="1.6" stroke-dasharray="5 5"/>${[0, 1].map((k) => `${bar(14 + k * 96, 24, 40, 9, k ? "#f0f6fc" : "#232b36")}${k ? pot(162, 88, 0.5, a) : pot(66, 88, 0.5, "#232b36").replace(/#3d9a5f|#e0705a|#ffe2a0/g, "#232b36")}${[0, 1].map((i) => bar(14 + k * 96, 100 + i * 12, [66, 46][i], 5, k ? "#aeb8c4" : "#232b36")).join("")}`).join("")}</g>`,
   ];
   let out = "", y = 0, defs = `<clipPath id="${id}c"><rect width="${r1(cw)}" height="${ph}" rx="8"/></clipPath>`;
@@ -176,9 +176,9 @@ export function problems(W, d, l) {
     let h = 0;
     for (let k = 0; k < n; k++) {
       const [p, a] = C[l].bugs[i + k], x = k * (cw + gap), tx = beside ? 230 * s + 16 : x, ty = beside ? y : y + 118 * s + 10, tw = beside ? W - tx : cw;
-      const A = block(p, tx, ty, tw, t, g.ink, true, 1.38), Q = block(a, tx, ty + A.h + 5, tw, b, g.mu);
+      const A = block(p, tx, ty, tw, t, g.ink, true, 1.38), low = W < 400, qy = low ? Math.max(118 * s + 12, A.h + 6) : A.h + 5, Q = block(a, low ? 0 : tx, ty + qy, low ? W : tw, b, g.mu);
       out += `<g transform="translate(${r1(x)} ${r1(beside ? y + 3 : y)}) scale(${r1(s * 1000) / 1000})">${pair(i + k, g, d)}</g>${A.svg}${Q.svg}`;
-      h = Math.max(h, beside ? Math.max(118 * s + 6, A.h + Q.h + 5) : ty - y + A.h + Q.h + 5);
+      h = Math.max(h, beside ? Math.max(118 * s + 6, qy + Q.h) : ty - y + A.h + Q.h + 5);
     }
     y += h + (beside ? 34 : 30);
     if (beside && i < 5) out += `<path d="M0 ${r1(y - 17)}H${W}" stroke="${g.ln}"/>`;
@@ -268,21 +268,20 @@ export function design(W, d, l) {
 
 // ---------------------------------------------------------------- what works on GitHub, each row with a small demonstration
 export function github(W, d, l) {
-  const g = GH(d), a = ACC[4][d ? 1 : 0], { b, t } = size(W), rows = C[l].github, soft = d ? "#1c232d" : "#eef1f4", col = W >= 700, dw = 96, dh = 68, no = d ? "#ff8a75" : "#b3261e";
-  const css = `.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}.op{animation:op 5s step-end infinite}@keyframes op{0%,55%{opacity:1}56%,95%{opacity:0}96%,100%{opacity:1}}.cl{opacity:0;animation:cl 5s step-end infinite}@keyframes cl{0%,55%{opacity:0}56%,95%{opacity:1}96%,100%{opacity:0}}`;
+  const g = GH(d), a = ACC[4][d ? 1 : 0], { b, t } = size(W), rows = C[l].github, soft = d ? "#1c232d" : "#eef1f4", col = W >= 700, dw = 96, dh = 68;
+  const css = `.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}.pu{animation:pu 2.4s ease-in-out infinite}@keyframes pu{0%,100%{opacity:.15}50%{opacity:1}}.op{animation:op 5s step-end infinite}@keyframes op{0%,55%{opacity:1}56%,95%{opacity:0}96%,100%{opacity:1}}.cl{opacity:0;animation:cl 5s step-end infinite}@keyframes cl{0%,55%{opacity:0}56%,95%{opacity:1}96%,100%{opacity:0}}`;
   const demo = [
     () => `<g class="sw">${pot(48, 64, 0.52, a)}</g>`,
-    () => `<rect x="18" y="22" width="56" height="24" rx="12" fill="${soft}" stroke="${g.mu}" stroke-width="1.6"/>${bar(32, 32, 28, 5, g.mu)}<path d="M58 34v20l5 -4.500l4 9l4.500 -2l-4 -8.500h7z" fill="${g.ink}" stroke="${g.bg}" stroke-width="1.4"/>`,
-    () => `<path d="M12 14h34v40h-34z" fill="none" stroke="${g.mu}" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M22 27l14 14m0 -14l-14 14" stroke="${no}" stroke-width="2.6"/><text x="68" y="44" font-size="30" ${B} text-anchor="middle" fill="${g.mu}">A</text><path d="M55 48l26 -28" stroke="${no}" stroke-width="2.6"/>`,
+    () => `<rect class="pu" x="13" y="17" width="66" height="34" rx="17" fill="none" stroke="${a}" stroke-width="3"/><rect x="18" y="22" width="56" height="24" rx="12" fill="${a}"/>${bar(32, 32, 28, 5, g.bg)}`,
+    () => `<rect x="7" y="8" width="82" height="52" rx="4" fill="${g.bg}" stroke="${g.mu}" stroke-width="1.6"/><path d="M14 52v-36h34v36z" fill="${soft}"/>${pot(31, 51, 0.27, a)}<text x="68" y="45" font-size="30" font-family="Georgia,serif" font-style="italic" ${B} text-anchor="middle" fill="${a}">A</text>`,
     () => `<rect x="10" y="9" width="76" height="18" rx="3" fill="${soft}"/>${bar(28, 15.500, 40, 6, g.ink)}<g class="op"><path d="M15 15h9l-4.500 7z" fill="${a}"/>${bar(18, 34, 60, 5, g.mu)}${bar(18, 45, 48, 5, g.mu)}${bar(18, 56, 54, 5, g.mu)}</g><g class="cl motion"><path d="M16 13.500v9l7 -4.500z" fill="${a}"/></g>`,
-    () => `<rect x="12" y="8" width="72" height="52" rx="4" fill="${g.bg}" stroke="${g.mu}" stroke-width="1.6"/>${bar(20, 17, 44, 5, g.mu)}<text class="m" x="48" y="42" font-size="${tiny(W)}" text-anchor="middle" fill="${g.ink}">&lt;svg&gt;</text><path d="M20 37.500h56" stroke="${no}" stroke-width="2.6"/>${bar(20, 49, 32, 5, g.mu)}`,
+    () => `<path d="M6 10h24l9 9v39h-33z" fill="${g.bg}" stroke="${a}" stroke-width="2"/><path d="M30 10v9h9" fill="none" stroke="${a}" stroke-width="2"/>${pot(22, 53, 0.24, a)}${arrow(44, 34, a, 13).replace("m-7 -6l7 6l-7 6", "m-5 -5l5 5l-5 5")}<rect x="62" y="10" width="32" height="48" rx="3" fill="${g.bg}" stroke="${g.mu}" stroke-width="1.6"/>${bar(67, 16, 20, 3, g.mu)}${pot(78, 45, 0.19, a)}${bar(67, 50, 16, 3, g.mu)}`,
   ];
-  const sign = (x, y, ok) => (ok ? `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${a}" stroke-width="3"/>` : `<path d="M${x - 6} ${y - 6}l12 12m0 -12l-12 12" stroke="${no}" stroke-width="3"/>`);
   let y = 0, out = "";
-  if (col) { const X = [dw + 24, 470, W - 74], H = C[l].tried; out += H.map((h, i) => txt(X[i] + (i === 1 ? 26 : 0), 20, 14.5, h, g.mu, B)).join("") + `<path d="M0 32H${W}" stroke="${g.mu}" stroke-width="1.5"/>`; y = 33;
-    rows.forEach(([q, r, w, ok], i) => { const A = block(q, X[0], 0, X[1] - X[0] - 16, t - 1, g.ink, true, 1.4), Q = block(r, 0, 0, X[2] - X[1] - 40, b, g.ink), h = dh + 14, m = y + h / 2; out += `<g transform="translate(0 ${y + 7})">${demo[i]()}</g>` + block(q, X[0], m - A.h / 2, X[1] - X[0] - 16, t - 1, g.ink, true, 1.4).svg + sign(X[1] + 8, m, ok) + block(r, X[1] + 26, m - Q.h / 2, X[2] - X[1] - 40, b, g.ink).svg + txt(X[2], r1(m + 5), 14.5, w, g.mu); y += h; out += `<path d="M0 ${y}H${W}" stroke="${g.ln}"/>`; }); return svg(W, y + 1, out, css); }
+  if (col) { const X = [dw + 24, 410, W - 74], H = C[l].tried; out += H.map((h, i) => txt(X[i], 20, 14.5, h, g.mu, B)).join("") + `<path d="M0 32H${W}" stroke="${g.mu}" stroke-width="1.5"/>`; y = 33;
+    rows.forEach(([q, r, w], i) => { const A = block(q, X[0], 0, X[1] - X[0] - 16, t - 1, g.ink, true, 1.4), Q = block(r, 0, 0, X[2] - X[1] - 20, b, g.ink), h = dh + 14, m = y + h / 2; out += `<g transform="translate(0 ${y + 7})">${demo[i]()}</g>` + block(q, X[0], m - A.h / 2, X[1] - X[0] - 16, t - 1, g.ink, true, 1.4).svg + block(r, X[1], m - Q.h / 2, X[2] - X[1] - 20, b, g.ink).svg + txt(X[2], r1(m + 5), 14.5, w, g.mu); y += h; out += `<path d="M0 ${y}H${W}" stroke="${g.ln}"/>`; }); return svg(W, y + 1, out, css); }
   const tx = dw + 16, tw = W - tx;
-  rows.forEach(([q, r, w, ok], i) => { const A = block(q, tx, y + 12, tw, t - 0.5, g.ink, true, 1.38), Q = block(r, tx + 24, y + 16 + A.h, tw - 24, b, g.ink, false, 1.45), z = b - 0.5, yy = y + 18 + A.h + Q.h, h = Math.max(dh + 16, A.h + Q.h + 18 + z * 1.5 + 12); out += `<g transform="translate(0 ${r1(y + 10)})">${demo[i]()}</g>${A.svg}${sign(tx + 8, r1(y + 16 + A.h + b * 0.75), ok)}${Q.svg}${txt(tx + 24, r1(yy + z), z, `${C[l].tried[2]} ${w}`, g.mu)}`; y += h; if (i < 4) out += `<path d="M0 ${r1(y)}H${W}" stroke="${g.ln}"/>`; });
+  rows.forEach(([q, r, w], i) => { const A = block(q, tx, y + 12, tw, t - 0.5, g.ink, true, 1.38), Q = block(r, tx, y + 14 + A.h, tw, b, g.ink, false, 1.45), z = b - 0.5, yy = y + 18 + A.h + Q.h, h = Math.max(dh + 16, A.h + Q.h + 18 + z * 1.5 + 12); out += `<g transform="translate(0 ${r1(y + 10)})">${demo[i]()}</g>${A.svg}${Q.svg}${txt(tx, r1(yy + z), z, `${C[l].tried[2]} ${w}`, g.mu)}`; y += h; if (i < 4) out += `<path d="M0 ${r1(y)}H${W}" stroke="${g.ln}"/>`; });
   return svg(W, y, out, css);
 }
 
@@ -307,10 +306,10 @@ export function needs(W, d, l) {
   return svg(W, y + 1, out);
 }
 export function notFor(W, d, l) {
-  const g = GH(d), a = ACC[6][d ? 1 : 0], { t } = size(W), n = W < 555 ? 1 : 3, gap = 24, cw = (W - gap * (n - 1)) / n;
+  const g = GH(d), a = ACC[6][d ? 1 : 0], { b, t } = size(W), n = W < 555 ? 1 : 3, gap = 24, cw = (W - gap * (n - 1)) / n;
   let y = 0, out = "", h = 0;
-  C[l].notfor.forEach((s, i) => { const x = n === 1 ? 0 : i * (cw + gap), A = block(s, 0, 0, cw - 72, t - 0.5, g.ink, true, 1.45), H = Math.max(66, A.h + 8); out += `<g transform="translate(${r1(x)} ${r1(y + 5)})">${ICON.notfor[i](g, a)}</g>${block(s, x + 72, y + 33 - Math.min(A.h, 58) / 2, cw - 72, t - 0.5, g.ink, true, 1.45).svg}`; if (n === 1) y += H + 10; h = Math.max(h, 33 - Math.min(A.h, 58) / 2 + A.h + 4, 66); });
-  return svg(W, n === 1 ? y - 4 : h, out);
+  C[l].notfor.forEach(([p, q], i) => { const x = n === 1 ? 0 : i * (cw + gap), tx = n === 1 ? 72 : 0, ty = n === 1 ? y + 6 : 66, A = block(p, x + tx, ty, cw - tx, t, g.ink, true, 1.4), Q = block(q, x + tx, ty + A.h + 2, cw - tx, b, g.mu); out += `<g transform="translate(${r1(x)} ${r1(y + 3)})">${ICON.notfor[i](g, a)}</g>${A.svg}${Q.svg}`; const e = Math.max(66, ty - y + A.h + Q.h + 4); if (n === 1) y += e + 12; h = Math.max(h, e); });
+  return svg(W, n === 1 ? y - 10 : h, out);
 }
 
 // ---------------------------------------------------------------- the last picture: the six looks side by side

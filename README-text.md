@@ -2,17 +2,17 @@
 
 [Version with figures](README.md) | [日本語](README-text.ja.md)
 
-An agent skill that draws the figures of a GitHub README as SVG. It draws titles, headings, diagrams and animated illustrations separately for each screen width and theme, and checks them on a real GitHub page until they are right.
+An agent skill that draws the figures of a GitHub README as SVG. Titles, headings, diagrams and animated illustrations are drawn for each screen width, in light and dark, and checked on a real GitHub page as the work goes on.
 
 ```sh
 npx skills add Soki0909/github-readme-svg
 ```
 
-Figures are not scaled down to fit: each width gets a version drawn for it.
+When the screen width changes, the README switches to the figures drawn for that width.
 
 ## Usage
 
-Once it is installed, ask your agent in your own words.
+Once the skill is installed, ask your agent like this.
 
 ```text
 Make this README look like a landing page
@@ -27,32 +27,32 @@ Redesign my profile README to match my portfolio site
 ```
 
 ```text
-The README figures are unreadable on phones in dark mode. Fix them
+Make the README figures easy to read on phones in dark mode
 ```
 
 You can ask for a single figure or for the whole README.
 
-## Common problems, and what the skill does
+## How it keeps figures clear
 
-| What often happens to README figures | What the skill does |
+| What you get | How |
 |---|---|
-| A figure made for desktops shrinks, and its text is unreadable on phones | Draws the figure for each column width and keeps text at 12.5px or more at all of them |
-| Text and lines disappear into the background in dark mode | Draws light and dark versions separately |
-| `<picture>` is set up, yet desktops show the phone version | Writes `<picture>` in a form that GitHub does not rewrite |
-| Photos and fonts that show locally are missing on GitHub | Embeds photos and fonts in the SVG |
-| Text runs out of its box on another machine | Checks for cut-off and overlapping text in several fonts |
-| Commands can no longer be copied once they are drawn | Keeps commands and code in Markdown, and gives each figure alt text with its content |
+| Text is easy to read on phones | Each figure is drawn for every column width, with text shown at 12.5px or more. |
+| Figures are clear in dark mode | Light and dark versions are drawn to suit each background. |
+| Every screen gets the right version | `<picture>` is written in a form that switches correctly on GitHub. |
+| Photos and fonts arrive intact | They are embedded in the SVG, so GitHub shows them too. |
+| Text fits its box | Figures are tested in several fonts for cut-off and overlapping text. |
+| Commands are ready to copy | Commands and code stay in Markdown. Every figure has alt text that says what it shows. |
 
 ## How it works
 
-1. **Read** the text, code and screens
-2. **Ask** how much to draw
-3. **Direction**, shown on one image
-4. **Draw** for every width and both themes
-5. **Check** inside a GitHub page
-6. **Fix** every fault found, and repeat from 4 until nothing is left to fix
+1. **Read** the text, code and screens.
+2. **Discuss** how much to draw.
+3. **Set a direction** from drafts on one image.
+4. **Draw** for every width, in light and dark.
+5. **Check** the result on a GitHub page.
+6. **Refine** whatever needs it. Steps 4 to 6 repeat until it all looks right.
 
-There are two main things for you to decide.
+Along the way, the agent asks you about two things.
 
 1. **How much to draw.** Choose one of four levels.
 
@@ -63,49 +63,49 @@ There are two main things for you to decide.
    | 3. Headings too | Level 2, plus every heading |
    | 4. Everything | Level 3, plus tables, lists, link buttons and so on. Paragraphs and commands stay in Markdown |
 
-2. **The design direction.** You see drafts for desktop and phone, light and dark, on one image.
+2. **The design direction.** You can look over drafts for desktop and phone, light and dark, on one image.
 
-Once the direction is settled, the agent draws the remaining figures, takes screenshots of them inside a GitHub page and fixes the faults it finds. It repeats this until there is nothing left to fix.
+Once the direction is settled, the agent draws the remaining figures. It takes screenshots of them on a GitHub page and refines them until everything looks right.
 
 ## Design and text
 
-This skill takes care of showing figures correctly on GitHub. It has no house style.
+This skill takes care of showing figures correctly on GitHub. The design is yours to choose, to suit what you are making.
 
-- **Design** comes from your request, the repository's `DESIGN.md`, or the product's screens and logo. If a design skill is installed, the agent refers to it as well. When there is nothing to go on, it suggests options and asks.
-- **Text** has to be written first. When the content is thin, the agent says so before drawing and asks who will write it.
+- **Design**: Comes from your request, the repository's `DESIGN.md`, or the product's screens and logo. If you have a design skill installed, the agent uses that too. When there is little to go on, it suggests options and talks them over with you.
+- **Text**: Figures are drawn from finished text. When more content would help, the agent tells you before drawing and asks who will write it.
 
-## What works in a GitHub README
+## What you can do in a GitHub README
 
-A README loads its SVGs as images, so they do not behave as they would on a web page. These are the main points.
+GitHub shows the SVGs in a README as images. These are ways of working that suit that.
 
-| Tried | Result | Checked |
+| To do this | Do it this way | Checked |
 |---|---|---|
-| CSS animation inside an SVG | Runs | 2026-11 |
-| Hover inside an SVG | No reaction | 2026-12 |
-| External fonts and images inside an SVG | Not loaded | 2026-12 |
-| A drawn heading that opens and closes a section | Works with `<details>` and `<picture>` together | 2026-12 |
-| `<svg>` written directly in the Markdown | Removed | 2026-12 |
+| Make a figure move | Write CSS animation inside the SVG | 2026-11 |
+| Draw attention to something | Use animation that plays by itself, in place of hover | 2026-12 |
+| Use photos and your own fonts | Embed them in the SVG | 2026-12 |
+| Open and close a section from its heading | Combine `<details>` with `<picture>` | 2026-12 |
+| Put an SVG in a README | Save it as a file and load it as an image | 2026-12 |
 
 The other results, and how to check them again, are in [`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md).
 
 ## Requirements
 
-| | Needed for |
+|  | What it is for |
 |---|---|
-| An agent that supports Agent Skills | Tested with Claude Code |
-| Node.js 18 or later | Generating and checking figures |
-| Playwright | Checking for cut-off text and taking screenshots |
-| GitHub CLI (`gh`), logged in | Checking a README on a GitHub page before you push it |
+| An agent that supports Agent Skills | Tested with Claude Code. |
+| Node.js 18 or later | Generates and checks the figures. |
+| Playwright | Checks that text fits, and takes screenshots. |
+| GitHub CLI (`gh`), logged in | Shows your README on a GitHub page before you push it. |
 
-Playwright can be installed in the skill's own folder, so nothing is added to your repository.
+Playwright can be installed in the skill's own folder, so your repository stays as it is.
 
-## What it is not for
+## Where other tools fit better
 
-- Writing or tidying the text of a README
-- Adding badges
-- Making figures for sites other than GitHub
+- **Writing the README text**: Your usual agent can do this directly.
+- **Adding badges**: Services such as Shields.io are handy.
+- **Figures for a website**: HTML and CSS let you match the site.
 
-Text inside figures is also out of reach of find-in-page, copying and automatic translation. For a README made mostly of figures, the agent offers to add a text-only version.
+Find-in-page, copying and automatic translation work on Markdown text. For a README made mostly of figures, the agent offers to add a text-only version.
 
 ## License
 

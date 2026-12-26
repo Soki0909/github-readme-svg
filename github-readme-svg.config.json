@@ -2,13 +2,13 @@
   "textLinks": false,
   "figures": {
     "title": {
-      "alt": "github-readme-svg. A sample README changes from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another. Its parts are arranged differently on a desktop and a phone."
+      "alt": "github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone."
     },
     "widths": {
-      "alt": "The author's GitHub profile README as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are redrawn for each width rather than shrunk."
+      "alt": "The author's GitHub profile README as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are drawn for each width."
     },
     "closing": {
-      "alt": "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content is the same in all of them."
+      "alt": "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content, the page background and the text colour are the same in all of them."
     },
     "h-usage": {
       "alt": "Usage"
@@ -22,10 +22,10 @@
       "width": "49%"
     },
     "h-problems": {
-      "alt": "Common problems, and what the skill does"
+      "alt": "How it keeps figures clear"
     },
     "toc-problems": {
-      "alt": "Problems",
+      "alt": "Clear figures",
       "href": "#problems",
       "fluid": false,
       "native": false,
@@ -55,7 +55,7 @@
       "width": "49%"
     },
     "h-github": {
-      "alt": "What works in a GitHub README"
+      "alt": "What you can do in a GitHub README"
     },
     "toc-github": {
       "alt": "What works",
@@ -76,12 +76,12 @@
       "borrow": "stretch",
       "width": "49%"
     },
-    "h-not-for": {
-      "alt": "What it is not for"
+    "h-elsewhere": {
+      "alt": "Where other tools fit better"
     },
-    "toc-not-for": {
-      "alt": "Not for",
-      "href": "#not-for",
+    "toc-elsewhere": {
+      "alt": "Other tools",
+      "href": "#elsewhere",
       "fluid": false,
       "native": false,
       "borrow": "stretch",
@@ -129,43 +129,43 @@
       "native": true
     },
     "usage": {
-      "alt": "Example requests and what comes out: 1. A whole README, 2. A flow diagram, 3. A profile, 4. A figure repaired"
+      "alt": "Examples of what you can ask for: 1. A whole README, 2. A flow diagram, 3. A profile, 4. Clear in dark mode"
     },
     "problems": {
-      "alt": "1. A figure made for desktops shrinks, and its text is unreadable on phones: Draws the figure for each column width and keeps text at 12.5px or more at all of them. 2. Text and lines disappear into the background in dark mode: Draws light and dark versions separately. 3. <picture> is set up, yet desktops show the phone version: Writes <picture> in a form that GitHub does not rewrite. 4. Photos and fonts that show locally are missing on GitHub: Embeds photos and fonts in the SVG. 5. Text runs out of its box on another machine: Checks for cut-off and overlapping text in several fonts. 6. Commands can no longer be copied once they are drawn: Keeps commands and code in Markdown, and gives each figure alt text with its content."
+      "alt": "1. Text is easy to read on phones: Each figure is drawn for every column width, with text shown at 12.5px or more. 2. Figures are clear in dark mode: Light and dark versions are drawn to suit each background. 3. Every screen gets the right version: <picture> is written in a form that switches correctly on GitHub. 4. Photos and fonts arrive intact: They are embedded in the SVG, so GitHub shows them too. 5. Text fits its box: Figures are tested in several fonts for cut-off and overlapping text. 6. Commands are ready to copy: Commands and code stay in Markdown. Every figure has alt text that says what it shows."
     },
     "flow": {
-      "alt": "1. Read: text, code, screens. 2. Ask: how much to draw. 3. Direction: shown on one image. 4. Draw: every width, both themes. 5. Check: inside a GitHub page. 6. Fix: every fault found. Steps 4 to 6 repeat until nothing is left to fix."
+      "alt": "1. Read: the text, code and screens. 2. Discuss: how much to draw. 3. Set a direction: from drafts on one image. 4. Draw: every width, both themes. 5. Check: on a GitHub page. 6. Refine: whatever needs it. Steps 4 to 6 repeat until it all looks right."
     },
     "levels": {
       "alt": "1. Opening: The title. 2. Figures: Level 1, plus diagrams, screens and steps. 3. Headings too: Level 2, plus every heading. 4. Everything: Level 3, plus tables, lists, link buttons and so on."
     },
     "direction": {
-      "alt": "An example of the image used to agree on a direction: the sample README for desktop and phone, in light and dark, side by side."
+      "alt": "An example of the image used to settle on a direction: the sample README for desktop and phone, in light and dark, side by side."
     },
     "design": {
-      "alt": "Design: Comes from your request, the repository's DESIGN.md, or the product's screens and logo. If a design skill is installed, the agent refers to it as well. When there is nothing to go on, it suggests options and asks. Text: Has to be written first. When the content is thin, the agent says so before drawing and asks who will write it."
+      "alt": "Design: Comes from your request, the repository's DESIGN.md, or the product's screens and logo. If you have a design skill installed, the agent uses that too. When there is little to go on, it suggests options and talks them over with you. Text: Figures are drawn from finished text. When more content would help, the agent tells you before drawing and asks who will write it."
     },
     "github": {
-      "alt": "CSS animation inside an SVG: Runs (Checked: 2026-11). Hover inside an SVG: No reaction (Checked: 2026-12). External fonts and images inside an SVG: Not loaded (Checked: 2026-12). A drawn heading that opens and closes a section: Works with <details> and <picture> together (Checked: 2026-12). <svg> written directly in the Markdown: Removed (Checked: 2026-12)."
+      "alt": "Make a figure move: Write CSS animation inside the SVG (Checked: 2026-11). Draw attention to something: Use animation that plays by itself, in place of hover (Checked: 2026-12). Use photos and your own fonts: Embed them in the SVG (Checked: 2026-12). Open and close a section from its heading: Combine <details> with <picture> (Checked: 2026-12). Put an SVG in a README: Save it as a file and load it as an image (Checked: 2026-12)."
     },
     "needs": {
-      "alt": "An agent that supports Agent Skills: Tested with Claude Code. Node.js 18 or later: Generating and checking figures. Playwright: Checking for cut-off text and taking screenshots. GitHub CLI (gh), logged in: Checking a README on a GitHub page before you push it."
+      "alt": "An agent that supports Agent Skills: Tested with Claude Code. Node.js 18 or later: Generates and checks the figures. Playwright: Checks that text fits, and takes screenshots. GitHub CLI (gh), logged in: Shows your README on a GitHub page before you push it."
     },
-    "not-for": {
-      "alt": "Writing or tidying the text of a README, Adding badges, Making figures for sites other than GitHub"
+    "elsewhere": {
+      "alt": "Writing the README text: Your usual agent can do this directly. Adding badges: Services such as Shields.io are handy. Figures for a website: HTML and CSS let you match the site."
     },
     "ja-title": {
       "files": "title",
-      "alt": "github-readme-svg。見本の README が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコの見た目へ順に切り替わる。PC とスマホでは部品の並べ方も変わる。"
+      "alt": "github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。"
     },
     "ja-widths": {
       "files": "widths",
-      "alt": "作者の GitHub プロフィールの README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は幅ごとに描き分けてあり、縮めてはいない。"
+      "alt": "作者の GitHub プロフィールの README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は、幅ごとに描き分けてある。"
     },
     "ja-closing": {
       "files": "closing",
-      "alt": "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容はどれも同じ。"
+      "alt": "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容、ページの背景、本文の色はどれも同じ。"
     },
     "ja-h-usage": {
       "alt": "使い方"
@@ -179,10 +179,10 @@
       "width": "49%"
     },
     "ja-h-problems": {
-      "alt": "よくある崩れと対応"
+      "alt": "きれいに見せる工夫"
     },
     "ja-toc-problems": {
-      "alt": "崩れと対応",
+      "alt": "見せる工夫",
       "href": "#problems",
       "fluid": false,
       "native": false,
@@ -233,12 +233,12 @@
       "borrow": "stretch",
       "width": "49%"
     },
-    "ja-h-not-for": {
-      "alt": "向いていない用途"
+    "ja-h-elsewhere": {
+      "alt": "ほかの方法が向いていること"
     },
-    "ja-toc-not-for": {
-      "alt": "向かない用途",
-      "href": "#not-for",
+    "ja-toc-elsewhere": {
+      "alt": "ほかの方法",
+      "href": "#elsewhere",
       "fluid": false,
       "native": false,
       "borrow": "stretch",
@@ -281,36 +281,36 @@
       "native": true
     },
     "ja-b-tools": {
-      "alt": "同梱の道具の一覧",
+      "alt": "同梱のツールの一覧",
       "href": "skills/github-readme-svg/SKILL.md#bundled-scripts",
       "native": true
     },
     "ja-usage": {
-      "alt": "頼み方の例と、できあがるもの：1. README 全体の見た目、2. 処理の流れの図、3. プロフィール、4. 崩れた図の修正"
+      "alt": "頼めることの例：1. README 全体の見た目、2. 処理の流れの図、3. プロフィール、4. ダークモードの見やすさ"
     },
     "ja-problems": {
-      "alt": "1. PC 用の図が縮小され、スマホで文字が読めない：本文欄の幅ごとに図を描き、どの幅でも文字を 12.5px 以上で表示する。2. ダークモードで文字や線が背景に埋もれる：ライト用とダーク用を別々に描く。3. <picture> を設定したのに、PC でスマホ用の図が表示される：GitHub に書き換えられない形で <picture> を書く。4. 手元では表示される写真やフォントが、GitHub では表示されない：写真とフォントを SVG の中に埋め込む。5. 別の環境で文字が枠からはみ出す：複数のフォントで文字のはみ出しと重なりを検査する。6. 図にしたら、コマンドをコピーできなくなった：コマンドとコードは Markdown のまま残し、図には内容を書いた代替テキストを付ける。"
+      "alt": "1. スマホでも文字が読みやすい：本文欄の幅ごとに図を描き、文字を 12.5px 以上で表示します。2. ダークモードでも見やすい：ライトとダークそれぞれの背景に合わせて、図を描き分けます。3. 画面に合った図が表示される：GitHub で正しく切り替わる書き方で、<picture> を組み立てます。4. 写真やフォントもきちんと表示される：SVG の中に埋め込んで、GitHub でも同じように表示します。5. 文字が枠にきちんと収まる：複数のフォントで表示し、文字のはみ出しと重なりを検査します。6. コマンドはコピーして使える：コマンドとコードは Markdown のまま残します。図には、内容を伝える代替テキストを付けます。"
     },
     "ja-flow": {
-      "alt": "1. 読む：文章、コード、画面。2. 聞く：どこまで図にするか。3. 方向の確認：1枚の画像で見せる。4. 描く：全部の幅と両テーマで。5. 確かめる：GitHub のページの中で。6. 直す：見つけた崩れを全部。4〜6 を、直すところがなくなるまで繰り返す。"
+      "alt": "1. 読む：文章、コード、画面を見る。2. 相談する：どこまで図にするかを決める。3. 方向を決める：下描きを1枚の画像で見比べる。4. 描く：幅とテーマごとに図を作る。5. 確かめる：GitHub のページで表示を見る。6. 整える：気になる所を直す。4〜6 を、きれいに表示されるまで繰り返す。"
     },
     "ja-levels": {
       "alt": "1. 冒頭：タイトル。2. 図：1に加えて、仕組みの図、画面、手順。3. 見出しも：2に加えて、すべての見出し。4. 全部：3に加えて、表、リスト、リンクのボタンなど。"
     },
     "ja-direction": {
-      "alt": "方向を確認する画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。"
+      "alt": "方向を決めるときに見せる画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。"
     },
     "ja-design": {
-      "alt": "デザイン：依頼の内容、リポジトリの DESIGN.md、製品の画面やロゴから決めます。デザイン用のスキルが入っていれば、それも参考にします。手がかりがなければ、案を示して尋ねます。文章：先にできている必要があります。内容が足りないときは図を描く前に伝え、誰が書くかを尋ねます。"
+      "alt": "デザイン：依頼の内容、リポジトリの DESIGN.md、製品の画面やロゴをもとに決めます。デザイン用のスキルが入っていれば、それも参考にします。手がかりが少ないときは、案を出して相談します。文章：できあがった文章をもとに図を描きます。内容を足したほうがよいときは、描く前に伝えて、誰が書くかを相談します。"
     },
     "ja-github": {
-      "alt": "SVG の中の CSS アニメーション：動く (確認：2026-11)。SVG の中のホバー：反応しない (確認：2026-12)。SVG の中の外部フォントと外部画像：読み込まれない (確認：2026-12)。図をクリックして開閉する見出し：<details> と <picture> の組み合わせで作れる (確認：2026-12)。Markdown に直接書いた <svg>：削除される (確認：2026-12)。"
+      "alt": "図を動かす：SVG の中に CSS アニメーションを書く (確認：2026-11)。見る人の注意を引く：ホバーの代わりに、自動で動くアニメーションを使う (確認：2026-12)。写真や好きなフォントを使う：SVG の中に埋め込む (確認：2026-12)。見出しを押して開閉する：<details> と <picture> を組み合わせる (確認：2026-12)。SVG を README に載せる：ファイルに保存して、画像として読み込む (確認：2026-12)。"
     },
     "ja-needs": {
-      "alt": "Agent Skills に対応したエージェント：Claude Code で動作を確認。Node.js 18 以上：図の生成と検査。Playwright：文字のはみ出しの検査と、画面の撮影。ログイン済みの GitHub CLI（gh）：push していない README を GitHub のページで確かめるとき。"
+      "alt": "Agent Skills に対応したエージェント：Claude Code で動作を確認しています。Node.js 18 以上：図の生成と検査に使います。Playwright：文字の収まりの検査と、画面の撮影に使います。ログイン済みの GitHub CLI（gh）：push する前の README を、GitHub のページで確かめるときに使います。"
     },
-    "ja-not-for": {
-      "alt": "README の文章を書く、整理する、バッジを追加する、GitHub 以外のサイトに載せる図を作る"
+    "ja-elsewhere": {
+      "alt": "README の文章づくり：いつものエージェントに、そのまま頼めます。バッジの追加：Shields.io などのサービスが便利です。Web サイトに載せる図：HTML と CSS で、サイトに合わせて作れます。"
     }
   }
 }

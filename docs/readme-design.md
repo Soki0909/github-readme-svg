@@ -26,9 +26,11 @@ When the text changes, change `README-text.md` and `README-text.ja.md` too.
 **One README that changes clothes.** The skill has no house style, so its own README shows that any style can be used. The page itself stays calm and easy to read; only the small README inside the frame changes.
 
 - **Element**: a README page and its parts. The opening shows a sample README turning from text only into five different designs. A desktop and a phone stand side by side, because the same parts are arranged differently for each width.
+- **Page colour**: GitHub decides it, so the sample never changes it: white in light, `#0d1117` in dark, with GitHub's own text colours. Only the pictures (the hero, the steps, the button) take on a look.
+- **Wording**: say what works and how, in whole, everyday sentences. Limits are given as the way to do it.
 - **Subject of the sample**: a pot plant. It can be drawn in any style, and seed, sprout, flower makes a figure of steps. "sprout" is made up, and the README says so.
 - **Section marks**: always the same page, with the part that the section is about in its colour.
-- **Explanations**: the same pot plant README breaks and is repaired, gains parts level by level, and goes through the six steps.
+- **Explanations**: the same pot plant README goes from hard to read to clear, gains parts level by level, and goes through the six steps.
 - **Colour**: GitHub's own text, line and background colours, plus one accent for each section. Strong colours appear only inside the sample.
 - **Type**: GitHub's font stack. The word "sprout" is drawn from five typefaces; their licence is in `scripts/readme/fonts/OFL.txt`.
 - **Motion**: in the opening, the next design slides over the last one, so letters never overlap, and the loop closes with the same movement. With reduced motion, the first drawn design is shown and nothing moves.
@@ -48,3 +50,4 @@ When the text changes, change `README-text.md` and `README-text.ja.md` too.
 | 4. Direction | A: only the framed sample changes; B: `#` marks change shape; C: the title's letters change | A. The page stays readable, and the change is shown by animation. |
 | 5. Element | `#` as the mark; a README page and its parts | The page. `#` stands for writing Markdown, not for drawing figures for each width and theme. |
 | 6. On GitHub | Every width, both themes, both languages | Section lines removed, as GitHub already draws one under each heading; the contents list set in two columns; buttons given room to wrap; Japanese lines broken between phrases. |
+| 7. Honesty and wording | The finished README | The sample had painted whole pages cream, blue and green, which no README can do; the page now keeps GitHub's colours. Text rewritten in natural, positive sentences: the "problems" and "not for" sections became "How it keeps figures clear" and "Where other tools fit better". |
