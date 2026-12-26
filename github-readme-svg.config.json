@@ -1,85 +1,316 @@
 {
+  "textLinks": false,
   "figures": {
     "title": {
-      "alt": "github-readme-svg",
-      "native": true
-    },
-    "h-before": {
-      "alt": "Every width and theme",
-      "native": true
-    },
-    "h-gives": {
-      "alt": "What GitHub allows",
-      "native": true
-    },
-    "h-rounds": {
-      "alt": "How a session goes",
-      "native": true
-    },
-    "h-fixed": {
-      "alt": "Fixed, and yours",
-      "native": true
-    },
-    "h-install": {
-      "alt": "Install",
-      "native": true
-    },
-    "h-tools": {
-      "alt": "Bundled tools",
-      "native": true
-    },
-    "h-contents": {
-      "alt": "Contents",
-      "native": true
-    },
-    "h-license": {
-      "alt": "License",
-      "native": true
+      "alt": "github-readme-svg. A sample README changes from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another. Its parts are arranged differently on a desktop and a phone."
     },
     "widths": {
-      "alt": "The author's GitHub profile README as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are redrawn for each width rather than shrunk, and the works switch from two columns to one."
+      "alt": "The author's GitHub profile README as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are redrawn for each width rather than shrunk."
     },
-    "rounds": {
-      "alt": "1. Read (text, code, screens), 2. Ask (how far to draw), 3. Direction (one image, your go-ahead), 4. Draw (every width, both themes), 5. Check (inside a github.com page), 6. Fix (every fault that was found). Steps 4 to 6 repeat until the README is clean."
+    "closing": {
+      "alt": "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content is the same in all of them."
     },
-    "ja-h-before": {
-      "alt": "全部の幅、両方のテーマ",
+    "h-usage": {
+      "alt": "Usage"
+    },
+    "toc-usage": {
+      "alt": "Usage",
+      "href": "#usage",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-problems": {
+      "alt": "Common problems, and what the skill does"
+    },
+    "toc-problems": {
+      "alt": "Problems",
+      "href": "#problems",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-flow": {
+      "alt": "How it works"
+    },
+    "toc-flow": {
+      "alt": "How it works",
+      "href": "#flow",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-design": {
+      "alt": "Design and text"
+    },
+    "toc-design": {
+      "alt": "Design, text",
+      "href": "#design",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-github": {
+      "alt": "What works in a GitHub README"
+    },
+    "toc-github": {
+      "alt": "What works",
+      "href": "#github",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-needs": {
+      "alt": "Requirements"
+    },
+    "toc-needs": {
+      "alt": "Requirements",
+      "href": "#needs",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-not-for": {
+      "alt": "What it is not for"
+    },
+    "toc-not-for": {
+      "alt": "Not for",
+      "href": "#not-for",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "h-license": {
+      "alt": "License"
+    },
+    "toc-license": {
+      "alt": "License",
+      "href": "#license",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "b-lang": {
+      "alt": "日本語",
+      "href": "README.ja.md",
       "native": true
     },
-    "ja-h-gives": {
-      "alt": "GitHub でできること",
+    "b-text": {
+      "alt": "Text-only version",
+      "href": "README-text.md",
       "native": true
     },
-    "ja-h-rounds": {
-      "alt": "作業の進み方",
+    "b-facts": {
+      "alt": "See all the results",
+      "href": "skills/github-readme-svg/references/github-constraints.md",
       "native": true
     },
-    "ja-h-fixed": {
-      "alt": "決めることと任せること",
+    "b-mit": {
+      "alt": "Full MIT License",
+      "href": "LICENSE",
       "native": true
     },
-    "ja-h-install": {
-      "alt": "導入",
+    "b-notes": {
+      "alt": "How this README is made",
+      "href": "docs/readme-design.md",
       "native": true
     },
-    "ja-h-tools": {
-      "alt": "同梱の道具",
+    "b-tools": {
+      "alt": "The bundled tools",
+      "href": "skills/github-readme-svg/SKILL.md#bundled-scripts",
       "native": true
     },
-    "ja-h-contents": {
-      "alt": "構成",
-      "native": true
+    "usage": {
+      "alt": "Example requests and what comes out: 1. A whole README, 2. A flow diagram, 3. A profile, 4. A figure repaired"
     },
-    "ja-h-license": {
-      "alt": "ライセンス",
-      "native": true
+    "problems": {
+      "alt": "1. A figure made for desktops shrinks, and its text is unreadable on phones: Draws the figure for each column width and keeps text at 12.5px or more at all of them. 2. Text and lines disappear into the background in dark mode: Draws light and dark versions separately. 3. <picture> is set up, yet desktops show the phone version: Writes <picture> in a form that GitHub does not rewrite. 4. Photos and fonts that show locally are missing on GitHub: Embeds photos and fonts in the SVG. 5. Text runs out of its box on another machine: Checks for cut-off and overlapping text in several fonts. 6. Commands can no longer be copied once they are drawn: Keeps commands and code in Markdown, and gives each figure alt text with its content."
+    },
+    "flow": {
+      "alt": "1. Read: text, code, screens. 2. Ask: how much to draw. 3. Direction: shown on one image. 4. Draw: every width, both themes. 5. Check: inside a GitHub page. 6. Fix: every fault found. Steps 4 to 6 repeat until nothing is left to fix."
+    },
+    "levels": {
+      "alt": "1. Opening: The title. 2. Figures: Level 1, plus diagrams, screens and steps. 3. Headings too: Level 2, plus every heading. 4. Everything: Level 3, plus tables, lists, link buttons and so on."
+    },
+    "direction": {
+      "alt": "An example of the image used to agree on a direction: the sample README for desktop and phone, in light and dark, side by side."
+    },
+    "design": {
+      "alt": "Design: Comes from your request, the repository's DESIGN.md, or the product's screens and logo. If a design skill is installed, the agent refers to it as well. When there is nothing to go on, it suggests options and asks. Text: Has to be written first. When the content is thin, the agent says so before drawing and asks who will write it."
+    },
+    "github": {
+      "alt": "CSS animation inside an SVG: Runs (Checked: 2026-11). Hover inside an SVG: No reaction (Checked: 2026-12). External fonts and images inside an SVG: Not loaded (Checked: 2026-12). A drawn heading that opens and closes a section: Works with <details> and <picture> together (Checked: 2026-12). <svg> written directly in the Markdown: Removed (Checked: 2026-12)."
+    },
+    "needs": {
+      "alt": "An agent that supports Agent Skills: Tested with Claude Code. Node.js 18 or later: Generating and checking figures. Playwright: Checking for cut-off text and taking screenshots. GitHub CLI (gh), logged in: Checking a README on a GitHub page before you push it."
+    },
+    "not-for": {
+      "alt": "Writing or tidying the text of a README, Adding badges, Making figures for sites other than GitHub"
+    },
+    "ja-title": {
+      "files": "title",
+      "alt": "github-readme-svg。見本の README が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコの見た目へ順に切り替わる。PC とスマホでは部品の並べ方も変わる。"
     },
     "ja-widths": {
       "files": "widths",
-      "alt": "作者の GitHub プロフィールの README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は幅ごとに描き分けてあり、縮めてはいない。作品の欄は2列から1列に変わる。"
+      "alt": "作者の GitHub プロフィールの README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は幅ごとに描き分けてあり、縮めてはいない。"
     },
-    "ja-rounds": {
-      "alt": "1. 読む (文章、コード、画面), 2. 聞く (どこまで図にするか), 3. 方向の確認 (一覧画像を見せて許可を取る), 4. 描く (全部の幅と両テーマで), 5. 確かめる (GitHub のページにはめ込んで), 6. 直す (見つけた崩れを全部)。4〜6 をきれいになるまで繰り返す。"
+    "ja-closing": {
+      "files": "closing",
+      "alt": "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容はどれも同じ。"
+    },
+    "ja-h-usage": {
+      "alt": "使い方"
+    },
+    "ja-toc-usage": {
+      "alt": "使い方",
+      "href": "#usage",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-problems": {
+      "alt": "よくある崩れと対応"
+    },
+    "ja-toc-problems": {
+      "alt": "崩れと対応",
+      "href": "#problems",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-flow": {
+      "alt": "作業の進み方"
+    },
+    "ja-toc-flow": {
+      "alt": "進み方",
+      "href": "#flow",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-design": {
+      "alt": "デザインと文章"
+    },
+    "ja-toc-design": {
+      "alt": "デザインと文章",
+      "href": "#design",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-github": {
+      "alt": "GitHub の README でできること"
+    },
+    "ja-toc-github": {
+      "alt": "できること",
+      "href": "#github",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-needs": {
+      "alt": "必要なもの"
+    },
+    "ja-toc-needs": {
+      "alt": "必要なもの",
+      "href": "#needs",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-not-for": {
+      "alt": "向いていない用途"
+    },
+    "ja-toc-not-for": {
+      "alt": "向かない用途",
+      "href": "#not-for",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-h-license": {
+      "alt": "ライセンス"
+    },
+    "ja-toc-license": {
+      "alt": "ライセンス",
+      "href": "#license",
+      "fluid": false,
+      "native": false,
+      "borrow": "stretch",
+      "width": "49%"
+    },
+    "ja-b-lang": {
+      "alt": "English",
+      "href": "README.md",
+      "native": true
+    },
+    "ja-b-text": {
+      "alt": "文字だけの版",
+      "href": "README-text.ja.md",
+      "native": true
+    },
+    "ja-b-facts": {
+      "alt": "検証結果をすべて見る",
+      "href": "skills/github-readme-svg/references/github-constraints.md",
+      "native": true
+    },
+    "ja-b-mit": {
+      "alt": "MIT ライセンスの全文",
+      "href": "LICENSE",
+      "native": true
+    },
+    "ja-b-notes": {
+      "alt": "この README の作り方",
+      "href": "docs/readme-design.md",
+      "native": true
+    },
+    "ja-b-tools": {
+      "alt": "同梱の道具の一覧",
+      "href": "skills/github-readme-svg/SKILL.md#bundled-scripts",
+      "native": true
+    },
+    "ja-usage": {
+      "alt": "頼み方の例と、できあがるもの：1. README 全体の見た目、2. 処理の流れの図、3. プロフィール、4. 崩れた図の修正"
+    },
+    "ja-problems": {
+      "alt": "1. PC 用の図が縮小され、スマホで文字が読めない：本文欄の幅ごとに図を描き、どの幅でも文字を 12.5px 以上で表示する。2. ダークモードで文字や線が背景に埋もれる：ライト用とダーク用を別々に描く。3. <picture> を設定したのに、PC でスマホ用の図が表示される：GitHub に書き換えられない形で <picture> を書く。4. 手元では表示される写真やフォントが、GitHub では表示されない：写真とフォントを SVG の中に埋め込む。5. 別の環境で文字が枠からはみ出す：複数のフォントで文字のはみ出しと重なりを検査する。6. 図にしたら、コマンドをコピーできなくなった：コマンドとコードは Markdown のまま残し、図には内容を書いた代替テキストを付ける。"
+    },
+    "ja-flow": {
+      "alt": "1. 読む：文章、コード、画面。2. 聞く：どこまで図にするか。3. 方向の確認：1枚の画像で見せる。4. 描く：全部の幅と両テーマで。5. 確かめる：GitHub のページの中で。6. 直す：見つけた崩れを全部。4〜6 を、直すところがなくなるまで繰り返す。"
+    },
+    "ja-levels": {
+      "alt": "1. 冒頭：タイトル。2. 図：1に加えて、仕組みの図、画面、手順。3. 見出しも：2に加えて、すべての見出し。4. 全部：3に加えて、表、リスト、リンクのボタンなど。"
+    },
+    "ja-direction": {
+      "alt": "方向を確認する画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。"
+    },
+    "ja-design": {
+      "alt": "デザイン：依頼の内容、リポジトリの DESIGN.md、製品の画面やロゴから決めます。デザイン用のスキルが入っていれば、それも参考にします。手がかりがなければ、案を示して尋ねます。文章：先にできている必要があります。内容が足りないときは図を描く前に伝え、誰が書くかを尋ねます。"
+    },
+    "ja-github": {
+      "alt": "SVG の中の CSS アニメーション：動く (確認：2026-11)。SVG の中のホバー：反応しない (確認：2026-12)。SVG の中の外部フォントと外部画像：読み込まれない (確認：2026-12)。図をクリックして開閉する見出し：<details> と <picture> の組み合わせで作れる (確認：2026-12)。Markdown に直接書いた <svg>：削除される (確認：2026-12)。"
+    },
+    "ja-needs": {
+      "alt": "Agent Skills に対応したエージェント：Claude Code で動作を確認。Node.js 18 以上：図の生成と検査。Playwright：文字のはみ出しの検査と、画面の撮影。ログイン済みの GitHub CLI（gh）：push していない README を GitHub のページで確かめるとき。"
+    },
+    "ja-not-for": {
+      "alt": "README の文章を書く、整理する、バッジを追加する、GitHub 以外のサイトに載せる図を作る"
     }
   }
 }
