@@ -110,20 +110,25 @@ export function button(d, label) {
   return svg(w, 50, `<rect x="1" y="1" width="${w - 2}" height="40" rx="8" fill="${g.pa}" stroke="${g.mu}" stroke-width="1.6"/>${txt(16, 26.5, 15, esc(label), g.ink, B)}${arrow(w - 34, 21, g.ac, 17, 2.2).replace("m-7 -6l7 6l-7 6", "m-6 -5.5l6 5.5l-6 5.5")}`);
 }
 
-// ---------------------------------------------------------------- the author's profile at every width
-const SHOTS = [846, 618, 438, 308], SHOT_H = 440;
+// ---------------------------------------------------------------- one README.md on a desktop and a phone, in light and dark
 const jpg = (f) => `data:image/jpeg;base64,${readFileSync(new URL(`profile/${f}.jpg`, src)).toString("base64")}`;
-export function widths(W, d) {
-  const g = GH(d), me = d ? "dark" : "light", ot = d ? "light" : "dark", rel = W >= 555, fs = W < 400 ? 14 : W < 555 ? 15 : 14, bh = 28, top = 32 + bh, per = 4, L = per * 4, a = g.ac;
-  const zs = SHOTS.map((c) => { const w = rel ? (c * W) / 846 : W; return { c, w, h: rel ? Math.round((SHOT_H * w) / c) : Math.round(W * 0.85) }; });
-  const H = top + Math.max(...zs.map((z) => z.h)) + 1;
-  let kf = "", out = "";
-  zs.forEach(({ c, w, h }, i) => {
-    kf += `@keyframes s${i}{${i ? `0%,${pc(i * per, L)}{opacity:0}${pc(i * per + 0.002, L)}` : "0%"},${pc((i + 1) * per - 0.002, L)}{opacity:1}${pc((i + 1) * per, L)},100%{opacity:0}}@keyframes w${i}{0%,${pc(i * per + 1.4, L)}{clip-path:inset(0 0 0 100%)}${pc(i * per + 2.2, L)},100%{clip-path:inset(0 0 0 0)}}`;
-    const X = r1(w), im = (t, e) => `<image ${e} href="${jpg(`${t}-${c}`)}" x="0" y="${top}" width="${X}" height="${h}" preserveAspectRatio="xMinYMin slice"/>`;
-    out += `<g style="${i ? "opacity:0;" : ""}animation:s${i} ${L}s step-end infinite">${im(me, "")}${im(ot, `class="motion" style="clip-path:inset(0 0 0 100%);animation:w${i} ${L}s linear infinite"`)}<rect x=".75" y="${top - bh}" width="${r1(w - 1.5)}" height="${bh}" fill="${g.pa}" stroke="${g.ln}" stroke-width="1.5"/><text class="m" x="10" y="${r1(top - bh / 2 + fs * 0.35)}" font-size="${fs}" fill="${g.mu}">github.com/Soki0909</text><rect x=".75" y="${top - bh}" width="${r1(w - 1.5)}" height="${h + bh}" fill="none" stroke="${g.ln}" stroke-width="1.5"/><path d="M0 ${top - bh - 8}H${r1((W * c) / 846)}" stroke="${a}" stroke-width="3"/><text class="m" x="${rel ? r1(Math.max(w, 70) - 1) : W}" y="${top - bh - 16}" text-anchor="end" font-size="${fs}" fill="${a}">${c}px</text></g>`;
-  });
-  return svg(W, H, `<path d="M0 ${top - bh - 8}H${W}" stroke="${g.ln}" stroke-width="3"/>${out}`, kf);
+const DOC = (x, y, c) => `<path d="M${x} ${y}h9l5 5v13h-14zM${x + 9} ${y}v5h5" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`;
+export function widths(W, d, l) {
+  const g = GH(d), side = W >= 555, b = size(W).b, fs = tiny(W), bar0 = 32, L = 10, D = C[l].direction, a = g.ac;
+  // [file, shown px of the source, frame]: the whole column is always in the picture
+  const pcW = side ? Math.round(W * 0.665) : W, phW = side ? W - pcW - (W > 700 ? 36 : 26) : Math.round(W * 0.64), pcH = Math.round((pcW * 460) / 1058), phH = Math.round((phW * 524) / 385);
+  const top = side ? 100 : 82, px = side ? W - phW : (W - phW) / 2, py = side ? top : top + bar0 + pcH + 46;
+  const screen = (t, dark, c, x, y, w, h, sw, sh, r) => { const k = GH(dark), id = `w${W}${c}${dark ? "d" : "l"}`, name = width("Soki0909 / README.md", fs, false) * 1.12 + 44 < w ? `<tspan fill="${k.mu}">Soki0909 / </tspan>README.md` : "README.md"; return `<clipPath id="${id}"><rect x="${r1(x)}" y="${y}" width="${w}" height="${h + bar0}" rx="${r}"/></clipPath><g clip-path="url(#${id})"><rect x="${r1(x)}" y="${y}" width="${w}" height="${h + bar0}" fill="${k.bg}"/><rect x="${r1(x)}" y="${y}" width="${w}" height="${bar0}" fill="${k.pa}"/><path d="M${r1(x)} ${y + bar0}h${w}" stroke="${k.ln}" stroke-width="1.5"/>${DOC(r1(x + 12), y + 7, k.mu)}<text class="m" x="${r1(x + 34)}" y="${y + 21}" font-size="${fs}" fill="${k.ink}">${name}</text><svg x="${r1(x + 9)}" y="${y + bar0 + 9}" width="${w - 18}" height="${r1(((w - 18) * sh) / sw)}" viewBox="0 0 ${sw} ${sh}"><image href="${jpg(`${t}-${c}`)}" width="${sw}" height="${c === 846 ? 550 : 550}"/></svg></g><rect x="${r1(x + 1)}" y="${y + 1}" width="${w - 2}" height="${h + bar0 - 2}" rx="${r - 1}" fill="none" stroke="${g.mu}" stroke-width="2"/>`; };
+  const both = (dark) => { const t = dark ? "dark" : "light"; return screen(t, dark, 846, 0, top, pcW, pcH, 1058, 460, 8) + screen(t, dark, 308, px, py, phW, phH, 385, 524, 16); };
+  const label = (x, y, s) => `<text x="${r1(x)}" y="${y}" font-size="${b}" ${B} text-anchor="middle" fill="${g.ink}">${s}</text>`;
+  // the file at the top, and which theme is showing
+  const cw = Math.ceil(9 * fs * 0.62 + 50), cx = side ? pcW * 0.5 + (px + phW / 2 - pcW * 0.5) / 2 - cw / 2 : 1, chip = `<rect x="${r1(cx)}" y="1" width="${cw}" height="36" rx="6" fill="${g.pa}" stroke="${a}" stroke-width="2"/>${DOC(r1(cx + 13), 10, a)}<text class="m" x="${r1(cx + 36)}" y="24.500" font-size="${fs}" ${B} fill="${g.ink}">README.md</text>`;
+  const kw = Math.max(width(D[2], b, true), width(D[3], b, true)) + 42, tw = kw * 2 + 6, tx = side ? (pcW - tw) / 2 : W - tw - 1, ty = side ? top + bar0 + pcH + (py + bar0 + phH - top - bar0 - pcH - 38) / 2 : 1;
+  const sun = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="${g.ink}"/><path d="M${x} ${y - 8}v2.500M${x} ${y + 5.5}v2.500M${x - 8} ${y}h2.500M${x + 5.5} ${y}h2.500M${x - 5.7} ${y - 5.7}l1.700 1.700M${x + 4} ${y + 4}l1.700 1.700M${x - 5.7} ${y + 5.7}l1.700 -1.700M${x + 4} ${y - 4}l1.700 -1.700" stroke="${g.ink}" stroke-width="1.8"/>`, moon = (x, y) => `<path d="M${x + 6} ${y + 2.5}a7 7 0 1 1 -7.500 -9.500a6 6 0 0 0 7.500 9.500z" fill="${g.ink}"/>`;
+  const X = (k) => r1(k * kw), toggle = `<g transform="translate(${r1(tx)} ${r1(ty)})"><rect width="${r1(tw)}" height="38" rx="19" fill="${g.pa}" stroke="${g.ln}" stroke-width="1.5"/><rect class="k" x="${r1(3 + X(d ? 1 : 0))}" y="3" width="${r1(kw)}" height="32" rx="16" fill="${g.bg}" stroke="${a}" stroke-width="2"/>${[0, 1].map((k) => `${(k ? moon : sun)(r1(3 + X(k) + 18), 19)}<text x="${r1(3 + X(k) + 31)}" y="${r1(19 + b * 0.36)}" font-size="${b}" ${B} fill="${g.ink}">${D[2 + k]}</text>`).join("")}</g>`;
+  const css = `.o{opacity:0;animation:o ${L}s ease-in-out infinite}@keyframes o{0%,42%{opacity:0}48%,92%{opacity:1}98%,100%{opacity:0}}.k{animation:k ${L}s ease-in-out infinite}@keyframes k{0%,42%{transform:none}48%,92%{transform:translateX(${(d ? -1 : 1) * r1(kw)}px)}98%,100%{transform:none}}`;
+  const mid = cx + cw / 2, lines = side ? `<path d="M${r1(mid)} 38v12M${r1(pcW / 2)} 62v-4a8 8 0 0 1 8 -8H${r1(px + phW / 2 - 8)}a8 8 0 0 1 8 8v4" fill="none" stroke="${a}" stroke-width="2"/>` : "";
+  return svg(W, py + bar0 + phH + 2, `${lines}${chip}${toggle}${label(side ? pcW / 2 : W / 2, top - 12, D[0])}${label(px + phW / 2, py - 12, D[1])}${both(d)}<g class="o motion">${both(!d)}</g>`, css);
 }
 
 // ---------------------------------------------------------------- usage: one figure above each request, showing before and after

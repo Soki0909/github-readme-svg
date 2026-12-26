@@ -6,7 +6,7 @@ import { C, HEADS, SUBS, TOC } from "./content.mjs";
 const T = {
   ja: {
     intro: ["GitHub の README に載せる図を、SVG で作るエージェントスキルです。", "タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
-    widths: "作者の GitHub の Overview を表示した画面です。画面の幅が変わると、その幅に合わせて描いた図に切り替わります。",
+    widths: "これは、作者の GitHub の Overview です。中身は1つの README.md ですが、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
     usage: "スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。",
     usageEnd: "図を1枚だけ頼むことも、README 全体を頼むこともできます。",
     can: ["GitHub の README は Markdown で書くため、文字の色や大きさ、配置を自由に決めることができません。デザインを加えたいときは、その部分を画像にして載せる必要があります。", "このスキルは、その画像を SVG で作ります。SVG は拡大してもぼやけず、アニメーションも付けられます。文章とコマンドは Markdown のまま残すので、図を増やしても、コマンドはこれまでどおりコピーできます。", "図にできるのは、次のようなものです。"],
@@ -34,7 +34,7 @@ const T = {
   },
   en: {
     intro: ["An agent skill that makes the figures for a GitHub README as SVG.", "Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
-    widths: "This is the author's GitHub Overview. When the screen width changes, it switches to the figures drawn for that width.",
+    widths: "This is the author's GitHub Overview. It is a single README.md, but readers see the figures drawn for their own screen: desktop or phone, light or dark.",
     usage: "Once the skill is installed, tell your agent what you want, like this.",
     usageEnd: "You can ask for a single figure or for a whole README.",
     can: ["A GitHub README is written in Markdown, which gives you no control over the colour, size or position of text. To add design to a README, you put that part in as an image.", "This skill makes those images as SVG. An SVG stays sharp at any size and can be animated. Paragraphs and commands stay in Markdown, so readers can copy commands as before, however many figures you add.", "These are the kinds of things it can draw."],

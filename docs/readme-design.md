@@ -38,7 +38,7 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 
 ## Sources
 
-- The profile figure: `scripts/readme/src/profile/`, the author's profile README shot on github.com (signed out) with `preview.mjs --url https://github.com/Soki0909 --scale 2 --clip 0,700` at viewports 390, 520, 700 and 1280 (columns 308, 438, 618, 846).
+- The Overview figure: `scripts/readme/src/profile/`, the author's profile README shot on github.com (signed out) with `preview.mjs --url https://github.com/Soki0909 --scale 2 --clip 0,700` at viewports 390 and 1280 (columns 308 and 846).
 
 ## Decision log
 
@@ -53,3 +53,4 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 | 7. Honesty and wording | The finished README | The sample had painted whole pages cream, blue and green, which no README can do; the page now keeps GitHub's colours. Text rewritten in natural, positive sentences: the "problems" and "not for" sections became "How it keeps figures clear" and "Where other tools fit better". |
 | 8. Order and premises | The reworded README | Common problems restored to its first wording. Usage first, then "What it can do", which starts from why a README needs images and holds the problems and the GitHub methods. Each request has its own figure right above it, instead of one numbered figure for four. The steps figure is the model for the other explanations: a picture, a short name, one line. The design section says that nothing is made up. |
 | 9. Headings and rules | The reordered README | "What it can do" comes before "Usage". Sentence headings became noun phrases. The GitHub section says which features work and which do not, and that the skill follows tested rules. |
+| 10. The Overview figure | Four widths one after another, cut off on phones | One README.md, with the desktop and the phone side by side and the whole column in view; light and dark switch on both at once. The difference is visible without waiting. |

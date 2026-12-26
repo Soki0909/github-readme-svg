@@ -5,7 +5,7 @@
       "alt": "github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone."
     },
     "widths": {
-      "alt": "The README on the author's GitHub Overview as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are drawn for each width."
+      "alt": "The README.md on the author's GitHub Overview, side by side at desktop and phone width, switching between light and dark. On the desktop a large drawing of glasses sits beside the title and the introduction fits on one line. On the phone the drawing is smaller, and the introduction and the portfolio card wrap to fit."
     },
     "closing": {
       "alt": "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content, the page background and the text colour are the same in all of them."
@@ -175,8 +175,7 @@
       "alt": "github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。"
     },
     "ja-widths": {
-      "files": "widths",
-      "alt": "作者の GitHub の Overview に出る README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は、幅ごとに描き分けてある。"
+      "alt": "作者の GitHub の Overview に出る README.md を、PC とスマホの幅で並べたもの。ライトとダークが切り替わる。PC では題名の右に大きなメガネの絵が付き、説明が1行に収まる。スマホでは絵が小さくなり、説明とポートフォリオの案内が幅に合わせて改行される。"
     },
     "ja-closing": {
       "files": "closing",
