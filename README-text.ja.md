@@ -134,7 +134,7 @@ README の図がスマホのダークモードで読めないので直して
 
 |  | 用途 |
 |---|---|
-| Agent Skills に対応したエージェント | Claude Code で動作を確認しています。 |
+| Agent Skills に対応したエージェント | Claude Code、Codex、Antigravity で動作を確認しています。 |
 | Node.js 18 以上 | 図を作るときと、検査するときに使います。 |
 | Playwright | 文字のはみ出しの検査と、画面の撮影に使います。 |
 | ログイン済みの GitHub CLI（`gh`） | push する前に、GitHub のページで表示を確認するときに使います。 |

@@ -134,7 +134,7 @@ This skill does not make up a design or text of its own. It turns the text you a
 
 |  | What it is for |
 |---|---|
-| An agent that supports Agent Skills | Tested with Claude Code. |
+| An agent that supports Agent Skills | Tested with Claude Code, Codex and Antigravity. |
 | Node.js 18 or later | Used to make the figures and to check them. |
 | Playwright | Used to check for cut-off text and to take screenshots. |
 | GitHub CLI (`gh`), logged in | Used to see your README on a GitHub page before you push it. |
