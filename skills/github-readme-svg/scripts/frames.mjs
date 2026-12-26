@@ -14,7 +14,7 @@
 
 import { mkdirSync, readFileSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
-import { args, chromium } from "./lib/browser.mjs";
+import { args, chromium, pngPath } from "./lib/browser.mjs";
 
 const a = args({ flags: ["seam"], defaults: { from: "0", to: "5", step: "0.25", cols: "6", scale: "2", out: "readme-shots/frames.png" } });
 if (!a._.length) {
@@ -86,7 +86,7 @@ await page.setContent(`<body style="margin:0;background:#888;font:12px monospace
 await page.waitForFunction(() => [...document.images].every((i) => i.complete));
 const size = await page.locator("#g").boundingBox();
 await page.setViewportSize({ width: Math.ceil(size.width), height: 600 });
-mkdirSync(dirname(resolve(a.out)), { recursive: true });
-await page.locator("#g").screenshot({ path: resolve(a.out) });
+mkdirSync(dirname(pngPath(a.out)), { recursive: true });
+await page.locator("#g").screenshot({ path: pngPath(a.out) });
 await browser.close();
-console.log(`${count} frames of ${a._.length} file(s) -> ${resolve(a.out)}`);
+console.log(`${count} frames of ${a._.length} file(s) -> ${pngPath(a.out)}`);

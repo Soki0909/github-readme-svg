@@ -36,16 +36,24 @@ reasons.
 - **Text is real `<text>`**, in GitHub's fonts at body size, at least 12.5px at every width.
 - **Nothing is lost.** Commands, code and anything meant to be copied stay Markdown, every figure has alt
   text that carries its content, and reduced motion shows everything.
+- **The README's own words stay.** A request about the look is not permission to edit the text. Keep every
+  sentence as written, in Markdown or, word for word, in a figure and its alt text. Do not reword, add a tagline,
+  or correct a claim. If the text and the code disagree, leave the text and say so in the hand-over.
+- **The title stays the page's `<h1>`**, and a drawn heading stays inside its heading tag.
 - **Nothing is invented.** Facts come from the source, and a drawn screen never passes for a real one.
 - **Generate every file from code** with its alt text in the same data. Never edit an SVG by hand.
 - **Look at the result inside a github.com page** before calling it done.
 
 ## Which steps a request needs
 
+Look at the README first. If it has nothing to show yet (only a name, a template, empty headings), the
+answer to any request for a better look or for figures is step 1 alone: say what is missing, ask who
+writes it, and stop without changing a file. This holds when nobody can answer, too: end with the question.
+
 | Request | Do |
 |---|---|
 | The look of a whole README | Every step |
-| One figure (a title, a chart, a diagram) | Steps 3 and 5 to 8 for that figure, in as few versions as it needs. In step 5 the figure is its own draft |
+| One figure (a title, a chart, a diagram) | Steps 3 and 5 to 9 for that figure, in as few versions as it needs. In step 5 the figure is its own draft |
 | Headings | `references/headings.md`, then steps 3 and 5 to 9 |
 | Existing figures fail on phones or in dark mode | Draw the missing versions, `picture.mjs rebuild`, then step 8 |
 | A figure is blurry, tiny, cut off or not shown | Locate it with `picture.mjs check`, `text-size.mjs`, `text-fit.mjs` and `preview.mjs`, fix the source, then step 8 |
@@ -186,8 +194,9 @@ image in the hand-over.
 - Copy `assets/hide.svg` from this skill into the figure folder (default `assets/readme/`) when a
   figure has several width versions.
 - Keep `readme-shots/`, where the tools write, out of git.
-- Add `github-readme-svg.config.json` only when the defaults do not fit, as on a profile README,
-  whose column differs (`references/tiers.md`).
+- `github-readme-svg.config.json` in the repository root holds the alt text of each figure
+  (`figures.<name>.alt`), so the script writes it too. Add other settings only when the defaults do not
+  fit, as on a profile README, whose column differs (`references/tiers.md`).
 - Mark where each figure goes. `node <skill>/scripts/picture.mjs rebuild` fills the region from the
   files it finds (`features-narrow-light.svg`, ..., `features-dark.svg`):
 
@@ -217,7 +226,9 @@ Repeat this cycle on your own; the user need not watch it (`references/verificat
 1. Run the scripts.
 2. Open the screenshots taken inside the github.com page and look: phone, tablet, half-screen and full
    desktop, light and dark. Scripts miss awkward breaks, crowding and empty sides.
-3. Write down every fault, fix them in the generator, and start again at 1.
+3. Run `git diff README.md`. Each removed line must still be there, unchanged, in a figure and its alt text; put back
+   anything else. Added sentences go too, unless the user asked for them.
+4. Write down every fault, fix them in the generator, and start again at 1.
 
 It is clean when the scripts report no errors, every warning and note has been looked at, and a full pass over the
 screenshots finds nothing more to fix. If a fault stays after several attempts, say so rather than going on.
@@ -230,6 +241,10 @@ node <skill>/scripts/picture.mjs weight     # what one reader downloads
 node <skill>/scripts/preview.mjs --local    # the working copy inside a real github.com page
 node <skill>/scripts/frames.mjs <figure>    # an animation, frame by frame
 ```
+
+`preview.mjs` takes two to three minutes for its default widths. If your commands have a time limit or move to the
+background, run it in parts, each waited for (`--widths 390,768 --out readme-shots/a`, then `--widths 1024,1280
+--out readme-shots/b`). Do not end the task while a check is still running: its screenshots have not been looked at.
 
 When it is unclear whether GitHub allows something, test it on a branch and record the result
 (`references/github-constraints.md` section 7).
@@ -247,14 +262,14 @@ When most of the README is images and there is no text-only version, offer one.
 
 ## Bundled scripts
 
-Node.js 18+. Each prints its options with `--help`. Those that read the README take `--root`.
+Node.js 20+ (Playwright needs it). Each prints its options with `--help`. Those that read the README take `--root`.
 
 | Script | What it does |
 |---|---|
 | `picture.mjs` | `tiers`, `build <name>`, `rebuild`, `check` and `weight` for the `<picture>` markup |
 | `text-size.mjs` | Smallest rendered text of every SVG at every common width |
 | `text-fit.mjs` * | Text cut off, out of its box or over other text, also in stand-in fonts |
-| `preview.mjs` * | Screenshots on github.com, of the working copy (`--local`, needs a logged-in `gh`) or a pushed branch (`--url`) |
+| `preview.mjs` * | Screenshots on github.com, of the working copy (`--local`) or a pushed branch (`--url`) |
 | `overview.mjs` * | Draft figures on one image, desktop and phone, light and dark, to agree on a direction |
 | `frames.mjs` * | Contact sheet of SVG animations: even steps, chosen times, or the seam of a loop |
 | `palette.mjs` * | Colours a product already uses, from its images and code |

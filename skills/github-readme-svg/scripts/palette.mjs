@@ -17,7 +17,7 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
-import { args, chromium } from "./lib/browser.mjs";
+import { args, chromium, pngPath } from "./lib/browser.mjs";
 
 const a = args({ defaults: { colors: "6", top: "24", out: "readme-shots/palette.png" } });
 const roots = a._.length ? a._ : ["."];
@@ -200,8 +200,8 @@ if (pw && (imageColors.length || codeColors.length)) {
     (codeColors.length ? `<div style="margin:10px 0 6px">code</div>` + codeColors.map((c) => sw(c.hex, [...c.names][0] ?? `x${c.count}`)).join("") : "") +
     `</div></body>`;
   await page.setContent(html);
-  mkdirSync(dirname(resolve(a.out)), { recursive: true });
-  await page.locator("#s").screenshot({ path: resolve(a.out) });
-  console.log(`\nSwatch sheet -> ${resolve(a.out)}`);
+  mkdirSync(dirname(pngPath(a.out)), { recursive: true });
+  await page.locator("#s").screenshot({ path: pngPath(a.out) });
+  console.log(`\nSwatch sheet -> ${pngPath(a.out)}`);
 }
 await browser?.close();

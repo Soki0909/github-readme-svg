@@ -122,7 +122,8 @@ that failed to load, two versions shown at once, figures wider than the column, 
 GitHub's page replaced the local README (`injection-lost`). The default run can take longer than two
 minutes, so give it a long timeout or run it in the background.
 
-It needs Playwright and a logged-in `gh`. Only the README's text goes to GitHub's Markdown API, to be
+It needs Playwright and the network. A logged-in `gh` is used when there is one; without it the API allows 60
+requests an hour. Only the README's text goes to GitHub's Markdown API, to be
 turned into HTML; nothing is published or stored in a repository. The host page is a public repository page (`--host` to change
 it), or the owner's profile for a profile README, so a private or unpushed repository is checked the
 same way.

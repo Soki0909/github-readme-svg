@@ -38,6 +38,9 @@ export async function chromium({ optional = false } = {}) {
   process.exit(2);
 }
 
+// An output image without an extension gets .png; Playwright refuses a path that has none.
+export const pngPath = (p) => resolve(/\.(png|jpe?g)$/i.test(p) ? p : `${p}.png`);
+
 export function args(spec) {
   // --help / -h: print the comment block at the top of the running script.
   if (process.argv.includes("--help") || process.argv.includes("-h")) {

@@ -135,9 +135,9 @@ This skill does not make up a design or text of its own. It turns the text you a
 |  | What it is for |
 |---|---|
 | An agent that supports Agent Skills | Tested with Claude Code, Codex and Antigravity. |
-| Node.js 18 or later | Used to make the figures and to check them. |
+| Node.js 20 or later | Used to make the figures and to check them. |
 | Playwright | Used to check for cut-off text and to take screenshots. |
-| GitHub CLI (`gh`), logged in | Used to see your README on a GitHub page before you push it. |
+| GitHub CLI (`gh`) | Used to see your README on a GitHub page. Log in, and you can check as often as you like. |
 
 Playwright can be installed in the skill's own folder, so nothing is added to the repository you work on.
 

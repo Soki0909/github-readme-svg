@@ -16,8 +16,8 @@
 //     --host <github url>               page to borrow GitHub's layout from in --local mode
 //                                       (default: a repo page, or a profile page if page=profile)
 //
-// --local renders the Markdown with GitHub's own API (`gh api markdown`, so `gh` must be logged
-// in), swaps local images for data: URLs, and puts the result into the README column of a real
+// --local renders the Markdown with GitHub's own API (through `gh` when it is logged in, or else signed
+// out, up to 60 times an hour), swaps local images for data: URLs, and puts the result into the README column of a real
 // github.com page. Then the layout, CSS and sanitizing are GitHub's own.
 // Each shot is checked for: images that failed to load, two versions of one figure visible at
 // once, and figures wider than the column. Results go to <out>/report.json and the console.
@@ -42,6 +42,26 @@ const clip = a.clip?.split(",").map(Number);
 mkdirSync(out, { recursive: true });
 
 let html = null;
+// GitHub's Markdown API, through `gh`. Without gh, or signed out of it, the API still answers, up to 60
+// times an hour for each network address.
+async function markdown(body) {
+  const input = JSON.stringify(body);
+  try {
+    return execFileSync("gh", ["api", "markdown", "--input", "-"], { input, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["pipe", "pipe", "pipe"] });
+  } catch (e) {
+    const why = e.code === "ENOENT" ? "GitHub CLI (gh) is not installed" : String(e.stderr || e.message).trim().split("\n")[0];
+    console.error(`note  gh did not answer (${why}); using the API without signing in`);
+  }
+  try {
+    const r = await fetch("https://api.github.com/markdown", { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "github-readme-svg" }, body: input });
+    if (r.ok) return await r.text();
+    console.error(`error: GitHub's Markdown API answered ${r.status}. Install gh and run \`gh auth login\`, then try again.`);
+  } catch (e) {
+    console.error(`error: GitHub's Markdown API cannot be reached (${e.cause?.code ?? e.message}). --local needs the network.`);
+  }
+  process.exit(2);
+}
+
 let target = a.url;
 if (a.local || !a.url) {
   const file = a._[0] ?? cfg.readme;
@@ -54,9 +74,8 @@ if (a.local || !a.url) {
     } catch {}
   }
   // mode=markdown renders as a README does (mode=gfm renders as a comment, with hard line breaks).
-  const ghArgs = ["api", "markdown", "-f", "mode=markdown", "-F", `text=@${path}`];
-  if (context) ghArgs.push("-f", `context=${context}`);
-  html = execFileSync("gh", ghArgs, { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+  if (!existsSync(path)) { console.error(`error: no such file: ${path}`); process.exit(2); }
+  html = await markdown({ mode: "markdown", text: readFileSync(path, "utf8"), ...(context && { context }) });
   // The API wraps each image in a link, also inside <picture>. The README page on github.com does
   // not, and an <img> that is not a direct child of <picture> ignores its <source>s, so every
   // figure would show its light, widest version. Unwrap them as the page does.
@@ -68,7 +87,7 @@ if (a.local || !a.url) {
   const ALERT = /<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?:\n|<\/p>)([\s\S]*?)<\/blockquote>/gi;
   const kinds = [...new Set([...html.matchAll(ALERT)].map((m) => m[1].toUpperCase()))];
   if (kinds.length) {
-    const gfm = execFileSync("gh", ["api", "markdown", "-f", "mode=gfm", "-f", "text=" + kinds.map((k) => "> [!" + k + "]\n> x").join("\n\n")], { encoding: "utf8" });
+    const gfm = await markdown({ mode: "gfm", text: kinds.map((k) => "> [!" + k + "]\n> x").join("\n\n") });
     const titles = [...gfm.matchAll(/<p class="markdown-alert-title">[\s\S]*?<\/p>/g)].map((m) => m[0]);
     html = html.replace(ALERT, (all, kind, body) => {
       const title = titles[kinds.indexOf(kind.toUpperCase())];

@@ -12,7 +12,7 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import { args, chromium } from "./lib/browser.mjs";
+import { args, chromium, pngPath } from "./lib/browser.mjs";
 
 const a = args({ defaults: { out: "readme-shots/direction.png", scale: "1" } });
 if (!a._.length) {
@@ -66,10 +66,10 @@ const page = await browser.newPage({ viewport: { width: 1320, height: 900 }, dev
 await page.setContent(`<body style="margin:0;background:#6e7681"><div id="g" style="padding:16px 16px 0;width:max-content">${rows.join("")}</div></body>`);
 await page.waitForFunction(() => [...document.images].every((i) => i.complete));
 const broken = await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length);
-mkdirSync(dirname(resolve(a.out)), { recursive: true });
-await page.locator("#g").screenshot({ path: resolve(a.out) });
+mkdirSync(dirname(pngPath(a.out)), { recursive: true });
+await page.locator("#g").screenshot({ path: pngPath(a.out) });
 await browser.close();
-console.log(`${rows.length} direction(s) -> ${resolve(a.out)}`);
+console.log(`${rows.length} direction(s) -> ${pngPath(a.out)}`);
 if (broken) {
   console.error(`error: ${broken} image(s) could not be drawn (is the SVG valid XML?)`);
   process.exit(1);

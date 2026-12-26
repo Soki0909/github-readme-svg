@@ -14,7 +14,7 @@ the user's choice (`SKILL.md`, "Ask how far to go").
 
 | Part | What drawing it allows | Notes |
 |---|---|---|
-| Title (h1) | Own typeface, logo and name together, a tagline, motion, a look that matches GitHub's exactly | `headings.md` |
+| Title (h1) | Own typeface, logo and name together, the tagline the README already has, motion, a look that matches GitHub's exactly | `headings.md` |
 | Part, section and sub headings | Numbers, labels, a stage beside the title, motion, a visible hierarchy | `headings.md` |
 | Table of contents | Linked entries as cards or a map of the README. As text, a plain list: a Markdown table does not span the column | One linked figure per entry (`href`, `width="49%"` for two columns) |
 | Hero or key visual | What the work is, at a glance | The same facts also stand in the text |

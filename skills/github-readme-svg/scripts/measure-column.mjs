@@ -57,6 +57,7 @@ async function column(w) {
   return c;
 }
 
+console.error("measuring: this opens the page many times and takes about five minutes");
 const samples = [];
 for (let w = +a.from; w < +a.to; w += +a.step) samples.push(w);
 samples.push(+a.to);
