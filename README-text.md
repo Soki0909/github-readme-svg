@@ -10,36 +10,6 @@ Your agent draws titles, headings, diagrams and animated illustrations, and puts
 npx skills add Soki0909/github-readme-svg
 ```
 
-## Usage
-
-Once the skill is installed, ask your agent like this.
-
-**Design a whole README**: Makes everything together, from the title to headings, figures and buttons.
-
-```text
-Make this README look like a landing page
-```
-
-**Turn a process into a figure**: Puts a flow that is explained in text into one figure.
-
-```text
-Turn the processing flow into a figure for the README. It should be readable on phones too
-```
-
-**Rebuild a profile**: Carries the colours and feel of your portfolio site over to the README.
-
-```text
-Redesign my profile README to match my portfolio site
-```
-
-**Repair existing figures**: Redraws figures that are hard to read on phones or in dark mode.
-
-```text
-The README figures are unreadable on phones in dark mode. Fix them
-```
-
-You can ask for a single figure or for a whole README.
-
 ## What it can do
 
 A GitHub README is written in Markdown, which gives you no control over the colour, size or position of text. To add design to a README, you put that part in as an image.
@@ -68,21 +38,53 @@ A single image pasted into a README can break, depending on the reader's screen 
 | Text runs out of its box on another machine | Checks for cut-off and overlapping text in several fonts |
 | Commands can no longer be copied once they are drawn | Keeps commands and code in Markdown, and gives each figure alt text with its content |
 
-### Working the way GitHub does
+### What works on GitHub, and what does not
 
-GitHub shows an SVG in a README as one image, not as part of the web page. Motion and fonts therefore have to be added in a way that works there. The following have been confirmed on GitHub itself.
+When GitHub displays a Markdown file, some features work and others do not. Animation in an SVG plays, for example, but hover effects do nothing.
 
-| To do this | Do it this way | Checked |
-|---|---|---|
-| Make a figure move | Write CSS animation inside the SVG | 2026-11 |
-| Point something out | Add animation that plays by itself (hover effects do not work there) | 2026-12 |
-| Use photos and your own fonts | Embed the files in the SVG | 2026-12 |
-| Open and close a section from its heading | Use a `<picture>` as the heading of `<details>` | 2026-12 |
-| Put an SVG in a README | Save it as a file and load it as an image | 2026-12 |
+The skill includes rules based on what has been tested on GitHub itself. It follows them, and makes figures only with features that work there.
 
-The other results, and how to check them again, are in [`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md).
+| Feature | Works? | How the skill does it | Checked |
+|---|---|---|---|
+| Animation inside an SVG | Yes | Used to make figures and illustrations move | 2026-11 |
+| Hover effects | No | Replaced with animation that plays by itself | 2026-12 |
+| Files loaded from inside an SVG | No | Photos and fonts are embedded in the SVG | 2026-12 |
+| Headings that open and close | Yes | A figure is used as the heading of `<details>` | 2026-12 |
+| SVG written in the Markdown | No | Saved as a file and loaded as an image | 2026-12 |
+
+All the rules, and how to check them again, are in [`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md).
 
 Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest keeping a text-only version alongside, as this README does.
+
+## Usage
+
+Once the skill is installed, tell your agent what you want, like this.
+
+**Design a whole README**: Makes everything together, from the title to headings, figures and buttons.
+
+```text
+Make this README look like a landing page
+```
+
+**Turn a process into a figure**: Puts a flow that is explained in text into one figure.
+
+```text
+Turn the processing flow into a figure for the README. It should be readable on phones too
+```
+
+**Rebuild a GitHub Overview**: Matches the README on your profile page to the colours and feel of your own site.
+
+```text
+Redesign the README on my GitHub Overview to match my portfolio site
+```
+
+**Repair existing figures**: Redraws figures that are hard to read on phones or in dark mode.
+
+```text
+The README figures are unreadable on phones in dark mode. Fix them
+```
+
+You can ask for a single figure or for a whole README.
 
 ## How it works
 
@@ -97,7 +99,7 @@ When you make a request, the agent works in this order.
 
 Along the way, it checks two things with you.
 
-**How much to draw.** You choose one of four levels. Paragraphs and commands stay in Markdown at every level.
+**How much to draw**: you choose one of four levels. Paragraphs and commands stay in Markdown at every level.
 
 | Level | What is drawn |
 |---|---|
@@ -106,14 +108,14 @@ Along the way, it checks two things with you.
 | 3. Headings too | Level 2, plus every heading |
 | 4. Everything | Level 3, plus tables, lists, link buttons and so on |
 
-**What it should look like.** Before drawing everything, the agent shows you drafts on one image. You see how they look on desktop and phone, in light and dark, before it goes on to the rest.
+**The design direction**: before drawing everything, the agent shows you drafts on one image. You see how they look on desktop and phone, in light and dark, before it goes on to the rest.
 
-## It keeps your design and your text
+## Your own design and text
 
 This skill does not make up a design or text of its own. It turns the text you already have into figures, in keeping with your product.
 
-- **The design follows your product**: Colours and feel come from the product's screens and logo, or the repository's `DESIGN.md`. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.
-- **The text is the text you wrote**: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.
+- **Design based on your product**: Colours and feel come from the product's screens and logo, or the repository's `DESIGN.md`. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.
+- **Text based on your README**: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.
 
 ## Requirements
 
@@ -126,7 +128,7 @@ This skill does not make up a design or text of its own. It turns the text you a
 
 Playwright can be installed in the skill's own folder, so nothing is added to the repository you work on.
 
-## Better done another way
+## Tasks better done another way
 
 This skill is for making README figures. For the following, we suggest other ways.
 

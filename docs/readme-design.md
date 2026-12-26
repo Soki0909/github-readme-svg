@@ -26,6 +26,7 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 
 - **Element**: a README page and its parts. The opening shows a sample README turning from text only into five different designs. A desktop and a phone stand side by side, because the same parts are arranged differently for each width.
 - **Page colour**: GitHub decides it, so the sample never changes it: white in light, `#0d1117` in dark, with GitHub's own text colours. Only the pictures (the hero, the steps, the button) take on a look.
+- **Headings**: a word or a noun phrase, never a sentence. The requests under "Usage" are the exception: they say what the reader wants.
 - **Wording**: whole, everyday sentences that start from the premise. A figure stands next to the text it belongs to and shows the same thing.
 - **Subject of the sample**: a pot plant. It can be drawn in any style, and seed, sprout, flower makes a figure of steps. "sprout" is made up, and the README says so.
 - **Section marks**: always the same page, with the part that the section is about in its colour.
@@ -51,3 +52,4 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 | 6. On GitHub | Every width, both themes, both languages | Section lines removed, as GitHub already draws one under each heading; the contents list set in two columns; buttons given room to wrap; Japanese lines broken between phrases. |
 | 7. Honesty and wording | The finished README | The sample had painted whole pages cream, blue and green, which no README can do; the page now keeps GitHub's colours. Text rewritten in natural, positive sentences: the "problems" and "not for" sections became "How it keeps figures clear" and "Where other tools fit better". |
 | 8. Order and premises | The reworded README | Common problems restored to its first wording. Usage first, then "What it can do", which starts from why a README needs images and holds the problems and the GitHub methods. Each request has its own figure right above it, instead of one numbered figure for four. The steps figure is the model for the other explanations: a picture, a short name, one line. The design section says that nothing is made up. |
+| 9. Headings and rules | The reordered README | "What it can do" comes before "Usage". Sentence headings became noun phrases. The GitHub section says which features work and which do not, and that the skill follows tested rules. |

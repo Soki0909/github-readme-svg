@@ -2,12 +2,12 @@
 // figure and its alt text cannot drift apart.
 export const HEADS = ["usage", "problems", "flow", "design", "github", "needs", "elsewhere", "license", "can"];
 export const SUBS = ["problems", "github"]; // inside "can"
-export const TOC = ["usage", "can", "problems", "flow", "design", "needs", "elsewhere", "license"];
+export const TOC = ["can", "problems", "usage", "flow", "design", "needs", "elsewhere", "license"];
 export const C = {
   ja: {
-    heads: ["使い方", "よくある崩れと対応", "作業の進み方", "元のデザインと文章を活かします", "GitHub に合わせた作り方", "必要なもの", "ほかの方法がおすすめの作業", "ライセンス", "できること"],
+    heads: ["使い方", "よくある崩れと対応", "作業の進み方", "元のデザインと文章の活用", "GitHub で使える機能と使えない機能", "必要なもの", "ほかの方法がおすすめの作業", "ライセンス", "できること"],
     toc: ["使い方", "崩れと対応", "進み方", "デザインと文章", "作り方", "必要なもの", "ほかの方法", "ライセンス", "できること"],
-    usage: [["README 全体をデザインする", "タイトルから見出し、図、ボタンまで、まとめて作ります。"], ["処理の流れを図にする", "文章で説明している流れを、1枚の図にまとめます。"], ["プロフィールを作り直す", "ポートフォリオサイトの色や雰囲気を、README に引き継ぎます。"], ["今ある図を直す", "スマホやダークモードで読みにくい図を、読めるように描き直します。"]],
+    usage: [["README 全体をデザインしたい", "タイトルから見出し、図、ボタンまで、まとめて作ります。"], ["処理の流れを図にしたい", "文章で説明している流れを、1枚の図にまとめます。"], ["Overview を作り直したい", "GitHub のプロフィールページに出る README を、自分のサイトの色や雰囲気に合わせます。"], ["今ある図を直したい", "スマホやダークモードで読みにくい図を、読めるように描き直します。"]],
     can: [["タイトル", "名前と紹介を大きく見せる"], ["見出し", "章ごとに絵や色を付ける"], ["仕組みの図", "処理の流れや構成を見せる"], ["画面の紹介", "実際の画面を枠に入れる"], ["表とボタン", "比較やリンクを見やすくする"], ["動くイラスト", "絵や図に動きを付ける"]],
     bugs: [
       ["PC 用の図が縮小され、スマホで文字が読めない", "本文欄の幅ごとに図を描き、どの幅でも文字を 12.5px 以上で表示する"],
@@ -22,21 +22,22 @@ export const C = {
     levels: [["1. 冒頭", "タイトル"], ["2. 図", "1に加えて、仕組みの図、画面、手順"], ["3. 見出しも", "2に加えて、すべての見出し"], ["4. 全部", "3に加えて、表、リスト、リンクのボタンなど"]],
     direction: ["PC", "スマホ", "ライト", "ダーク"],
     directionAlt: "方向を決めるときに見せる画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。",
-    roles: [["デザインは、製品に合わせます", "製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。参考にできるものがないときは、いくつか案を出して、選んでもらってから描きます。", ["画面とロゴ", "DESIGN.md", "依頼の内容"]], ["文章は、今あるものを使います", "README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。", ["文章", "図"]]],
-    tried: ["やりたいこと", "作り方", "確認"],
-    github: [["図を動かす", "SVG の中に CSS アニメーションを書く", "2026-11"], ["目立たせたい所を示す", "自動で動くアニメーションを付ける（マウスを重ねたときの動きは使えないため）", "2026-12"], ["写真や好きなフォントを使う", "ファイルを SVG の中に埋め込む", "2026-12"], ["見出しを押して開閉する", "<details> の見出しに <picture> を入れる", "2026-12"], ["SVG を README に載せる", "ファイルに保存して、画像として読み込む", "2026-12"]],
+    roles: [["製品に合わせたデザイン", "製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。参考にできるものがないときは、いくつか案を出して、選んでもらってから描きます。", ["画面とロゴ", "DESIGN.md", "依頼の内容"]], ["元の説明を使った文章", "README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。", ["文章", "図"]]],
+    tried: ["機能", "使えるか", "このスキルでの作り方", "確認"],
+    works: ["使えない", "使える"],
+    github: [["SVG の中のアニメーション", 1, "図やイラストを動かすときに使う", "2026-11"], ["マウスを重ねたときの動き", 0, "自動で動くアニメーションに替える", "2026-12"], ["SVG から読み込む外部ファイル", 0, "写真やフォントを SVG の中に埋め込む", "2026-12"], ["クリックで開閉する見出し", 1, "<details> の見出しに図を入れる", "2026-12"], ["Markdown に直接書いた SVG", 0, "ファイルに保存して、画像として読み込む", "2026-12"]],
     needs: [["Agent Skills に対応したエージェント", "Claude Code で動作を確認しています。"], ["Node.js 18 以上", "図を作るときと、検査するときに使います。"], ["Playwright", "文字のはみ出しの検査と、画面の撮影に使います。"], ["ログイン済みの GitHub CLI（gh）", "push する前に、GitHub のページで表示を確認するときに使います。"]],
-    notfor: [["README の文章を書く", "スキルを使わずに、エージェントへ直接頼めます。"], ["バッジを付ける", "Shields.io などのサービスで作れます。"], ["Web サイトの図を作る", "HTML と CSS で、サイトに直接組み込めます。"]],
+    notfor: [["README の文章づくり", "スキルを使わずに、エージェントへ直接頼めます。"], ["バッジの追加", "Shields.io などのサービスで作れます。"], ["Web サイトに載せる図", "HTML と CSS で、サイトに直接組み込めます。"]],
     title: "github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。",
-    widths: "作者の GitHub プロフィールの README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は、幅ごとに描き分けてある。",
+    widths: "作者の GitHub の Overview に出る README を、github.com の本文欄の幅 846、618、438、308px で、それぞれライトとダークで表示したもの。題名、リンク、ポートフォリオの案内は、幅ごとに描き分けてある。",
     closing: "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容、ページの背景、本文の色はどれも同じ。",
-    buttons: { lang: ["English", "README.md"], text: ["文字だけの版", "README-text.ja.md"], facts: ["検証結果をすべて見る", "skills/github-readme-svg/references/github-constraints.md"], mit: ["MIT ライセンスの全文", "LICENSE"], notes: ["この README の作り方", "docs/readme-design.md"], tools: ["同梱のツールの一覧", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
+    buttons: { lang: ["English", "README.md"], text: ["文字だけの版", "README-text.ja.md"], facts: ["すべてのルールを見る", "skills/github-readme-svg/references/github-constraints.md"], mit: ["MIT ライセンスの全文", "LICENSE"], notes: ["この README の作り方", "docs/readme-design.md"], tools: ["同梱のツールの一覧", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
     sep: "、", colon: "：", stop: "。",
   },
   en: {
-    heads: ["Usage", "Common problems, and what the skill does", "How it works", "It keeps your design and your text", "Working the way GitHub does", "Requirements", "Better done another way", "License", "What it can do"],
+    heads: ["Usage", "Common problems, and what the skill does", "How it works", "Your own design and text", "What works on GitHub, and what does not", "Requirements", "Tasks better done another way", "License", "What it can do"],
     toc: ["Usage", "Problems", "How it works", "Design, text", "On GitHub", "Requirements", "Other ways", "License", "What it does"],
-    usage: [["Design a whole README", "Makes everything together, from the title to headings, figures and buttons."], ["Turn a process into a figure", "Puts a flow that is explained in text into one figure."], ["Rebuild a profile", "Carries the colours and feel of your portfolio site over to the README."], ["Repair existing figures", "Redraws figures that are hard to read on phones or in dark mode."]],
+    usage: [["Design a whole README", "Makes everything together, from the title to headings, figures and buttons."], ["Turn a process into a figure", "Puts a flow that is explained in text into one figure."], ["Rebuild a GitHub Overview", "Matches the README on your profile page to the colours and feel of your own site."], ["Repair existing figures", "Redraws figures that are hard to read on phones or in dark mode."]],
     can: [["Titles", "show the name and introduction large"], ["Headings", "give each section a picture and colour"], ["Diagrams", "show a flow or a structure"], ["Screens", "put screenshots in a frame"], ["Tables", "make comparisons and links clear"], ["Animation", "make figures and characters move"]],
     bugs: [
       ["A figure made for desktops shrinks, and its text is unreadable on phones", "Draws the figure for each column width and keeps text at 12.5px or more at all of them"],
@@ -51,15 +52,16 @@ export const C = {
     levels: [["1. Opening", "The title"], ["2. Figures", "Level 1, plus diagrams, screens and steps"], ["3. Headings too", "Level 2, plus every heading"], ["4. Everything", "Level 3, plus tables, lists, link buttons and so on"]],
     direction: ["Desktop", "Phone", "Light", "Dark"],
     directionAlt: "An example of the image used to settle on a direction: the sample README for desktop and phone, in light and dark, side by side.",
-    roles: [["The design follows your product", "Colours and feel come from the product's screens and logo, or the repository's DESIGN.md. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.", ["Screens, logo", "DESIGN.md", "Your request"]], ["The text is the text you wrote", "Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.", ["Text", "Figures"]]],
-    tried: ["To do this", "Do it this way", "Checked"],
-    github: [["Make a figure move", "Write CSS animation inside the SVG", "2026-11"], ["Point something out", "Add animation that plays by itself (hover effects do not work there)", "2026-12"], ["Use photos and your own fonts", "Embed the files in the SVG", "2026-12"], ["Open and close a section from its heading", "Use a <picture> as the heading of <details>", "2026-12"], ["Put an SVG in a README", "Save it as a file and load it as an image", "2026-12"]],
+    roles: [["Design based on your product", "Colours and feel come from the product's screens and logo, or the repository's DESIGN.md. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.", ["Screens, logo", "DESIGN.md", "Your request"]], ["Text based on your README", "Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.", ["Text", "Figures"]]],
+    tried: ["Feature", "Works?", "How the skill does it", "Checked"],
+    works: ["No", "Yes"],
+    github: [["Animation inside an SVG", 1, "Used to make figures and illustrations move", "2026-11"], ["Hover effects", 0, "Replaced with animation that plays by itself", "2026-12"], ["Files loaded from inside an SVG", 0, "Photos and fonts are embedded in the SVG", "2026-12"], ["Headings that open and close", 1, "A figure is used as the heading of <details>", "2026-12"], ["SVG written in the Markdown", 0, "Saved as a file and loaded as an image", "2026-12"]],
     needs: [["An agent that supports Agent Skills", "Tested with Claude Code."], ["Node.js 18 or later", "Used to make the figures and to check them."], ["Playwright", "Used to check for cut-off text and to take screenshots."], ["GitHub CLI (gh), logged in", "Used to see your README on a GitHub page before you push it."]],
     notfor: [["Writing the README text", "Ask your agent directly, without the skill."], ["Adding badges", "Services such as Shields.io make them for you."], ["Making figures for a website", "HTML and CSS can go straight into the site."]],
     title: "github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone.",
-    widths: "The author's GitHub profile README as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are drawn for each width.",
+    widths: "The README on the author's GitHub Overview as github.com shows it at four column widths - 846, 618, 438 and 308 px - each in light and dark. The title, the links and the portfolio card are drawn for each width.",
     closing: "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content, the page background and the text colour are the same in all of them.",
-    buttons: { lang: ["日本語", "README.ja.md"], text: ["Text-only version", "README-text.md"], facts: ["See all the results", "skills/github-readme-svg/references/github-constraints.md"], mit: ["Full MIT License", "LICENSE"], notes: ["How this README is made", "docs/readme-design.md"], tools: ["The bundled tools", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
+    buttons: { lang: ["日本語", "README.ja.md"], text: ["Text-only version", "README-text.md"], facts: ["See all the rules", "skills/github-readme-svg/references/github-constraints.md"], mit: ["Full MIT License", "LICENSE"], notes: ["How this README is made", "docs/readme-design.md"], tools: ["The bundled tools", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
     sep: ", ", colon: ": ", stop: ". ",
   },
 };

@@ -34,7 +34,7 @@ for (const l of ["en", "ja"]) {
   add("levels", (W, d) => F.levels(W, d, l), c.levels.map(([a, b]) => q(a, b)).join(c.stop) + c.stop.trim());
   add("direction", (W, d) => F.direction(W, d, l), c.directionAlt);
   add("design", (W, d) => F.design(W, d, l), text(c.roles));
-  add("github", (W, d) => F.github(W, d, l), c.github.map(([a, b, w]) => `${q(a, b)} (${q(c.tried[2], w)})`).join(c.stop) + c.stop.trim());
+  add("github", (W, d) => F.github(W, d, l), c.github.map(([a, ok, b, w]) => `${q(a, c.works[ok])}${c.sep}${b} (${q(c.tried[3], w)})`).join(c.stop) + c.stop.trim());
   add("needs", (W, d) => F.needs(W, d, l), text(c.needs));
   add("elsewhere", (W, d) => F.notFor(W, d, l), text(c.notfor));
 }
