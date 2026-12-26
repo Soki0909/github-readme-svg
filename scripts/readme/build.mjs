@@ -29,6 +29,8 @@ for (const l of ["en", "ja"]) {
   for (const [k, [label, href]] of Object.entries(c.buttons)) { each(`${p}b-${k}`, (W, d) => F.button(d, label), [["", 0]]); figures[`${p}b-${k}`] = { alt: label, href, native: true }; }
   c.usage.forEach(([a, b], i) => add(`use-${i + 1}`, (W, d) => F.use(W, d, l, i), q(a, b)));
   add("can", (W, d) => F.can(W, d, l), c.can.map(([a, b]) => q(a, b)).join(c.stop) + c.stop.trim());
+  add("screens", (W, d) => F.screens(W, d, l), c.screensAlt);
+  add("checks", (W, d) => F.checks(W, d, l), c.checks.map(([a, b]) => q(a, b)).join(c.stop) + c.stop.trim());
   add("problems", (W, d) => F.problems(W, d, l), c.bugs.map(([a, b], i) => `${i + 1}. ${q(a, b)}`).join(c.stop) + c.stop.trim());
   add("flow", (W, d) => F.flow(W, d, l), c.flow.map(([a, b], i) => `${i + 1}. ${q(a, b)}`).join(c.stop) + c.stop + (l === "ja" ? `4〜6 を、${c.loop}。` : `Steps 4 to 6 repeat ${c.loop}.`));
   add("levels", (W, d) => F.levels(W, d, l), c.levels.map(([a, b]) => q(a, b)).join(c.stop) + c.stop.trim());

@@ -27,7 +27,13 @@ npx skills add Soki0909/github-readme-svg
 <!-- /github-readme-svg -->
 </p>
 
-This is the author's GitHub Overview. It is a single README.md, but readers see the figures drawn for their own screen: desktop or phone, light or dark.
+This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.
+
+<p>
+<!-- github-readme-svg:b-overview -->
+<a href="https://github.com/Soki0909"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-overview-dark.svg"><img src="assets/readme/b-overview-light.svg" align="absbottom" alt="See the live Overview"></picture></a>
+<!-- /github-readme-svg -->
+</p>
 
 <p>
 <!-- github-readme-svg:toc-can -->
@@ -71,6 +77,30 @@ These are the kinds of things it can draw.
 <p>
 <!-- github-readme-svg:can -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-narrow-dark.svg"><img src="assets/readme/can-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-compact-dark.svg"><img src="assets/readme/can-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-mid-dark.svg"><img src="assets/readme/can-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/can-dark.svg"><img src="assets/readme/can-light.svg" align="absbottom" alt="Titles: show the name and introduction large. Headings: give each section a picture and colour. Diagrams: show a flow or a structure. Screens: put screenshots in a frame. Tables: make comparisons and links clear. Animation: make figures and characters move."></picture>
+<!-- /github-readme-svg -->
+</p>
+
+<h3><a id="screens"></a>
+<!-- github-readme-svg:h-screens -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-screens-narrow-dark.svg"><img src="assets/readme/h-screens-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-screens-compact-dark.svg"><img src="assets/readme/h-screens-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-screens-mid-dark.svg"><img src="assets/readme/h-screens-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-screens-dark.svg"><img src="assets/readme/h-screens-light.svg" align="absbottom" alt="Every screen width, light and dark"></picture>
+<!-- /github-readme-svg -->
+</h3>
+
+People read a README on phones and desktops, in light mode and dark mode. A GitHub README can switch images to suit the reader's screen width and theme.
+
+This skill makes use of that. By default it draws each figure eight times, for four widths in both light and dark. Readers automatically see the one that suits their screen.
+
+<p>
+<!-- github-readme-svg:screens -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens-narrow-dark.svg"><img src="assets/readme/screens-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens-compact-dark.svg"><img src="assets/readme/screens-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens-mid-dark.svg"><img src="assets/readme/screens-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/screens-dark.svg"><img src="assets/readme/screens-light.svg" align="absbottom" alt="One figure drawn for four widths: a phone in portrait, a tablet in portrait, a tablet in landscape and a desktop with a full window. Each has a light and a dark version, eight in all. The picture, the text and the steps are arranged differently at each width."></picture>
+<!-- /github-readme-svg -->
+</p>
+
+To keep that many versions displaying correctly, the skill comes with its own tools for putting figures into the README and checking them.
+
+<p>
+<!-- github-readme-svg:checks -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/checks-narrow-dark.svg"><img src="assets/readme/checks-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/checks-compact-dark.svg"><img src="assets/readme/checks-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/checks-mid-dark.svg"><img src="assets/readme/checks-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/checks-dark.svg"><img src="assets/readme/checks-light.svg" align="absbottom" alt="Switching: Sets up the README to show each width and theme its own figure. Text size: Checks that text shows at 12.5px or more, from phones to desktops. Text fit: Checks in several fonts that text stays inside its box. On GitHub: Takes screenshots on a GitHub page, at each width and in both themes."></picture>
 <!-- /github-readme-svg -->
 </p>
 

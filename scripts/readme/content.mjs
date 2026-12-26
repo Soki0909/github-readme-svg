@@ -1,11 +1,11 @@
 // Every word the figures carry, in both languages. The alt texts are built from the same data, so a
 // figure and its alt text cannot drift apart.
-export const HEADS = ["usage", "problems", "flow", "design", "github", "needs", "elsewhere", "license", "can"];
-export const SUBS = ["problems", "github"]; // inside "can"
+export const HEADS = ["usage", "problems", "flow", "design", "github", "needs", "elsewhere", "license", "can", "screens"];
+export const SUBS = ["screens", "problems", "github"]; // inside "can"
 export const TOC = ["can", "problems", "usage", "flow", "design", "needs", "elsewhere", "license"];
 export const C = {
   ja: {
-    heads: ["使い方", "よくある崩れと対応", "作業の進み方", "元のデザインと文章の活用", "GitHub で使える機能と使えない機能", "必要なもの", "ほかの方法がおすすめの作業", "ライセンス", "できること"],
+    heads: ["使い方", "よくある崩れと対応", "作業の進み方", "元のデザインと文章の活用", "GitHub で使える機能と使えない機能", "必要なもの", "ほかの方法がおすすめの作業", "ライセンス", "できること", "画面の幅とテーマへの対応"],
     toc: ["使い方", "崩れと対応", "進み方", "デザインと文章", "作り方", "必要なもの", "ほかの方法", "ライセンス", "できること"],
     usage: [["README 全体をデザインしたい", "タイトルから見出し、図、ボタンまで、まとめて作ります。"], ["処理の流れを図にしたい", "文章で説明している流れを、1枚の図にまとめます。"], ["Overview を作り直したい", "GitHub のプロフィールページに出る README を、自分のサイトの色や雰囲気に合わせます。"], ["今ある図を直したい", "スマホやダークモードで読みにくい図を、読めるように描き直します。"]],
     can: [["タイトル", "名前と紹介を大きく見せる"], ["見出し", "章ごとに絵や色を付ける"], ["仕組みの図", "処理の流れや構成を見せる"], ["画面の紹介", "実際の画面を枠に入れる"], ["表とボタン", "比較やリンクを見やすくする"], ["動くイラスト", "絵や図に動きを付ける"]],
@@ -21,6 +21,9 @@ export const C = {
     loop: "きれいに表示されるまで繰り返す",
     levels: [["1. 冒頭", "タイトル"], ["2. 図", "1に加えて、仕組みの図、画面、手順"], ["3. 見出しも", "2に加えて、すべての見出し"], ["4. 全部", "3に加えて、表、リスト、リンクのボタンなど"]],
     direction: ["PC", "スマホ", "ライト", "ダーク"],
+    screens: [["スマホ", "縦向き"], ["タブレット", "縦向き"], ["タブレット", "横向き"], ["PC", "全画面"]],
+    screensAlt: "1つの図を、スマホの縦向き、タブレットの縦向き、タブレットの横向き、PC の全画面の4つの幅に合わせて描いた例。それぞれにライトとダークがあり、合わせて8枚。幅が変わると、絵と文字と手順の並べ方も変わる。",
+    checks: [["切り替えの設定", "幅とテーマごとの図を、自動で README に組み込む"], ["文字の大きさ", "スマホから PC まで、12.5px 以上で出るかを調べる"], ["文字のはみ出し", "複数のフォントで、枠に収まるかを調べる"], ["GitHub での表示", "GitHub のページに当てはめて、幅とテーマごとに撮影する"]],
     directionAlt: "方向を決めるときに見せる画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。",
     roles: [["製品に合わせたデザイン", "製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。参考にできるものがないときは、いくつか案を出して、選んでもらってから描きます。", ["画面とロゴ", "DESIGN.md", "依頼の内容"]], ["元の説明を使った文章", "README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。", ["文章", "図"]]],
     tried: ["機能", "使えるか", "このスキルでの作り方", "確認"],
@@ -31,11 +34,11 @@ export const C = {
     title: "github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。",
     widths: "作者の GitHub の Overview に出る README.md を、PC とスマホの幅で並べたもの。ライトとダークが切り替わる。PC では題名の右に大きなメガネの絵が付き、説明が1行に収まる。スマホでは絵が小さくなり、説明とポートフォリオの案内が幅に合わせて改行される。",
     closing: "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容、ページの背景、本文の色はどれも同じ。",
-    buttons: { lang: ["English", "README.md"], text: ["文字だけの版", "README-text.ja.md"], facts: ["すべてのルールを見る", "skills/github-readme-svg/references/github-constraints.md"], mit: ["MIT ライセンスの全文", "LICENSE"], notes: ["この README の作り方", "docs/readme-design.md"], tools: ["同梱のツールの一覧", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
+    buttons: { overview: ["実際の Overview を見る", "https://github.com/Soki0909"], lang: ["English", "README.md"], text: ["文字だけの版", "README-text.ja.md"], facts: ["すべてのルールを見る", "skills/github-readme-svg/references/github-constraints.md"], mit: ["MIT ライセンスの全文", "LICENSE"], notes: ["この README の作り方", "docs/readme-design.md"], tools: ["同梱のツールの一覧", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
     sep: "、", colon: "：", stop: "。",
   },
   en: {
-    heads: ["Usage", "Common problems, and what the skill does", "How it works", "Your own design and text", "What works on GitHub, and what does not", "Requirements", "Tasks better done another way", "License", "What it can do"],
+    heads: ["Usage", "Common problems, and what the skill does", "How it works", "Your own design and text", "What works on GitHub, and what does not", "Requirements", "Tasks better done another way", "License", "What it can do", "Every screen width, light and dark"],
     toc: ["Usage", "Problems", "How it works", "Design, text", "On GitHub", "Requirements", "Other ways", "License", "What it does"],
     usage: [["Design a whole README", "Makes everything together, from the title to headings, figures and buttons."], ["Turn a process into a figure", "Puts a flow that is explained in text into one figure."], ["Rebuild a GitHub Overview", "Matches the README on your profile page to the colours and feel of your own site."], ["Repair existing figures", "Redraws figures that are hard to read on phones or in dark mode."]],
     can: [["Titles", "show the name and introduction large"], ["Headings", "give each section a picture and colour"], ["Diagrams", "show a flow or a structure"], ["Screens", "put screenshots in a frame"], ["Tables", "make comparisons and links clear"], ["Animation", "make figures and characters move"]],
@@ -51,6 +54,9 @@ export const C = {
     loop: "until it all looks right",
     levels: [["1. Opening", "The title"], ["2. Figures", "Level 1, plus diagrams, screens and steps"], ["3. Headings too", "Level 2, plus every heading"], ["4. Everything", "Level 3, plus tables, lists, link buttons and so on"]],
     direction: ["Desktop", "Phone", "Light", "Dark"],
+    screens: [["Phone", "portrait"], ["Tablet", "portrait"], ["Tablet", "landscape"], ["Desktop", "full window"]],
+    screensAlt: "One figure drawn for four widths: a phone in portrait, a tablet in portrait, a tablet in landscape and a desktop with a full window. Each has a light and a dark version, eight in all. The picture, the text and the steps are arranged differently at each width.",
+    checks: [["Switching", "Sets up the README to show each width and theme its own figure"], ["Text size", "Checks that text shows at 12.5px or more, from phones to desktops"], ["Text fit", "Checks in several fonts that text stays inside its box"], ["On GitHub", "Takes screenshots on a GitHub page, at each width and in both themes"]],
     directionAlt: "An example of the image used to settle on a direction: the sample README for desktop and phone, in light and dark, side by side.",
     roles: [["Design based on your product", "Colours and feel come from the product's screens and logo, or the repository's DESIGN.md. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.", ["Screens, logo", "DESIGN.md", "Your request"]], ["Text based on your README", "Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.", ["Text", "Figures"]]],
     tried: ["Feature", "Works?", "How the skill does it", "Checked"],
@@ -61,7 +67,7 @@ export const C = {
     title: "github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone.",
     widths: "The README.md on the author's GitHub Overview, side by side at desktop and phone width, switching between light and dark. On the desktop a large drawing of glasses sits beside the title and the introduction fits on one line. On the phone the drawing is smaller, and the introduction and the portfolio card wrap to fit.",
     closing: "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content, the page background and the text colour are the same in all of them.",
-    buttons: { lang: ["日本語", "README.ja.md"], text: ["Text-only version", "README-text.md"], facts: ["See all the rules", "skills/github-readme-svg/references/github-constraints.md"], mit: ["Full MIT License", "LICENSE"], notes: ["How this README is made", "docs/readme-design.md"], tools: ["The bundled tools", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
+    buttons: { overview: ["See the live Overview", "https://github.com/Soki0909"], lang: ["日本語", "README.ja.md"], text: ["Text-only version", "README-text.md"], facts: ["See all the rules", "skills/github-readme-svg/references/github-constraints.md"], mit: ["Full MIT License", "LICENSE"], notes: ["How this README is made", "docs/readme-design.md"], tools: ["The bundled tools", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
     sep: ", ", colon: ": ", stop: ". ",
   },
 };

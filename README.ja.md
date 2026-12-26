@@ -27,7 +27,13 @@ npx skills add Soki0909/github-readme-svg
 <!-- /github-readme-svg -->
 </p>
 
-これは、作者の GitHub の Overview です。中身は1つの README.md ですが、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。
+これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。
+
+<p>
+<!-- github-readme-svg:ja-b-overview -->
+<a href="https://github.com/Soki0909"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-overview-dark.svg"><img src="assets/readme/ja-b-overview-light.svg" align="absbottom" alt="実際の Overview を見る"></picture></a>
+<!-- /github-readme-svg -->
+</p>
 
 <p>
 <!-- github-readme-svg:ja-toc-can -->
@@ -71,6 +77,30 @@ GitHub の README は Markdown で書くため、文字の色や大きさ、配�
 <p>
 <!-- github-readme-svg:ja-can -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-can-narrow-dark.svg"><img src="assets/readme/ja-can-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-can-compact-dark.svg"><img src="assets/readme/ja-can-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-can-mid-dark.svg"><img src="assets/readme/ja-can-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-can-dark.svg"><img src="assets/readme/ja-can-light.svg" align="absbottom" alt="タイトル：名前と紹介を大きく見せる。見出し：章ごとに絵や色を付ける。仕組みの図：処理の流れや構成を見せる。画面の紹介：実際の画面を枠に入れる。表とボタン：比較やリンクを見やすくする。動くイラスト：絵や図に動きを付ける。"></picture>
+<!-- /github-readme-svg -->
+</p>
+
+<h3><a id="screens"></a>
+<!-- github-readme-svg:ja-h-screens -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-screens-narrow-dark.svg"><img src="assets/readme/ja-h-screens-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-screens-compact-dark.svg"><img src="assets/readme/ja-h-screens-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-screens-mid-dark.svg"><img src="assets/readme/ja-h-screens-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-screens-dark.svg"><img src="assets/readme/ja-h-screens-light.svg" align="absbottom" alt="画面の幅とテーマへの対応"></picture>
+<!-- /github-readme-svg -->
+</h3>
+
+README は、スマホでも PC でも、ライトモードでもダークモードでも読まれます。GitHub の README では、見る人の画面の幅とテーマに合わせて、表示する画像を切り替えられます。
+
+このスキルは、その仕組みを使います。1つの図を、基本は4種類の幅とライト・ダークの組み合わせで、8枚に描き分けます。見る人には、その中から自分の画面に合った1枚が自動で表示されます。
+
+<p>
+<!-- github-readme-svg:ja-screens -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-screens-narrow-dark.svg"><img src="assets/readme/ja-screens-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-screens-compact-dark.svg"><img src="assets/readme/ja-screens-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-screens-mid-dark.svg"><img src="assets/readme/ja-screens-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-screens-dark.svg"><img src="assets/readme/ja-screens-light.svg" align="absbottom" alt="1つの図を、スマホの縦向き、タブレットの縦向き、タブレットの横向き、PC の全画面の4つの幅に合わせて描いた例。それぞれにライトとダークがあり、合わせて8枚。幅が変わると、絵と文字と手順の並べ方も変わる。"></picture>
+<!-- /github-readme-svg -->
+</p>
+
+枚数が増えても正しく表示されるように、README への組み込みと検査には、スキルに入っている専用のツールを使います。
+
+<p>
+<!-- github-readme-svg:ja-checks -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-checks-narrow-dark.svg"><img src="assets/readme/ja-checks-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-checks-compact-dark.svg"><img src="assets/readme/ja-checks-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-checks-mid-dark.svg"><img src="assets/readme/ja-checks-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-checks-dark.svg"><img src="assets/readme/ja-checks-light.svg" align="absbottom" alt="切り替えの設定：幅とテーマごとの図を、自動で README に組み込む。文字の大きさ：スマホから PC まで、12.5px 以上で出るかを調べる。文字のはみ出し：複数のフォントで、枠に収まるかを調べる。GitHub での表示：GitHub のページに当てはめて、幅とテーマごとに撮影する。"></picture>
 <!-- /github-readme-svg -->
 </p>
 

@@ -25,6 +25,19 @@ These are the kinds of things it can draw.
 - **Tables**: make comparisons and links clear
 - **Animation**: make figures and characters move
 
+### Every screen width, light and dark
+
+People read a README on phones and desktops, in light mode and dark mode. A GitHub README can switch images to suit the reader's screen width and theme.
+
+This skill makes use of that. By default it draws each figure eight times, for four widths in both light and dark. Readers automatically see the one that suits their screen.
+
+To keep that many versions displaying correctly, the skill comes with its own tools for putting figures into the README and checking them.
+
+- **Switching**: Sets up the README to show each width and theme its own figure
+- **Text size**: Checks that text shows at 12.5px or more, from phones to desktops
+- **Text fit**: Checks in several fonts that text stays inside its box
+- **On GitHub**: Takes screenshots on a GitHub page, at each width and in both themes
+
 ### Common problems, and what the skill does
 
 A single image pasted into a README can break, depending on the reader's screen and settings. These are the usual cases, and what the skill does about each.

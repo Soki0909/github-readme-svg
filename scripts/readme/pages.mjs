@@ -6,10 +6,12 @@ import { C, HEADS, SUBS, TOC } from "./content.mjs";
 const T = {
   ja: {
     intro: ["GitHub の README に載せる図を、SVG で作るエージェントスキルです。", "タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
-    widths: "これは、作者の GitHub の Overview です。中身は1つの README.md ですが、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
+    widths: "これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
     usage: "スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。",
     usageEnd: "図を1枚だけ頼むことも、README 全体を頼むこともできます。",
     can: ["GitHub の README は Markdown で書くため、文字の色や大きさ、配置を自由に決めることができません。デザインを加えたいときは、その部分を画像にして載せる必要があります。", "このスキルは、その画像を SVG で作ります。SVG は拡大してもぼやけず、アニメーションも付けられます。文章とコマンドは Markdown のまま残すので、図を増やしても、コマンドはこれまでどおりコピーできます。", "図にできるのは、次のようなものです。"],
+    screens: ["README は、スマホでも PC でも、ライトモードでもダークモードでも読まれます。GitHub の README では、見る人の画面の幅とテーマに合わせて、表示する画像を切り替えられます。", "このスキルは、その仕組みを使います。1つの図を、基本は4種類の幅とライト・ダークの組み合わせで、8枚に描き分けます。見る人には、その中から自分の画面に合った1枚が自動で表示されます。"],
+    checks: "枚数が増えても正しく表示されるように、README への組み込みと検査には、スキルに入っている専用のツールを使います。",
     problems: "図を1枚貼っただけでは、見る人の画面や設定によって表示が崩れることがあります。よくある例と、このスキルでの対応をまとめました。",
     problemsHead: ["README の図でよくあること", "このスキルの対応"],
     github: "GitHub が Markdown ファイルを表示するときには、使える機能と使えない機能があります。たとえば、SVG に付けたアニメーションは動きますが、マウスを重ねたときの動きは使えません。\n\nこのスキルには、実際の GitHub で確かめた結果がルールとして入っています。図は、そのルールに沿って、GitHub で使える機能だけで作ります。",
@@ -34,10 +36,12 @@ const T = {
   },
   en: {
     intro: ["An agent skill that makes the figures for a GitHub README as SVG.", "Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
-    widths: "This is the author's GitHub Overview. It is a single README.md, but readers see the figures drawn for their own screen: desktop or phone, light or dark.",
+    widths: "This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.",
     usage: "Once the skill is installed, tell your agent what you want, like this.",
     usageEnd: "You can ask for a single figure or for a whole README.",
     can: ["A GitHub README is written in Markdown, which gives you no control over the colour, size or position of text. To add design to a README, you put that part in as an image.", "This skill makes those images as SVG. An SVG stays sharp at any size and can be animated. Paragraphs and commands stay in Markdown, so readers can copy commands as before, however many figures you add.", "These are the kinds of things it can draw."],
+    screens: ["People read a README on phones and desktops, in light mode and dark mode. A GitHub README can switch images to suit the reader's screen width and theme.", "This skill makes use of that. By default it draws each figure eight times, for four widths in both light and dark. Readers automatically see the one that suits their screen."],
+    checks: "To keep that many versions displaying correctly, the skill comes with its own tools for putting figures into the README and checking them.",
     problems: "A single image pasted into a README can break, depending on the reader's screen and settings. These are the usual cases, and what the skill does about each.",
     problemsHead: ["What often happens to README figures", "What the skill does"],
     github: "When GitHub displays a Markdown file, some features work and others do not. Animation in an SVG plays, for example, but hover effects do nothing.\n\nThe skill includes rules based on what has been tested on GitHub itself. It follows them, and makes figures only with features that work there.",
@@ -75,8 +79,9 @@ export function writePages(root) {
     const list = (rows) => rows.map(([a, b]) => `- **${a}**${t.colon}${code(b)}`).join("\n");
     if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang", "b-text"); } else say("# github-readme-svg", t.links);
     say(...t.intro, "```sh\nnpx skills add Soki0909/github-readme-svg\n```");
-    if (drawn) { fig("widths"); say(t.widths); fig(...TOC.map((h) => `toc-${h}`)); }
+    if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); fig(...TOC.map((h) => `toc-${h}`)); }
     head("can"); say(...t.can); either("can", list(c.can));
+    head("screens"); say(...t.screens); if (drawn) fig("screens"); say(t.checks); either("checks", list(c.checks));
     head("problems"); say(t.problems); either("problems", table(t.problemsHead, c.bugs));
     head("github"); say(t.github); either("github", table(c.tried, c.github.map(([a, ok, b, w]) => [a, c.works[ok], b, w])));
     if (drawn) fig("b-facts"); else say(...t.facts);

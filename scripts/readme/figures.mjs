@@ -110,25 +110,23 @@ export function button(d, label) {
   return svg(w, 50, `<rect x="1" y="1" width="${w - 2}" height="40" rx="8" fill="${g.pa}" stroke="${g.mu}" stroke-width="1.6"/>${txt(16, 26.5, 15, esc(label), g.ink, B)}${arrow(w - 34, 21, g.ac, 17, 2.2).replace("m-7 -6l7 6l-7 6", "m-6 -5.5l6 5.5l-6 5.5")}`);
 }
 
-// ---------------------------------------------------------------- one README.md on a desktop and a phone, in light and dark
+// ---------------------------------------------------------------- the author's Overview on a desktop and a phone, in light and dark
 const jpg = (f) => `data:image/jpeg;base64,${readFileSync(new URL(`profile/${f}.jpg`, src)).toString("base64")}`;
 const DOC = (x, y, c) => `<path d="M${x} ${y}h9l5 5v13h-14zM${x + 9} ${y}v5h5" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`;
+const sun = (x, y, c) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}"/><path d="M${x} ${y - 8}v2.500M${x} ${y + 5.5}v2.500M${x - 8} ${y}h2.500M${x + 5.5} ${y}h2.500M${x - 5.7} ${y - 5.7}l1.700 1.700M${x + 4} ${y + 4}l1.700 1.700M${x - 5.7} ${y + 5.7}l1.700 -1.700M${x + 4} ${y - 4}l1.700 -1.700" stroke="${c}" stroke-width="1.8"/>`, moon = (x, y, c) => `<path d="M${x + 6} ${y + 2.5}a7 7 0 1 1 -7.500 -9.500a6 6 0 0 0 7.500 9.500z" fill="${c}"/>`;
 export function widths(W, d, l) {
   const g = GH(d), side = W >= 555, b = size(W).b, fs = tiny(W), bar0 = 32, L = 10, D = C[l].direction, a = g.ac;
   // [file, shown px of the source, frame]: the whole column is always in the picture
   const pcW = side ? Math.round(W * 0.665) : W, phW = side ? W - pcW - (W > 700 ? 36 : 26) : Math.round(W * 0.64), pcH = Math.round((pcW * 460) / 1058), phH = Math.round((phW * 524) / 385);
-  const top = side ? 100 : 82, px = side ? W - phW : (W - phW) / 2, py = side ? top : top + bar0 + pcH + 46;
+  const top = side ? 28 : 82, px = side ? W - phW : (W - phW) / 2, py = side ? top : top + bar0 + pcH + 46;
   const screen = (t, dark, c, x, y, w, h, sw, sh, r) => { const k = GH(dark), id = `w${W}${c}${dark ? "d" : "l"}`, name = width("Soki0909 / README.md", fs, false) * 1.12 + 44 < w ? `<tspan fill="${k.mu}">Soki0909 / </tspan>README.md` : "README.md"; return `<clipPath id="${id}"><rect x="${r1(x)}" y="${y}" width="${w}" height="${h + bar0}" rx="${r}"/></clipPath><g clip-path="url(#${id})"><rect x="${r1(x)}" y="${y}" width="${w}" height="${h + bar0}" fill="${k.bg}"/><rect x="${r1(x)}" y="${y}" width="${w}" height="${bar0}" fill="${k.pa}"/><path d="M${r1(x)} ${y + bar0}h${w}" stroke="${k.ln}" stroke-width="1.5"/>${DOC(r1(x + 12), y + 7, k.mu)}<text class="m" x="${r1(x + 34)}" y="${y + 21}" font-size="${fs}" fill="${k.ink}">${name}</text><svg x="${r1(x + 9)}" y="${y + bar0 + 9}" width="${w - 18}" height="${r1(((w - 18) * sh) / sw)}" viewBox="0 0 ${sw} ${sh}"><image href="${jpg(`${t}-${c}`)}" width="${sw}" height="${c === 846 ? 550 : 550}"/></svg></g><rect x="${r1(x + 1)}" y="${y + 1}" width="${w - 2}" height="${h + bar0 - 2}" rx="${r - 1}" fill="none" stroke="${g.mu}" stroke-width="2"/>`; };
   const both = (dark) => { const t = dark ? "dark" : "light"; return screen(t, dark, 846, 0, top, pcW, pcH, 1058, 460, 8) + screen(t, dark, 308, px, py, phW, phH, 385, 524, 16); };
   const label = (x, y, s) => `<text x="${r1(x)}" y="${y}" font-size="${b}" ${B} text-anchor="middle" fill="${g.ink}">${s}</text>`;
-  // the file at the top, and which theme is showing
-  const cw = Math.ceil(9 * fs * 0.62 + 50), cx = side ? pcW * 0.5 + (px + phW / 2 - pcW * 0.5) / 2 - cw / 2 : 1, chip = `<rect x="${r1(cx)}" y="1" width="${cw}" height="36" rx="6" fill="${g.pa}" stroke="${a}" stroke-width="2"/>${DOC(r1(cx + 13), 10, a)}<text class="m" x="${r1(cx + 36)}" y="24.500" font-size="${fs}" ${B} fill="${g.ink}">README.md</text>`;
-  const kw = Math.max(width(D[2], b, true), width(D[3], b, true)) + 42, tw = kw * 2 + 6, tx = side ? (pcW - tw) / 2 : W - tw - 1, ty = side ? top + bar0 + pcH + (py + bar0 + phH - top - bar0 - pcH - 38) / 2 : 1;
-  const sun = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="${g.ink}"/><path d="M${x} ${y - 8}v2.500M${x} ${y + 5.5}v2.500M${x - 8} ${y}h2.500M${x + 5.5} ${y}h2.500M${x - 5.7} ${y - 5.7}l1.700 1.700M${x + 4} ${y + 4}l1.700 1.700M${x - 5.7} ${y + 5.7}l1.700 -1.700M${x + 4} ${y - 4}l1.700 -1.700" stroke="${g.ink}" stroke-width="1.8"/>`, moon = (x, y) => `<path d="M${x + 6} ${y + 2.5}a7 7 0 1 1 -7.500 -9.500a6 6 0 0 0 7.500 9.500z" fill="${g.ink}"/>`;
-  const X = (k) => r1(k * kw), toggle = `<g transform="translate(${r1(tx)} ${r1(ty)})"><rect width="${r1(tw)}" height="38" rx="19" fill="${g.pa}" stroke="${g.ln}" stroke-width="1.5"/><rect class="k" x="${r1(3 + X(d ? 1 : 0))}" y="3" width="${r1(kw)}" height="32" rx="16" fill="${g.bg}" stroke="${a}" stroke-width="2"/>${[0, 1].map((k) => `${(k ? moon : sun)(r1(3 + X(k) + 18), 19)}<text x="${r1(3 + X(k) + 31)}" y="${r1(19 + b * 0.36)}" font-size="${b}" ${B} fill="${g.ink}">${D[2 + k]}</text>`).join("")}</g>`;
+  // which theme is showing
+  const kw = Math.max(width(D[2], b, true), width(D[3], b, true)) + 42, tw = kw * 2 + 6, tx = ((side ? pcW : W) - tw) / 2, ty = side ? top + bar0 + pcH + (py + bar0 + phH - top - bar0 - pcH - 38) / 2 : 1;
+  const X = (k) => r1(k * kw), toggle = `<g transform="translate(${r1(tx)} ${r1(ty)})"><rect width="${r1(tw)}" height="38" rx="19" fill="${g.pa}" stroke="${g.ln}" stroke-width="1.5"/><rect class="k" x="${r1(3 + X(d ? 1 : 0))}" y="3" width="${r1(kw)}" height="32" rx="16" fill="${g.bg}" stroke="${a}" stroke-width="2"/>${[0, 1].map((k) => `${(k ? moon : sun)(r1(3 + X(k) + 18), 19, g.ink)}<text x="${r1(3 + X(k) + 31)}" y="${r1(19 + b * 0.36)}" font-size="${b}" ${B} fill="${g.ink}">${D[2 + k]}</text>`).join("")}</g>`;
   const css = `.o{opacity:0;animation:o ${L}s ease-in-out infinite}@keyframes o{0%,42%{opacity:0}48%,92%{opacity:1}98%,100%{opacity:0}}.k{animation:k ${L}s ease-in-out infinite}@keyframes k{0%,42%{transform:none}48%,92%{transform:translateX(${(d ? -1 : 1) * r1(kw)}px)}98%,100%{transform:none}}`;
-  const mid = cx + cw / 2, lines = side ? `<path d="M${r1(mid)} 38v12M${r1(pcW / 2)} 62v-4a8 8 0 0 1 8 -8H${r1(px + phW / 2 - 8)}a8 8 0 0 1 8 8v4" fill="none" stroke="${a}" stroke-width="2"/>` : "";
-  return svg(W, py + bar0 + phH + 2, `${lines}${chip}${toggle}${label(side ? pcW / 2 : W / 2, top - 12, D[0])}${label(px + phW / 2, py - 12, D[1])}${both(d)}<g class="o motion">${both(!d)}</g>`, css);
+  return svg(W, py + bar0 + phH + 2, `${toggle}${label(side ? pcW / 2 : W / 2, top - 12, D[0])}${label(px + phW / 2, py - 12, D[1])}${both(d)}<g class="o motion">${both(!d)}</g>`, css);
 }
 
 // ---------------------------------------------------------------- usage: one figure above each request, showing before and after
@@ -148,8 +146,18 @@ export function use(W, d, l, i) {
 }
 
 // ---------------------------------------------------------------- what it can draw, set like the steps of "how it works"
+function gallery(W, d, items, pic, n, css = "") { // pictures are 84 x 84
+  const g = GH(d), { b, t } = size(W), cw = W / n;
+  let out = "", y = 0;
+  for (let r = 0; r < items.length; r += n) {
+    let h = 0;
+    for (let k = 0; k < n; k++) { const [p, q] = items[r + k], x = k * cw + cw / 2, m = cw - 12, A = block(p, x, y + 92, m, t, g.ink, true, 1.35, true), Q = block(q, x, y + 94 + A.h, m, b - (n === 6 ? 0.5 : 0), g.mu, false, 1.42, true); out += `<g transform="translate(${r1(x - 42)} ${r1(y)})">${pic[r + k]()}</g>${A.svg}${Q.svg}`; h = Math.max(h, 94 + A.h + Q.h); }
+    y += h + 22;
+  }
+  return svg(W, y - 16, out, css);
+}
 export function can(W, d, l) {
-  const g = GH(d), a = ACC[8][d ? 1 : 0], M = g.mu, T = g.ink, { b, t } = size(W), n = W > 700 ? 6 : W > 400 ? 3 : 2, cw = W / n, soft = d ? "#1c232d" : "#eef1f4";
+  const g = GH(d), a = ACC[8][d ? 1 : 0], M = g.mu, T = g.ink, { b, t } = size(W), n = W > 700 ? 6 : W > 400 ? 3 : 2, soft = d ? "#1c232d" : "#eef1f4";
   const css = `.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}`;
   const pic = [ // 84 x 84 each
     () => frame(1, 14, 82, 58, soft, M) + bar(10, 33, 38, 10, T) + bar(10, 49, 28, 5, M) + pot(66, 71, 0.46, a),
@@ -159,13 +167,42 @@ export function can(W, d, l) {
     () => frame(1, 8, 82, 44, g.bg, M) + `<path d="M1.800 21V14a5.200 5.200 0 0 1 5.200 -5.200h70a5.200 5.200 0 0 1 5.200 5.200v7z" fill="${soft}"/><path d="M2 36.500h80M36 21v30" stroke="${M}" stroke-width="1.200"/>${bar(9, 13, 18, 4, T)}${bar(43, 13, 24, 4, T)}${[0, 1].map((k) => bar(9, 27 + k * 15, 18, 4, M) + bar(43, 27 + k * 15, [30, 22][k], 4, M)).join("")}<rect x="1" y="59" width="50" height="20" rx="6" fill="${a}"/>${arrow(17, 69, g.bg, 17, 2.4).replace("m-7 -6l7 6l-7 6", "m-5 -4.500l5 4.500l-5 4.500")}`,
     () => `<g class="sw">${pot(42, 78, 0.6, a)}</g><path d="M16 14q-9 12 -7 26M68 14q9 12 7 26" fill="none" stroke="${a}" stroke-width="2.8" stroke-linecap="round"/>`,
   ];
-  let out = "", y = 0;
-  for (let r = 0; r < 6; r += n) {
-    let h = 0;
-    for (let k = 0; k < n; k++) { const [p, q] = C[l].can[r + k], x = k * cw + cw / 2, m = cw - 12, A = block(p, x, y + 92, m, t, T, true, 1.35, true), Q = block(q, x, y + 94 + A.h, m, b - (n === 6 ? 0.5 : 0), M, false, 1.42, true); out += `<g transform="translate(${r1(x - 42)} ${r1(y)})">${pic[r + k]()}</g>${A.svg}${Q.svg}`; h = Math.max(h, 94 + A.h + Q.h); }
-    y += h + 22;
+  return gallery(W, d, C[l].can, pic, n, css);
+}
+
+// ---------------------------------------------------------------- one figure, laid out for four widths and two themes
+const COLS = [[108, 324], [153, 460], [206, 620], [279, 838]]; // drawn here at a third of the real width
+function layout(k, dark, a) { // COLS[k][0] x 170
+  const g = GH(dark), w = COLS[k][0], M = g.mu, T = g.ink, soft = dark ? "#1c232d" : "#eef1f4", step = (x, y, tw, th, n) => `<rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="4" fill="${g.bg}" stroke="${a}" stroke-width="2"/>${pot(x + tw / 2, y + th - 5, Math.min(0.3, (th - 8) / (n === 2 ? 150 : 95)), a, n)}`;
+  const body = [
+    () => pot(54, 62, 0.35, a) + bar(20, 68, 68, 9, T) + bar(28, 82, 52, 4, M) + [0, 1].map((n) => step(16 + n * 40, 100, 36, 28, n)).join("") + step(16, 132, 76, 30, 2),
+    () => bar(14, 24, 62, 10, T) + bar(14, 40, 74, 4, M) + bar(14, 49, 56, 4, M) + pot(122, 72, 0.42, a) + [0, 1].map((n) => step(14 + n * 65, 84, 60, 34, n)).join("") + step(14, 123, 125, 36, 2),
+    () => bar(16, 24, 84, 11, T) + bar(16, 42, 104, 4, M) + bar(16, 52, 80, 4, M) + pot(168, 84, 0.5, a) + [0, 1, 2].map((n) => step(16 + n * 60, 98, 54, 54, n)).join(""),
+    () => pot(48, 128, 0.95, a) + bar(98, 26, 116, 13, T) + bar(98, 47, 160, 5, M) + bar(98, 58, 128, 5, M) + [0, 1, 2].map((n) => step(98 + n * 56, 84, 50, 56, n)).join(""),
+  ][k]();
+  return `<rect x="1" y="1" width="${w - 2}" height="168" rx="8" fill="${g.bg}" stroke="${M}" stroke-width="2"/><rect x="8" y="8" width="${w - 16}" height="154" rx="4" fill="${soft}"/>${body}`;
+}
+export function screens(W, d, l) {
+  const g = GH(d), a = (k) => ACC[9][k], S = C[l].screens, { b, t } = size(W), tall = W < 400, at = (x, y, z, k, dark) => `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(COLS[k][0] * z)}" height="${r1(170 * z)}" viewBox="0 0 ${COLS[k][0]} 170">${layout(k, dark, a(dark ? 1 : 0))}</svg>`;
+  const theme = (x, y, k) => (k ? moon : sun)(x + 8, y, g.ink) + txt(x + 22, r1(y + b * 0.36), b, C[l].direction[2 + k], g.ink, B);
+  if (tall) { // one row for each width, light and dark side by side
+    const z = 0.415, x0 = 84, step = 170 * z + 16, x1 = x0 + 279 * z + 8;
+    return svg(W, 34 + step * 4 - 14, theme(x0, 12, 0) + theme(r1(x1), 12, 1) + COLS.map((_, k) => { const y = 34 + k * step, m = y + 85 * z; return txt(0, r1(m - 4), b, S[k][0], g.ink, B) + txt(0, r1(m + 16), 14.5, S[k][1], g.mu) + at(x0, y, z, k, false) + at(x1, y, z, k, true); }).join(""));
   }
-  return svg(W, y - 16, out, css);
+  const gap = W > 700 ? 28 : W > 555 ? 22 : 14, z = (W - gap * 3) / 746, h = 170 * z;
+  let x = 0, out = theme(0, 12, 0) + theme(0, r1(34 + h + 26), 1);
+  const y2 = 34 + h + 48, yl = y2 + h + 8;
+  COLS.forEach(([w], k) => { const cx = x + (w * z) / 2; out += at(x, 34, z, k, false) + at(x, y2, z, k, true) + txt(r1(cx), r1(yl + 18), t - 1, S[k][0], g.ink, `${B} text-anchor="middle"`) + txt(r1(cx), r1(yl + 39), b, S[k][1], g.mu, 'text-anchor="middle"'); x += w * z + gap; });
+  return svg(W, yl + 48, out);
+}
+export function checks(W, d, l) {
+  const g = GH(d), a = ACC[9][d ? 1 : 0], M = g.mu, T = g.ink, soft = d ? "#1c232d" : "#eef1f4", tick = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="${a}" stroke="${g.bg}" stroke-width="2.5"/><path d="M${x - 5} ${y}l3.500 3.500l6.500 -7" fill="none" stroke="${g.bg}" stroke-width="2.6"/>`;
+  return gallery(W, d, C[l].checks, [
+    () => frame(1, 26, 26, 32, g.bg, M, 4) + pot(14, 54, 0.26, a) + `<path d="M29 42h8M37 16v52M37 16h8M37 42h8M37 68h8" fill="none" stroke="${a}" stroke-width="2.4"/>` + frame(48, 4, 14, 22, g.bg, M, 3) + frame(48, 32, 24, 20, g.bg, M, 3) + frame(48, 58, 35, 20, "#0d1117", M, 3) + bar(51.5, 13, 7, 3, a) + bar(53, 40, 14, 3, a) + bar(54, 66, 23, 3, a),
+    () => frame(1, 10, 62, 62, g.bg, M) + `<text x="32" y="54" font-size="38" ${B} text-anchor="middle" fill="${T}">A</text><path d="M74 26v32M69 26h10M69 58h10" stroke="${a}" stroke-width="2.6"/>`,
+    () => frame(1, 10, 76, 62, g.bg, M) + `<rect x="11" y="24" width="56" height="16" rx="3" fill="none" stroke="${a}" stroke-width="2" stroke-dasharray="4 3"/>` + bar(16, 29, 46, 6, T) + bar(11, 49, 52, 4, M) + bar(11, 58, 36, 4, M) + tick(71, 66),
+    () => frame(1, 10, 78, 62, g.bg, M) + `<path d="M1.800 24V16a5.200 5.200 0 0 1 5.200 -5.200h66a5.200 5.200 0 0 1 5.200 5.200v8z" fill="${soft}"/>${[0, 1, 2].map((k) => `<circle cx="${9 + k * 7}" cy="17.500" r="2" fill="${M}"/>`).join("")}` + bar(10, 34, 28, 7, T) + bar(10, 48, 32, 4, M) + bar(10, 57, 24, 4, M) + pot(56, 63, 0.36, a) + tick(73, 68),
+  ], W > 700 ? 4 : 2);
 }
 
 // ---------------------------------------------------------------- problems: the sample README breaks and is mended

@@ -101,6 +101,14 @@
       "borrow": "stretch",
       "width": "49%"
     },
+    "h-screens": {
+      "alt": "Every screen width, light and dark"
+    },
+    "b-overview": {
+      "alt": "See the live Overview",
+      "href": "https://github.com/Soki0909",
+      "native": true
+    },
     "b-lang": {
       "alt": "日本語",
       "href": "README.ja.md",
@@ -145,6 +153,12 @@
     },
     "can": {
       "alt": "Titles: show the name and introduction large. Headings: give each section a picture and colour. Diagrams: show a flow or a structure. Screens: put screenshots in a frame. Tables: make comparisons and links clear. Animation: make figures and characters move."
+    },
+    "screens": {
+      "alt": "One figure drawn for four widths: a phone in portrait, a tablet in portrait, a tablet in landscape and a desktop with a full window. Each has a light and a dark version, eight in all. The picture, the text and the steps are arranged differently at each width."
+    },
+    "checks": {
+      "alt": "Switching: Sets up the README to show each width and theme its own figure. Text size: Checks that text shows at 12.5px or more, from phones to desktops. Text fit: Checks in several fonts that text stays inside its box. On GitHub: Takes screenshots on a GitHub page, at each width and in both themes."
     },
     "problems": {
       "alt": "1. A figure made for desktops shrinks, and its text is unreadable on phones: Draws the figure for each column width and keeps text at 12.5px or more at all of them. 2. Text and lines disappear into the background in dark mode: Draws light and dark versions separately. 3. <picture> is set up, yet desktops show the phone version: Writes <picture> in a form that GitHub does not rewrite. 4. Photos and fonts that show locally are missing on GitHub: Embeds photos and fonts in the SVG. 5. Text runs out of its box on another machine: Checks for cut-off and overlapping text in several fonts. 6. Commands can no longer be copied once they are drawn: Keeps commands and code in Markdown, and gives each figure alt text with its content."
@@ -272,6 +286,14 @@
       "borrow": "stretch",
       "width": "49%"
     },
+    "ja-h-screens": {
+      "alt": "画面の幅とテーマへの対応"
+    },
+    "ja-b-overview": {
+      "alt": "実際の Overview を見る",
+      "href": "https://github.com/Soki0909",
+      "native": true
+    },
     "ja-b-lang": {
       "alt": "English",
       "href": "README.md",
@@ -316,6 +338,12 @@
     },
     "ja-can": {
       "alt": "タイトル：名前と紹介を大きく見せる。見出し：章ごとに絵や色を付ける。仕組みの図：処理の流れや構成を見せる。画面の紹介：実際の画面を枠に入れる。表とボタン：比較やリンクを見やすくする。動くイラスト：絵や図に動きを付ける。"
+    },
+    "ja-screens": {
+      "alt": "1つの図を、スマホの縦向き、タブレットの縦向き、タブレットの横向き、PC の全画面の4つの幅に合わせて描いた例。それぞれにライトとダークがあり、合わせて8枚。幅が変わると、絵と文字と手順の並べ方も変わる。"
+    },
+    "ja-checks": {
+      "alt": "切り替えの設定：幅とテーマごとの図を、自動で README に組み込む。文字の大きさ：スマホから PC まで、12.5px 以上で出るかを調べる。文字のはみ出し：複数のフォントで、枠に収まるかを調べる。GitHub での表示：GitHub のページに当てはめて、幅とテーマごとに撮影する。"
     },
     "ja-problems": {
       "alt": "1. PC 用の図が縮小され、スマホで文字が読めない：本文欄の幅ごとに図を描き、どの幅でも文字を 12.5px 以上で表示する。2. ダークモードで文字や線が背景に埋もれる：ライト用とダーク用を別々に描く。3. <picture> を設定したのに、PC でスマホ用の図が表示される：GitHub に書き換えられない形で <picture> を書く。4. 手元では表示される写真やフォントが、GitHub では表示されない：写真とフォントを SVG の中に埋め込む。5. 別の環境で文字が枠からはみ出す：複数のフォントで文字のはみ出しと重なりを検査する。6. 図にしたら、コマンドをコピーできなくなった：コマンドとコードは Markdown のまま残し、図には内容を書いた代替テキストを付ける。"
