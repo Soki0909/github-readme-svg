@@ -59,7 +59,7 @@ The skill includes rules based on what has been tested on GitHub itself. It foll
 
 | Feature | Works? | How the skill does it | Checked |
 |---|---|---|---|
-| Animation inside an SVG | Yes | Used to make figures and illustrations move | 2026-11 |
+| Animation inside an SVG | Yes | Used to make figures and illustrations move | 2026-12 |
 | Hover effects | No | Replaced with animation that plays by itself | 2026-12 |
 | Files loaded from inside an SVG | No | Photos and fonts are embedded in the SVG | 2026-12 |
 | Headings that open and close | Yes | A figure is used as the heading of `<details>` | 2026-12 |

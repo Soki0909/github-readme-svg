@@ -11,7 +11,7 @@ and which ways of building them work. What they look like comes from the design 
 4. Headings at every width
 5. Checks
 
-## 1. What GitHub keeps for a drawn heading (confirmed 2026-12-17)
+## 1. What GitHub keeps for a drawn heading (confirmed 2026-12-27)
 
 Re-check: `gh api markdown -f mode=gfm -F text=@test.md` shows the HTML;
 `gh api repos/<owner>/<repo>/readme -H "Accept: application/vnd.github.html"` shows a pushed README
@@ -21,7 +21,7 @@ as github.com renders it, with the anchors GitHub adds.
 |---|---|
 | `## <picture>…</picture>` or `<h2><picture>…</picture></h2>` (any level 1-6) | Stays a real heading: same level, GitHub's heading spacing, the bottom rule under h1 and h2 |
 | A heading that is only an image | GitHub's automatic anchor becomes `#`, `#-1`, `#-2`…, and the heading's name in GitHub's outline and permalink is empty (`alt` is not used). Put `<a id="name"></a>` inside the heading for a stable link; GitHub prefixes it with `user-content-`, and `#name` links still work |
-| A heading with real text and images mixed (`## <img …> Install`) | Keeps its name in the outline and its automatic anchor from the text |
+| A heading with real text and images mixed (`## <img …> Install`) | Keeps its name in the outline and its automatic anchor from the text. With the image first, the space after it counts: the anchor is `#-install`, not `#install`. Leave the space out, or add an `<a id>`, when links to it matter |
 | `<br>` inside a heading | Works: a second line, or a drawn line under the text |
 | `<h2 align="center">` | `align` is kept |
 | `<img align="absbottom">` / `absmiddle` inside a heading | Kept; `absbottom` puts the image on the text baseline so spacing matches a text heading |
@@ -48,7 +48,8 @@ Mix freely. Each item says what it gives and what it costs.
 
   A mark beside real heading text is decoration: give it `alt=""` (the text names the heading;
   `picture.mjs check` does not warn about it there). Wrap it in `<a href="#that-heading">` so
-  GitHub does not wrap it in a link to the image file. Write this markup by hand or from the
+  GitHub does not wrap it in a link to the image file, and give the heading `<a id="that-heading"></a>`, because the
+  space after the mark changes the automatic anchor (section 1). Write this markup by hand or from the
   generator: a `github-readme-svg:` region cannot sit on a `## ` line. A region does work inside
   `<h1>…</h1>` on lines of its own.
 - **A heading that matches GitHub's exactly.** Draw text at GitHub's heading size (h1 32px, h2

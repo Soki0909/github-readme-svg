@@ -34,6 +34,8 @@ How to draw figures that stay sharp and survive GitHub's restrictions. What GitH
   single `<text>` still wins; a `text{...}` rule would override it.
   - Body: `svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"}`
   - Code: `ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace`
+  GitHub's own list now starts with `"Mona Sans VF"`, but the page does not load that font for a signed-out
+  reader, so the text still falls to the system fonts above (seen 2026-12-27; signed in was not checked).
 - **Measure before placing.** The reader's own font draws the text, so widths differ by platform:
   Japanese can be about 14% wider on Android or Apple than in Windows' Yu Gothic UI, Latin differs less.
   Measure with a table of glyph advances or in a headless browser, lay out for the widest, and leave
@@ -50,7 +52,7 @@ How to draw figures that stay sharp and survive GitHub's restrictions. What GitH
   `picture.mjs tiers` prints for the tier.
 - **Passing for GitHub's own Markdown** (a figure that reads as ordinary Markdown at first):
   measure GitHub's rendering in a headless browser and draw with the same values. Measured on a
-  repository README (re-check when GitHub changes): body 16px, line height 24px, baseline 18px
+  repository README 2026-12-27 (re-check when GitHub changes): body 16px, line height 24px, baseline 18px
   below the line top; h1 32px, h2 24px, h3 20px, weight 600; inline code 13.6px monospace with
   5.44px side padding on a 6px-radius background; list indent 32px, 4px between items, bullets a
   filled circle (r 3), an open circle (r 2.75), a square (6px); table cells 6px by 13px with 1px
@@ -66,7 +68,7 @@ How to draw figures that stay sharp and survive GitHub's restrictions. What GitH
 - Draw panels, bands and cards per theme, and test them on dark dimmed (`#212830`) as well as dark.
 - GitHub's own neutrals, for text that sits next to the page's text and for contrast checks:
   light text `#1f2328`, muted `#59636e`, border `#d1d9e0`;
-  dark text `#f0f6fc`, muted `#9198a1`, border `#3d444d`.
+  dark text `#f0f6fc` (`#d1d7e0` in dark dimmed), muted `#9198a1`, border `#3d444d`.
 - Put the palette in CSS classes (`.fg`, `.muted`, `.box`, `.accent-1`) and write the theme by
   swapping one class table; drawing code then never mentions a hex value.
 - **Gradient text: draw it as `<path>`.** iOS Safari rasterises `<text>` with a gradient fill at low
@@ -172,7 +174,7 @@ design time first, then the keyframes:
 5. **The still state is the reading state**: the base style (what reduced motion and a stopped
    animation show) and the loop's first frame both have all content in place, so a reader who
    arrives at any moment of the first second sees a complete figure. Nothing may be hidden at 0%, not
-   even for an instant: an image that is still off screen is held at its first frame, and shows up blank.
+   even for an instant: an image that is still off screen can be held at its first frame (Firefox), and shows up blank.
 6. **Check beats, not just the loop**: shoot `frames.mjs` at each beat boundary and halfway through
    each beat. Motion bugs are invisible in a single screenshot.
 

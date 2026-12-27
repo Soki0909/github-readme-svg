@@ -294,10 +294,11 @@ function textLinks(text, file) {
 
 // In-page links (#anchor) whose target is neither an explicit id nor the automatic anchor of a text
 // heading. GitHub makes a heading's anchor from its text (lower case, punctuation removed, spaces as
-// "-", "-1", "-2" for repeats); a heading that is only an image gets an empty name, so it needs an
+// "-", "-1", "-2" for repeats). A space between an image and the text counts: "## <img …> Install" is
+// #-install. A heading that is only an image gets an empty name, so it needs an
 // <a id>. Only warns: the rendered page is the final word.
 function slug(t) {
-  return t.trim().toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "").replace(/\s/g, "-");
+  return t.replace(/^[\r\n]+|[\r\n]+$|&nbsp;/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "").replace(/\s/g, "-");
 }
 function brokenAnchors(text, file) {
   const targets = new Set();
@@ -309,14 +310,17 @@ function brokenAnchors(text, file) {
     const base = slug(plain);
     const n = seen.get(base) ?? 0;
     seen.set(base, n + 1);
-    if (base) targets.add(n ? `${base}-${n}` : base);
+    if (/[^-]/.test(base)) targets.add(n ? `${base}-${n}` : base);
   }
   const out = [];
   const links = [...text.matchAll(/href="#([^"]+)"/g), ...text.matchAll(/\]\(#([^)\s]+)\)/g)];
   for (const m of links) {
     let id = m[1];
     try { id = decodeURIComponent(id); } catch {}
-    if (!targets.has(id) && !targets.has(id.toLowerCase())) out.push(`${file}:${text.slice(0, m.index).split("\n").length} link to #${m[1]} has no matching <a id> or text heading`);
+    if (targets.has(id) || targets.has(id.toLowerCase())) continue;
+    const near = [`-${id}`, `${id}-`, `-${id}-`].find((x) => targets.has(x.toLowerCase()));
+    out.push(`${file}:${text.slice(0, m.index).split("\n").length} link to #${m[1]} has no matching <a id> or text heading` +
+      (near ? ` (the space beside the heading's image makes it #${near.toLowerCase()}: link to that, or add <a id="${id}"></a> to the heading)` : ""));
   }
   return [...new Set(out)];
 }

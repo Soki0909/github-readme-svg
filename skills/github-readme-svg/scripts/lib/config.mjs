@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 export const INF = 100000;
 
 // Width of GitHub's README column (article.markdown-body content box) as a function of the
-// viewport width, measured with headless Chromium (no scrollbar) while logged out, 2026-12-17.
+// viewport width, measured with headless Chromium (no scrollbar) while logged out, 2026-12-27.
 // Each segment is [fromViewport, toViewport, offset]: column = viewport - scrollbar + offset.
 // `cap` is the widest the column ever gets. Re-measure with measure-column.mjs when GitHub changes.
 export const PAGES = {
