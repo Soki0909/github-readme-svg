@@ -294,8 +294,9 @@ function check(file) {
   REGION.lastIndex = 0;
   for (const w of brokenAnchors(text, file)) warns.push(w);
   if (cfg.textLinks === false) {
-    errors.push(...textLinks(text, file));
-    warns.push(...codeUrls(readFileSync(join(cfg.root, file), "utf8"), file)); // text has its code blanked
+    const raw = readFileSync(join(cfg.root, file), "utf8"); // text has its code blanked
+    errors.push(...textLinks(raw, file));
+    warns.push(...codeUrls(raw, file));
   }
   if (!existsSync(join(cfg.root, cfg.hide)) && pics.some((p) => p.sources.some((s) => s.zero)))
     errors.push(`${cfg.hide} does not exist (copy assets/hide.svg from the skill)`);
@@ -303,22 +304,28 @@ function check(file) {
 }
 
 // Links a reader sees as blue text: Markdown links, <a href> around words, reference definitions and
-// bare URLs. Links around an image, and anything in code or comments, are fine. Offsets are kept.
-function textLinks(text, file) {
+// bare URLs. Links around an image, and anything in code or comments, are fine. Code inside a link's words
+// is still a blue link ([`file.md`](file.md)), so inline code becomes CODE marks, not spaces. Offsets are kept.
+function textLinks(raw, file) {
+  const CODE = "\uE000";
+  const text = blankFences(raw, CODE);
   const blank = (s, re) => s.replace(re, (m) => m.replace(/[^\n]/g, " "));
-  let t = blank(blank(text, /<!--[\s\S]*?-->/g), /(`+)(?!`)[\s\S]*?[^`]\1(?!`)/g);
+  let t = blank(text, /<!--[\s\S]*?-->/g).replace(/(`+)(?!`)[\s\S]*?[^`]\1(?!`)/g, (m) => m.replace(/[^\n]/g, CODE));
   const out = [];
   const add = (at, what) => out.push([at, `${file}:${text.slice(0, at).split("\n").length} text link "${what.trim().replace(/\s+/g, " ").slice(0, 60)}" (config textLinks is false: draw it as a linked figure)`]);
   const words = (s) => s.replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>/g, "").trim();
   const take = (re, label) => {
-    for (const m of t.matchAll(re)) if (words(label(m))) add(m.index, words(label(m)));
+    for (const m of t.matchAll(re)) if (words(label(m))) {
+      const at = m.index + m[0].indexOf(label(m));
+      add(m.index, words(raw.slice(at, at + label(m).length)));
+    }
     t = blank(t, re);
   };
   take(/<a\b[^>]*\bhref=[^>]*>([\s\S]*?)<\/a>/gi, (m) => m[1]);
   take(/(?<!!)\[((?:!\[[^\]]*\]\([^)]*\)|[^\[\]])*)\]\([^)]*\)/g, (m) => m[1]);
   take(/^ {0,3}\[([^\]^][^\]]*)\]:[ \t]*\S+.*$/gm, (m) => m[1]);
   t = blank(t, /!\[[^\]]*\]\([^)]*\)|<\/?(?!https?:)[a-z][^>]*>/gi);
-  for (const m of t.matchAll(/https?:\/\/[^\s<>]+/g)) add(m.index, m[0]);
+  for (const m of t.matchAll(/https?:\/\/[^\s<>\uE000]+/g)) add(m.index, m[0]);
   return out.sort((a, b) => a[0] - b[0]).map((o) => o[1]);
 }
 
