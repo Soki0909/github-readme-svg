@@ -162,7 +162,10 @@ try {
       // hidden sentinel inside the injected HTML and inject again until it survives the waits.
       const sel = html !== null ? "article.markdown-body:has(> [data-dr-sentinel])" : "article.markdown-body";
       const inject = () => page.evaluate((h) => {
-        document.querySelector("article.markdown-body").innerHTML = '<span data-dr-sentinel hidden></span>' + h;
+        const article = document.querySelector("article.markdown-body");
+        article.innerHTML = h;
+        // An attribute, not an extra element: GitHub drops the top margin of the first child.
+        (article.firstElementChild ?? article.appendChild(document.createElement("span"))).setAttribute("data-dr-sentinel", "");
       }, html);
       const settle = async () => {
         await page.waitForFunction((s) => [...document.querySelectorAll(s + " img")].every((i) => i.complete), sel, { timeout: 60000 }).catch(() => {});
