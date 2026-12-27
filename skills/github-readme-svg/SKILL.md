@@ -39,6 +39,9 @@ reasons.
 - **The README's own words stay.** A request about the look is not permission to edit the text. Keep every
   sentence as written, in Markdown or, word for word, in a figure and its alt text. Do not reword, add a tagline,
   or correct a claim. If the text and the code disagree, leave the text and say so in the hand-over.
+- **Links keep working.** Whatever could be clicked before still can, and goes to the same place. At level 4
+  (step 2) every link, a bare URL in a sentence too, is drawn as a button and no blue text is left. Below level 4 links
+  stay text. Putting a URL in backticks is not a way out at any level: it removes the link GitHub makes from it.
 - **The title stays the page's `<h1>`**, and a drawn heading stays inside its heading tag.
 - **Nothing is invented.** Facts come from the source, and a drawn screen never passes for a real one.
 - **Generate every file from code** with its alt text in the same data. Never edit an SVG by hand.
@@ -229,7 +232,8 @@ Repeat this cycle on your own; the user need not watch it (`references/verificat
 2. Open the screenshots taken inside the github.com page and look: phone, tablet, half-screen and full
    desktop, light and dark. Scripts miss awkward breaks, crowding and empty sides.
 3. Run `git diff README.md`. Each removed line must still be there, unchanged, in a figure and its alt text; put back
-   anything else. Added sentences go too, unless the user asked for them.
+   anything else. Added sentences go too, unless the user asked for them. Check that every link and bare URL of the old
+   text can still be clicked: as a button at level 4, as text below it.
 4. Write down every fault, fix them in the generator, and start again at 1.
 
 It is clean when the scripts report no errors, every warning and note has been looked at, and a full pass over the

@@ -40,7 +40,8 @@ the user's choice (`SKILL.md`, "Ask how far to go").
 ## 2. Parts that stay text
 
 - Commands, code and configuration - anything a reader copies. Install and usage steps can be
-  drawn at level 4, with the sentence that holds the command, URL or file name kept as text.
+  drawn at level 4, with the sentence that holds the command or file name kept as text. A URL to open is a link, not something to
+  copy: at level 4 it is drawn as a button ("Links and buttons" below).
 - Licence text, long explanations, and reference tables whose values readers copy.
 - Below level 4, links that readers need to copy (at level 4 links are drawn; the address of a linked
   image can still be copied from the browser's menu). At every level, anything search engines and screen readers must read in
@@ -60,6 +61,9 @@ direction (`SKILL.md` step 3).
   - Take the sentence apart: the sentence keeps the fact, and a button right after the paragraph
     carries the link. "See [release notes] for going back" becomes a sentence and a button "Release
     notes". A list step says "with the button above".
+  - A bare URL is a link too, because GitHub makes one from it. Draw its sentence, word for word, as the
+    button: "Open http://localhost:5173 in the browser." becomes one linked figure that shows and
+    links to that address. Do not turn the URL into code instead: the blue goes, and so does the link.
   - Form: something that looks pressable, the same everywhere, with a mark for what happens: opens a page,
     downloads, moves within the page. Never let a figure that is not a link look like one.
   - Say where it goes: a label that names the target or the action, and a short note (beside it on
@@ -68,7 +72,7 @@ direction (`SKILL.md` step 3).
     same place that stand next to each other.
   - Set `"textLinks": false` in the config, so that `picture.mjs check` reports any link left as text.
 - **Steps.** Draw the number, the name of the step and what the screen shows; the sentence with the
-  command, URL or file name stays Markdown right below it, close enough to read as part of the step.
+  command or file name stays Markdown right below it, close enough to read as part of the step.
 - **Callouts.** Draw them with their own colour and shape, but keep a security or data-loss warning
   as text as well: it has to be readable when images fail.
 - **Dividers.** A line that marks the start of a section goes into the heading's own image, where it cannot
