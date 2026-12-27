@@ -40,7 +40,7 @@ the user's choice (`SKILL.md`, "Ask how far to go").
 ## 2. Parts that stay text
 
 - Commands, code and configuration - anything a reader copies. Install and usage steps can be
-  drawn at level 4, with the sentence that holds the command, URL or file name kept as text.
+  drawn at level 4, with the sentence that holds the command, URL or file name kept as text, and a URL kept as a link.
 - Licence text, long explanations, and reference tables whose values readers copy.
 - Below level 4, links that readers need to copy (at level 4 links are drawn; the address of a linked
   image can still be copied from the browser's menu). At every level, anything search engines and screen readers must read in
