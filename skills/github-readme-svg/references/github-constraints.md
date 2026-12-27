@@ -55,7 +55,7 @@ browser: set Settings → Appearance to Light (not "sync with system"), open a R
 - If the GitHub appearance and the OS disagree, GitHub swaps versions after load; such readers
   download both. Unavoidable from the README side.
 
-## 2. Images inside SVG (confirmed 2026-12-27 in Chromium, WebKit and Firefox)
+## 2. Images inside SVG (confirmed 2026-12-27 in Chromium, WebKit and Firefox, and on an Android phone)
 
 Re-check: `curl -sI` on a raw SVG shows
 `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox` and
@@ -91,17 +91,18 @@ Re-check: `curl -sI` on a raw SVG shows
 
 ## 4. Rendering
 
-The first point was confirmed 2026-12-27. The other two were seen 2026-11 while building the source READMEs;
-re-checking them takes a real device (iOS Safari for blur, a mid-range phone for stutter) and the same
-figure without the feature to compare with.
+Confirmed 2026-12-27, the last two on a real phone (mid-range Android 16, Chrome 159). To re-check, compare a figure on
+a real device with the same figure without the feature.
 
 - `align="absbottom"` on an `<img>` removes the gap under inline images (6px at body size),
   so figures stack without seams. Inside `<h1>`/`<h2>`, an image heading keeps GitHub's heading spacing and underline.
 - iOS Safari rasterises SVG text filled with a gradient (and content under `mask`/large `filter`)
   at 1x before drawing it, so it looks blurry on Retina screens. Draw gradient text as `<path>`
-  outlines; keep filters to glows behind vector shapes.
+  outlines; keep filters to glows behind vector shapes. (iOS seen 2026-11. On the Android phone gradient, masked and
+  filtered text were all as sharp as plain text.)
 - Animated WebP inside an SVG makes the browser repaint the whole SVG every frame; with several
-  recordings the figure stutters. Keep recordings as separate `<img>` pieces.
+  recordings the figure stutters. Keep recordings as separate `<img>` pieces. (Seen 2026-11. On the Android phone three small
+  clips in one SVG kept their full 25 frames a second, so a few small ones are fine.)
 
 ## 5. README column width (confirmed 2026-12-27)
 
@@ -131,7 +132,7 @@ desktops about 570px, iPad mini 646px, iPad landscape 738px, laptops and desktop
 A README's SVG is an `<img>`, so nothing inside it reacts to the reader. Interaction comes from
 HTML around the images. "Seen" means checked on the rendered page; "inferred" means it follows
 from how `<img>` works but was not observed directly. Behaviour inside the SVG was seen in Chromium, WebKit
-and Firefox; the rest in Chromium.
+and Firefox; the rest in Chromium. Taps on an Android phone gave the same results.
 
 | Tried | Result |
 |---|---|
@@ -147,9 +148,9 @@ and Firefox; the rest in Chromium.
 | `<img align="top/middle/absmiddle">` inside `<summary>` | kept; the disclosure triangle sits at the image's top or middle, never beside the heading text (seen) |
 
 So a drawn heading that toggles a section is `<details><summary><picture>...</picture></summary>`.
-The disclosure triangle (17px, measured in Chromium) shares the line with the image, so draw
+The disclosure triangle (17px on a desktop, 13px on an Android phone) shares the line with the image, so draw
 such headings at about 93-97.5% of the column and check text size with that factor; their left
-edge then sits about 17px to the right of other figures.
+edge then sits that far to the right of other figures.
 
 `gh api markdown` and the real page differ on link wrapping (the API output may not show the
 wrapping link the page adds), so behaviour that depends on it is checked on the real page.
