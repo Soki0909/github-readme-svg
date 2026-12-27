@@ -1,6 +1,6 @@
 # github-readme-svg
 
-[Version with figures](README.md) | [日本語](README-text.ja.md)
+[README.md](README.md) | [日本語](README-text.ja.md)
 
 An agent skill that makes the figures for a GitHub README as SVG.
 
@@ -67,7 +67,7 @@ The skill includes rules based on what has been tested on GitHub itself. It foll
 
 All the rules, and how to check them again, are in [`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md).
 
-Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest keeping a text-only version alongside, as this README does.
+Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest adding a file that puts their content into plain Markdown, like [`README-text.md`](README-text.md) here.
 
 ## Usage
 
@@ -153,4 +153,4 @@ This skill is for making README figures. For the following, we suggest other way
 
 [MIT](LICENSE)
 
-The figures in the [version with figures](README.md) were made with this skill. How they are made is described in [`docs/readme-design.md`](docs/readme-design.md), and the bundled tools are listed in [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts).
+The figures in [`README.md`](README.md) were made with this skill. How they are made is described in [`docs/readme-design.md`](docs/readme-design.md), and the bundled tools are listed in [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts).

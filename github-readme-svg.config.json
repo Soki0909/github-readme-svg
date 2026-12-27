@@ -115,7 +115,7 @@
       "native": true
     },
     "b-text": {
-      "alt": "Text-only version",
+      "alt": "README-text.md",
       "href": "README-text.md",
       "native": true
     },
@@ -300,7 +300,7 @@
       "native": true
     },
     "ja-b-text": {
-      "alt": "文字だけの版",
+      "alt": "README-text.ja.md",
       "href": "README-text.ja.md",
       "native": true
     },
