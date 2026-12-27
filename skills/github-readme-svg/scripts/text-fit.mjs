@@ -16,7 +16,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { checkWidths, columnWidth, loadConfig, scrollbarsAt } from "./lib/config.mjs";
-import { blankFences, hiddenAt, parseImages, shownWidth, svgImages, unseen } from "./lib/media.mjs";
+import { blankFences, hiddenAt, parseImages, shownWidth, svgImages, unseen, withoutScreens } from "./lib/media.mjs";
 import { args, chromium } from "./lib/browser.mjs";
 
 const a = args({ flags: ["verbose"], defaults: { fonts: "Noto Sans,Noto Sans JP;Arial,Meiryo" } });
@@ -130,7 +130,7 @@ for (const file of files) {
   const noText = new Set();
   const drawn = [];
   for (const { p, src, path } of list) {
-    const svg = readFileSync(path, "utf8");
+    const svg = withoutScreens(readFileSync(path, "utf8"));
     if (!/<text\b/.test(svg)) {
       noText.add(src);
       continue;

@@ -32,6 +32,23 @@ This is the author's GitHub Overview. This README is what the skill grew out of.
 <!-- /github-readme-svg -->
 </p>
 
+Here are two more READMEs in real use, from apps the author develops. Each page scrolls from the top, as it looks on a phone. The headings and figures are drawn to match each app.
+
+<p>
+<!-- github-readme-svg:examples -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/examples-narrow-dark.svg"><img src="assets/readme/examples-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/examples-compact-dark.svg"><img src="assets/readme/examples-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/examples-mid-dark.svg"><img src="assets/readme/examples-mid-light.svg" width="100%" align="absbottom" alt="Two project READMEs, side by side, scrolling from the top. Utatane: a sleeping bird above the title, birds resting on the table of contents, memory use shown as rows of lights, and small drawings of each feature. Shortcut Manager: the keys Ctrl, Alt and Q opening a web page, the kinds of things a key can open, and the numbered setup steps."></picture>
+<!-- /github-readme-svg -->
+</p>
+
+<p>
+<!-- github-readme-svg:b-utatane -->
+<a href="https://github.com/Soki0909/Utatane"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-utatane-dark.svg"><img src="assets/readme/b-utatane-light.svg" align="absbottom" alt="Utatane"></picture></a>
+<!-- /github-readme-svg -->
+<!-- github-readme-svg:b-shortcut -->
+<a href="https://github.com/Soki0909/windows-shortcut-manager"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-shortcut-dark.svg"><img src="assets/readme/b-shortcut-light.svg" align="absbottom" alt="Shortcut Manager"></picture></a>
+<!-- /github-readme-svg -->
+</p>
+
 <p>
 <!-- github-readme-svg:toc-can -->
 <a href="#can"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-can-narrow-dark.svg"><img src="assets/readme/toc-can-narrow-light.svg" width="49%" align="absbottom" alt="What it does"></picture></a>

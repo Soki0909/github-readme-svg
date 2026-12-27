@@ -15,11 +15,13 @@ const TIERS = [["-narrow", 324], ["-compact", 460], ["-mid", 620], ["", 838]];
 const figures = {}, save = (f, s) => writeFileSync(out + f, s.replace(/>\s+</g, "><"));
 const each = (name, draw, tiers = TIERS) => { for (const d of [false, true]) for (const [suf, W] of tiers) save(`${name}${suf}-${d ? "dark" : "light"}.svg`, draw(W, d)); };
 each("title", F.title); each("closing", F.closing);
+each("examples", F.examples, [...TIERS.slice(0, 2), ["-mid", 624]]); // about 1.2 MB each, so this one is stretched on desktops
 for (const l of ["en", "ja"]) {
   const p = l === "ja" ? "ja-" : "", c = C[l], q = (a, b) => `${a}${c.colon}${b}`, end = l === "ja" ? "" : " ", text = (rows) => rows.map(([a, b]) => q(a, b)).join(end);
   const add = (name, draw, alt, more = {}) => { each(p + name, draw); figures[p + name] = { alt, ...more }; };
   const shared = (name, alt) => (figures[p + name] = l === "ja" ? { files: name, alt } : { alt });
   shared("title", c.title); add("widths", (W, d) => F.widths(W, d, l), c.widths); shared("closing", c.closing);
+  shared("examples", c.examples); figures[p + "examples"].borrow = "stretch";
   HEADS.forEach((h, i) => {
     add(`h-${h}`, (W, d) => F.head(W, d, l, i, SUBS.includes(h)), c.heads[i]);
     if (!TOC.includes(h)) return;

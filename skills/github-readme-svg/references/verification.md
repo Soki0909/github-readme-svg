@@ -64,6 +64,10 @@ This script and `text-fit.mjs` read every local SVG the README shows, in `<pictu
 with `note` count what they could not check: lettering drawn as paths, images from other addresses, missing
 files. Look at those by eye; a pass does not cover them.
 
+Text inside `<g data-screen="name">` is left out of both checks. That is only for another page or app shown as a
+picture, such as a README scrolling in a frame, whose text was checked where it comes from. A figure's own words,
+drawn screens included, never go in there.
+
 Fix by enlarging small text in that tier, drawing the tier narrower, or adding a tier - not by
 lowering the threshold.
 
