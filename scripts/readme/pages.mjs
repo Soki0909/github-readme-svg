@@ -16,7 +16,7 @@ const T = {
     problemsHead: ["README の図でよくあること", "このスキルの対応"],
     github: "GitHub が Markdown ファイルを表示するときには、使える機能と使えない機能があります。たとえば、SVG に付けたアニメーションは動きますが、マウスを重ねたときの動きは使えません。\n\nこのスキルには、実際の GitHub で確かめた結果がルールとして入っています。図は、そのルールに沿って、GitHub で使える機能だけで作ります。",
     facts: ["すべてのルールと確かめ方は、[`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md) にまとめています。"],
-    search: "図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README のように、文字だけの版も一緒に用意することをおすすめします。",
+    search: "図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の [`README-text.ja.md`](README-text.ja.md) のように、図の内容を文章にしたファイルも用意することをおすすめします。",
     flow: "頼まれたエージェントは、次の順番で作業します。",
     flowText: ["README の文章、コード、製品の画面を見ます。", "どこまで図にするかを、あなたと相談して決めます。", "下描きを1枚の画像にまとめ、デザインの方向を決めてもらいます。", "画面の幅とテーマごとに図を作ります。", "GitHub のページに当てはめて、表示を見ます。", "気になる所を直します。きれいに表示されるまで、4 から繰り返します。"],
     ask: "途中で、次の2つをあなたに確認します。",
@@ -28,10 +28,10 @@ const T = {
     needs: "Playwright はスキルのフォルダーに入れられるので、作業するリポジトリには何も追加されません。",
     elsewhere: "このスキルは、README の図を作るためのものです。次の作業には、ほかの方法をおすすめします。",
     made: "この README の図も、このスキルで作りました。",
-    madeText: "[図のある版](README.ja.md)の図は、このスキルで作りました。作り方は [`docs/readme-design.md`](docs/readme-design.md)、同梱のツールの一覧は [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts) にあります。",
+    madeText: "[`README.ja.md`](README.ja.md) の図は、このスキルで作りました。作り方は [`docs/readme-design.md`](docs/readme-design.md)、同梱のツールの一覧は [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts) にあります。",
     sprout: "この README に出てくる「sprout」は、説明のために作った架空の見本です。内容は同じまま、図のデザインだけを変えています。",
     prompts: ["この README をランディングページのような見た目にして", "処理の流れを README の図にして。スマホでも読めるように", "GitHub の Overview に出る README を、ポートフォリオサイトの雰囲気に合わせて作り直して", "README の図がスマホのダークモードで読めないので直して"],
-    links: "[図のある版](README.ja.md) | [English](README-text.md)",
+    links: "[README.ja.md](README.ja.md) | [English](README-text.md)",
     colon: "：",
   },
   en: {
@@ -46,7 +46,7 @@ const T = {
     problemsHead: ["What often happens to README figures", "What the skill does"],
     github: "When GitHub displays a Markdown file, some features work and others do not. Animation in an SVG plays, for example, but hover effects do nothing.\n\nThe skill includes rules based on what has been tested on GitHub itself. It follows them, and makes figures only with features that work there.",
     facts: ["All the rules, and how to check them again, are in [`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md)."],
-    search: "Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest keeping a text-only version alongside, as this README does.",
+    search: "Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest adding a file that puts their content into plain Markdown, like [`README-text.md`](README-text.md) here.",
     flow: "When you make a request, the agent works in this order.",
     flowText: ["It reads the README, the code and the product's screens.", "It agrees with you on how much to draw.", "It puts drafts on one image, and you settle the design direction.", "It draws the figures for every width and theme.", "It looks at them on a GitHub page.", "It refines whatever needs it, and repeats from step 4 until everything looks right."],
     ask: "Along the way, it checks two things with you.",
@@ -58,10 +58,10 @@ const T = {
     needs: "Playwright can be installed in the skill's own folder, so nothing is added to the repository you work on.",
     elsewhere: "This skill is for making README figures. For the following, we suggest other ways.",
     made: "The figures in this README were made with this skill too.",
-    madeText: "The figures in the [version with figures](README.md) were made with this skill. How they are made is described in [`docs/readme-design.md`](docs/readme-design.md), and the bundled tools are listed in [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts).",
+    madeText: "The figures in [`README.md`](README.md) were made with this skill. How they are made is described in [`docs/readme-design.md`](docs/readme-design.md), and the bundled tools are listed in [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts).",
     sprout: "The \"sprout\" in this README is a made-up sample used for explanation. Its content stays the same; only the design of the figures changes.",
     prompts: ["Make this README look like a landing page", "Turn the processing flow into a figure for the README. It should be readable on phones too", "Redesign the README on my GitHub Overview to match my portfolio site", "The README figures are unreadable on phones in dark mode. Fix them"],
-    links: "[Version with figures](README.md) | [日本語](README-text.ja.md)",
+    links: "[README.md](README.md) | [日本語](README-text.ja.md)",
     colon: ": ",
   },
 };
@@ -77,7 +77,7 @@ export function writePages(root) {
     const fig = (...n) => say(`<p>\n${n.map(mark).join("\n")}\n</p>`), either = (n, text) => (drawn ? fig(n) : say(text));
     const head = (h) => { const k = SUBS.includes(h) ? 3 : 2; say(drawn ? `<h${k}><a id="${h}"></a>\n${mark(`h-${h}`)}\n</h${k}>` : `${"#".repeat(k)} ${c.heads[HEADS.indexOf(h)]}`); };
     const list = (rows) => rows.map(([a, b]) => `- **${a}**${t.colon}${code(b)}`).join("\n");
-    if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang", "b-text"); } else say("# github-readme-svg", t.links);
+    if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang"); } else say("# github-readme-svg", t.links);
     say(...t.intro, "```sh\nnpx skills add Soki0909/github-readme-svg\n```");
     if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); fig(...TOC.map((h) => `toc-${h}`)); }
     head("can"); say(...t.can); either("can", list(c.can));

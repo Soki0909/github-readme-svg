@@ -104,7 +104,9 @@ portfolio, a profile), 2 for one they follow while doing something, 1 for a smal
 Level 4 is where the whole page can take on the product's own world, so it needs a design direction more than
 the others do (step 3). Say what it costs when you offer it: find-in-page, copying and automatic translation
 do not reach text inside images, and some readers see nothing when images fail to load. A text-only
-`README-text.md`, generated from the same data and linked near the top, makes up for it.
+`README-text.md`, generated from the same data, makes up for it. It needs no
+link: it sits next to `README.md` in the file list. If the user wants one, write it as a Markdown link with the
+file name, since a link drawn as an image is lost together with the images.
 
 ### Ask how to show the product's screen
 

@@ -8,9 +8,6 @@
 <!-- github-readme-svg:b-lang -->
 <a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-lang-dark.svg"><img src="assets/readme/b-lang-light.svg" align="absbottom" alt="日本語"></picture></a>
 <!-- /github-readme-svg -->
-<!-- github-readme-svg:b-text -->
-<a href="README-text.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-text-dark.svg"><img src="assets/readme/b-text-light.svg" align="absbottom" alt="Text-only version"></picture></a>
-<!-- /github-readme-svg -->
 </p>
 
 An agent skill that makes the figures for a GitHub README as SVG.
@@ -140,7 +137,7 @@ The skill includes rules based on what has been tested on GitHub itself. It foll
 <!-- /github-readme-svg -->
 </p>
 
-Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest keeping a text-only version alongside, as this README does.
+Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest adding a file that puts their content into plain Markdown, like [`README-text.md`](README-text.md) here.
 
 <h2><a id="usage"></a>
 <!-- github-readme-svg:h-usage -->

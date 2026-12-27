@@ -8,9 +8,6 @@
 <!-- github-readme-svg:ja-b-lang -->
 <a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-lang-dark.svg"><img src="assets/readme/ja-b-lang-light.svg" align="absbottom" alt="English"></picture></a>
 <!-- /github-readme-svg -->
-<!-- github-readme-svg:ja-b-text -->
-<a href="README-text.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-text-dark.svg"><img src="assets/readme/ja-b-text-light.svg" align="absbottom" alt="文字だけの版"></picture></a>
-<!-- /github-readme-svg -->
 </p>
 
 GitHub の README に載せる図を、SVG で作るエージェントスキルです。
@@ -140,7 +137,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 <!-- /github-readme-svg -->
 </p>
 
-図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README のように、文字だけの版も一緒に用意することをおすすめします。
+図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の [`README-text.ja.md`](README-text.ja.md) のように、図の内容を文章にしたファイルも用意することをおすすめします。
 
 <h2><a id="usage"></a>
 <!-- github-readme-svg:ja-h-usage -->
