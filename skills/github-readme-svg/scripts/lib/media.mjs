@@ -19,8 +19,8 @@ export function matches(media, v, reduce = false) {
   });
 }
 
-/** Blank out fenced code blocks and inline code spans, keeping offsets and line numbers. */
-export function blankFences(text) {
+/** Blank out fenced code blocks and inline code spans (these with `fill`), keeping offsets and line numbers. */
+export function blankFences(text, fill = " ") {
   let fence = null;
   return text
     .split("\n")
@@ -35,7 +35,7 @@ export function blankFences(text) {
         return " ".repeat(l.length);
       }
       // inline code spans (`<picture>` in a sentence or table) are text, not markup
-      return l.replace(/(`+)(?!`)(.+?)(?<!`)\1(?!`)/g, (m) => " ".repeat(m.length));
+      return l.replace(/(`+)(?!`)(.+?)(?<!`)\1(?!`)/g, (m) => fill.repeat(m.length));
     })
     .join("\n");
 }
