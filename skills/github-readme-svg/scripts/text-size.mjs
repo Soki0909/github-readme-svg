@@ -13,7 +13,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { checkWidths, columnWidth, loadConfig, scrollbarsAt } from "./lib/config.mjs";
-import { blankFences, hiddenAt, parseImages, shownWidth, svgImages, unseen } from "./lib/media.mjs";
+import { blankFences, hiddenAt, parseImages, shownWidth, svgImages, unseen, withoutScreens } from "./lib/media.mjs";
 import { args } from "./lib/browser.mjs";
 
 const a = args({ flags: ["verbose"] });
@@ -25,7 +25,7 @@ const widths = checkWidths(cfg);
 const svgInfo = new Map();
 function info(path) {
   if (svgInfo.has(path)) return svgInfo.get(path);
-  const s = readFileSync(path, "utf8");
+  const s = withoutScreens(readFileSync(path, "utf8"));
   const root = s.match(/<svg\b[^>]*>/)?.[0] ?? "";
   const at = (k) => root.match(new RegExp(`\\s${k}="([^"]+)"`))?.[1];
   const vb = at("viewBox")?.split(/[\s,]+/).map(Number);

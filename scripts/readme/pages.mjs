@@ -7,6 +7,7 @@ const T = {
   ja: {
     intro: ["GitHub の README に載せる図を、SVG で作るエージェントスキルです。", "タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
     widths: "これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
+    examples: "ほかの実用例として、作者が個人で開発している2つのアプリの README も紹介します。スマホで開いたページを、上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。",
     usage: "スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。",
     usageEnd: "図を1枚だけ頼むことも、README 全体を頼むこともできます。",
     can: ["GitHub の README は Markdown で書くため、文字の色や大きさ、配置を自由に決めることができません。デザインを加えたいときは、その部分を画像にして載せる必要があります。", "このスキルは、その画像を SVG で作ります。SVG は拡大してもぼやけず、アニメーションも付けられます。文章とコマンドは Markdown のまま残すので、図を増やしても、コマンドはこれまでどおりコピーできます。", "図にできるのは、次のようなものです。"],
@@ -37,6 +38,7 @@ const T = {
   en: {
     intro: ["An agent skill that makes the figures for a GitHub README as SVG.", "Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
     widths: "This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.",
+    examples: "Here are two more READMEs in real use, from apps the author develops. Each page scrolls from the top, as it looks on a phone. The headings and figures are drawn to match each app.",
     usage: "Once the skill is installed, tell your agent what you want, like this.",
     usageEnd: "You can ask for a single figure or for a whole README.",
     can: ["A GitHub README is written in Markdown, which gives you no control over the colour, size or position of text. To add design to a README, you put that part in as an image.", "This skill makes those images as SVG. An SVG stays sharp at any size and can be animated. Paragraphs and commands stay in Markdown, so readers can copy commands as before, however many figures you add.", "These are the kinds of things it can draw."],
@@ -79,7 +81,7 @@ export function writePages(root) {
     const list = (rows) => rows.map(([a, b]) => `- **${a}**${t.colon}${code(b)}`).join("\n");
     if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang"); } else say("# github-readme-svg", t.links);
     say(...t.intro, "```sh\nnpx skills add Soki0909/github-readme-svg\n```");
-    if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); fig(...TOC.map((h) => `toc-${h}`)); }
+    if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); say(t.examples); fig("examples"); fig("b-utatane", "b-shortcut"); fig(...TOC.map((h) => `toc-${h}`)); }
     head("can"); say(...t.can); either("can", list(c.can));
     head("screens"); say(...t.screens); if (drawn) fig("screens"); say(t.checks); either("checks", list(c.checks));
     head("problems"); say(t.problems); either("problems", table(t.problemsHead, c.bugs));

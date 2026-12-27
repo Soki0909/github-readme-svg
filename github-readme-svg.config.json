@@ -10,6 +10,10 @@
     "closing": {
       "alt": "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content, the page background and the text colour are the same in all of them."
     },
+    "examples": {
+      "alt": "Two project READMEs, side by side, scrolling from the top. Utatane: a sleeping bird above the title, birds resting on the table of contents, memory use shown as rows of lights, and small drawings of each feature. Shortcut Manager: the keys Ctrl, Alt and Q opening a web page, the kinds of things a key can open, and the numbered setup steps.",
+      "borrow": "stretch"
+    },
     "h-usage": {
       "alt": "Usage"
     },
@@ -109,6 +113,16 @@
       "href": "https://github.com/Soki0909",
       "native": true
     },
+    "b-utatane": {
+      "alt": "Utatane",
+      "href": "https://github.com/Soki0909/Utatane",
+      "native": true
+    },
+    "b-shortcut": {
+      "alt": "Shortcut Manager",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager",
+      "native": true
+    },
     "b-lang": {
       "alt": "日本語",
       "href": "README.ja.md",
@@ -189,6 +203,11 @@
     "ja-closing": {
       "files": "closing",
       "alt": "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容、ページの背景、本文の色はどれも同じ。"
+    },
+    "ja-examples": {
+      "files": "examples",
+      "alt": "2つのプロジェクトの README が、並んで上からスクロールする様子。Utatane は、題名の上で眠る鳥、目次にとまる鳥たち、メモリの使用量を表す明かりの列、機能ごとの小さな絵。Shortcut Manager は、Ctrl・Alt・Q のキーを押すとサイトが開く図、登録できるものの一覧、番号付きの設定手順。",
+      "borrow": "stretch"
     },
     "ja-h-usage": {
       "alt": "使い方"
@@ -287,6 +306,16 @@
     "ja-b-overview": {
       "alt": "実際の Overview を見る",
       "href": "https://github.com/Soki0909",
+      "native": true
+    },
+    "ja-b-utatane": {
+      "alt": "Utatane",
+      "href": "https://github.com/Soki0909/Utatane",
+      "native": true
+    },
+    "ja-b-shortcut": {
+      "alt": "Shortcut Manager",
+      "href": "https://github.com/Soki0909/windows-shortcut-manager",
       "native": true
     },
     "ja-b-lang": {

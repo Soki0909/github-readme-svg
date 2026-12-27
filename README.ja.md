@@ -32,6 +32,23 @@ npx skills add Soki0909/github-readme-svg
 <!-- /github-readme-svg -->
 </p>
 
+ほかの実用例として、作者が個人で開発している2つのアプリの README も紹介します。スマホで開いたページを、上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。
+
+<p>
+<!-- github-readme-svg:ja-examples -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/examples-narrow-dark.svg"><img src="assets/readme/examples-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/examples-compact-dark.svg"><img src="assets/readme/examples-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/examples-mid-dark.svg"><img src="assets/readme/examples-mid-light.svg" width="100%" align="absbottom" alt="2つのプロジェクトの README が、並んで上からスクロールする様子。Utatane は、題名の上で眠る鳥、目次にとまる鳥たち、メモリの使用量を表す明かりの列、機能ごとの小さな絵。Shortcut Manager は、Ctrl・Alt・Q のキーを押すとサイトが開く図、登録できるものの一覧、番号付きの設定手順。"></picture>
+<!-- /github-readme-svg -->
+</p>
+
+<p>
+<!-- github-readme-svg:ja-b-utatane -->
+<a href="https://github.com/Soki0909/Utatane"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-utatane-dark.svg"><img src="assets/readme/ja-b-utatane-light.svg" align="absbottom" alt="Utatane"></picture></a>
+<!-- /github-readme-svg -->
+<!-- github-readme-svg:ja-b-shortcut -->
+<a href="https://github.com/Soki0909/windows-shortcut-manager"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-shortcut-dark.svg"><img src="assets/readme/ja-b-shortcut-light.svg" align="absbottom" alt="Shortcut Manager"></picture></a>
+<!-- /github-readme-svg -->
+</p>
+
 <p>
 <!-- github-readme-svg:ja-toc-can -->
 <a href="#can"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-can-narrow-dark.svg"><img src="assets/readme/ja-toc-can-narrow-light.svg" width="49%" align="absbottom" alt="できること"></picture></a>

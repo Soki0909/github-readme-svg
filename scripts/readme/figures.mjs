@@ -129,6 +129,52 @@ export function widths(W, d, l) {
   return svg(W, py + bar0 + phH + 2, `${toggle}${label(side ? pcW / 2 : W / 2, top - 12, D[0])}${label(px + phW / 2, py - 12, D[1])}${both(d)}<g class="o motion">${both(!d)}</g>`, css);
 }
 
+// ---------------------------------------------------------------- two READMEs made with the skill, scrolling (parts: shoot-examples.mjs)
+const EXAMPLES = [ // [file, name in the bar, where the page stops, in px of the column]
+  ["utatane", "Utatane", [0, 712, 1390, 2955, 4190, 5305]],
+  ["shortcut", "windows-shortcut-manager", [0, 212, 1500, 3490, 4125, 4985]],
+];
+// A figure of another README, put inside this one: its styles, ids and animation names must stay its own.
+function inline(f, id) {
+  const names = [...f.svg.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]), ids = [...f.svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const rename = (s) => s.replace(/(animation(?:-name)?\s*:)([^;}"]*)/g, (_, k, v) => k + v.replace(/(?<![\w.#-])[a-zA-Z_][\w-]*/g, (w) => (names.includes(w) ? `${id}-${w}` : w)));
+  const scope = (css) => {
+    let out = "", i = 0;
+    while (i < css.length) {
+      const open = css.indexOf("{", i);
+      if (open < 0) break;
+      let n = 1, j = open + 1;
+      while (n && j < css.length) n += { "{": 1, "}": -1 }[css[j++]] ?? 0;
+      const sel = css.slice(i, open).trim(), body = css.slice(open + 1, j - 1);
+      if (/^@keyframes/.test(sel)) out += `@keyframes ${id}-${sel.replace(/^@keyframes\s+/, "")}{${body}}`;
+      else if (/^@media/.test(sel)) out += `${sel}{${scope(body)}}`;
+      else if (sel[0] === "@") throw new Error(`${f.src}: ${sel}`);
+      else out += `${sel.split(",").map((s) => (s.trim() === "svg" ? `#${id}` : `#${id} ${s.trim()}`)).join(",")}{${rename(body)}}`;
+      i = j;
+    }
+    return out;
+  };
+  const root = f.svg.match(/<svg\b[^>]*>/)[0], vb = root.match(/viewBox="[^"]*"/)?.[0] ?? "", more = root.match(/\s(?:style|fill|class|font-family)="[^"]*"/g)?.join("") ?? "";
+  let s = f.svg.slice(f.svg.indexOf(root) + root.length, f.svg.lastIndexOf("</svg>")).replace(/<!--[\s\S]*?-->|<(title|desc)>[\s\S]*?<\/\1>/g, "");
+  s = s.replace(/<style[^>]*>([\s\S]*?)<\/style>/g, (_, css) => `<style>${scope(css.replace(/\/\*[\s\S]*?\*\//g, ""))}</style>`).replace(/style="[^"]*"/g, rename);
+  for (const k of new Set(ids)) s = s.replaceAll(` id="${k}"`, ` id="${id}-${k}"`).replaceAll(`url(#${k})`, `url(#${id}-${k})`).replaceAll(`href="#${k}"`, `href="#${id}-${k}"`);
+  return `<svg id="${id}" x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" ${vb}${more}>${s}</svg>`;
+}
+export function examples(W, d) {
+  const g = GH(d), side = W >= 555, gap = 18, pw = side ? (W - gap) / 2 : W, bar0 = 32, pad = side ? 5 : 6, H = side ? Math.round(pw * 1.36) : 500, HOLD = 2.4, MOVE = 1.4;
+  let css = "";
+  const panel = ([file, name, stops], n) => {
+    const at = (f) => new URL(`examples/${file}-${d ? "dark" : "light"}.${f}`, src), page = JSON.parse(readFileSync(at("json"))), k = (pw - pad * 2) / page.w, view = (H - pad) / k, end = stops.at(-1) + view;
+    const x = side ? n * (pw + gap) : 0, y = side ? 0 : n * (bar0 + H + 28), T = stops.length * (HOLD + MOVE), pc = (s) => r1((s / T) * 100);
+    css += `.p${n}{animation:p${n} ${r1(T)}s ease-in-out infinite}@keyframes p${n}{${stops.map((s, i) => `${pc(i * (HOLD + MOVE))}%,${pc(i * (HOLD + MOVE) + HOLD)}%{transform:translateY(${-s}px)}`).join("")}100%{transform:none}}`;
+    return `<g transform="translate(${r1(x)} ${y})"><clipPath id="c${n}"><rect width="${r1(pw)}" height="${bar0 + H}" rx="10"/></clipPath><clipPath id="v${n}"><rect y="${bar0}" width="${r1(pw)}" height="${H}"/></clipPath><g clip-path="url(#c${n})"><rect width="${r1(pw)}" height="${bar0 + H}" fill="${g.bg}"/>
+      <g data-screen="${name}" clip-path="url(#v${n})"><g transform="translate(${pad} ${bar0 + pad}) scale(${k.toFixed(4)})"><g class="p${n}"><image width="${page.w}" height="${page.h}" href="data:image/webp;base64,${readFileSync(at("webp")).toString("base64")}"/>${page.figures.filter((f) => f.y < end).map((f, i) => inline(f, `e${n}${i}`)).join("")}</g></g></g>
+      <rect width="${r1(pw)}" height="${bar0}" fill="${g.pa}"/><path d="M0 ${bar0}h${r1(pw)}" stroke="${g.ln}" stroke-width="1.5"/>${DOC(12, 7, g.mu)}<text class="m" x="34" y="21" font-size="${tiny(W)}" fill="${g.ink}">${name}</text></g>
+      <rect x="1" y="1" width="${r1(pw - 2)}" height="${bar0 + H - 2}" rx="9.500" fill="none" stroke="${g.mu}" stroke-width="2"/></g>`;
+  };
+  return svg(W, side ? bar0 + H : (bar0 + H) * 2 + 28, EXAMPLES.map(panel).join(""), css);
+}
+
 // ---------------------------------------------------------------- usage: one figure above each request, showing before and after
 export function use(W, d, l, i) {
   const g = GH(d), a = ACC[0][d ? 1 : 0], M = g.mu, T = g.ink, { b, t } = size(W), low = W < 400, s = low ? 0.62 : W < 555 ? 0.8 : 0.92, soft = d ? "#1c232d" : "#eef1f4", n = "#0d1117", dim = "#262e39";

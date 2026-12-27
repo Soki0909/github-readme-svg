@@ -39,6 +39,7 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 ## Sources
 
 - The Overview figure: `scripts/readme/src/profile/`, the author's profile README shot on github.com (signed out, 2026-12-27) at viewports 390 and 1280 (columns 308 and 846). Shoot the visible part of the page about ten seconds after it opens, once the opening animation is over: a full-length shot, as `preview.mjs` takes, can catch that animation at its start.
+- The two project READMEs: `scripts/readme/src/examples/`, collected from github.com (signed out, 2026-12-27) at viewport 390 with `scripts/readme/shoot-examples.mjs`. Their SVG figures are used as they are, so they stay sharp and keep moving; paragraphs and screenshots are one WebP picture under them. The stops of the scroll are in `EXAMPLES` in `figures.mjs`: look at every stop again after collecting.
 
 ## Decision log
 
@@ -55,3 +56,4 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 | 9. Headings and rules | The reordered README | "What it can do" comes before "Usage". Sentence headings became noun phrases. The GitHub section says which features work and which do not, and that the skill follows tested rules. |
 | 10. The Overview figure | Four widths one after another, cut off on phones | One README.md, with the desktop and the phone side by side and the whole column in view; light and dark switch on both at once. The difference is visible without waiting. |
 | 11. Widths and themes | The Overview figure | The separate README.md label removed, as each screen already names the file; a link to the live Overview added. A new section under "What it can do" tells readers that a README can switch images by width and theme, shows one figure in its eight versions, and names the tools that set up and check them. |
+| 12. Examples | The Overview alone, then a video of the pages | Two apps by the author, Utatane and Shortcut Manager, as they differ most in style. They scroll, so that readers see what kinds of screens and movement are possible. A video took about 4 MB for both; the pages' own SVG figures in one moving SVG take about 0.5 MB and stay sharp. |

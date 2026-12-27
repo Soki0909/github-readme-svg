@@ -40,6 +40,27 @@ export function blankFences(text, fill = " ") {
     .join("\n");
 }
 
+/**
+ * The SVG without its `<g data-screen="…">` groups: a page or app shown as a picture, like a screenshot.
+ * Its text was checked where it comes from, and most of a scrolling page lies outside the figure.
+ */
+export function withoutScreens(svg) {
+  for (;;) {
+    const from = svg.search(/<g\b[^>]*\sdata-screen\b/);
+    if (from < 0) return svg;
+    let depth = 0;
+    let to = svg.length;
+    for (const m of svg.slice(from).matchAll(/<g\b[^>]*?(\/?)>|<\/g>/g)) {
+      depth += m[0] === "</g>" ? -1 : m[1] ? 0 : 1;
+      if (!depth) {
+        to = from + m.index + m[0].length;
+        break;
+      }
+    }
+    svg = svg.slice(0, from) + svg.slice(to);
+  }
+}
+
 /** Every <picture> in a Markdown text: its sources, img attributes and line. */
 export function parsePictures(text) {
   return [...text.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)].map((m) => {
