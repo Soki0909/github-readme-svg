@@ -10,6 +10,8 @@
 // Cut-off text is an error. Boxes and overlaps are warnings, since a design may intend them: look at
 // each one. Families embedded in the SVG and monospace text keep their own font. Text drawn as paths
 // is not seen, and arrows, icons and lines that run into something are not either: open the figure.
+// Slices of one drawing (the same SVG content, each file with its own viewBox) that show together are
+// measured as the one figure the reader sees, so a line that goes on in the next slice is not cut off.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -25,7 +27,7 @@ const browser = await (await chromium()).launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 1200 }, reducedMotion: "reduce" });
 
 /** Runs in the page: [errors, warnings] for the SVG in #w. */
-function measure(fonts) {
+function measure([fonts, slices]) {
   const root = document.querySelector("#w > svg");
   const embedded = new Set([...document.fonts].map((f) => f.family.replace(/["']/g, "").toLowerCase()));
   const texts = [...root.querySelectorAll("text")].filter((t) => {
@@ -79,6 +81,8 @@ function measure(fonts) {
   };
   const errors = [];
   const warns = [];
+  const m = root.getScreenCTM();
+  const windows = slices?.map(([x, y, w, h]) => R(m.a * x + m.e, m.d * y + m.f, m.a * (x + w) + m.e, m.d * (y + h) + m.f));
   const boxes = texts.map(glyphs);
   const rects = [...root.querySelectorAll("rect")].filter((r) => !r.closest("defs,clipPath,mask,symbol,pattern")).map((r) => r.getBoundingClientRect());
   texts.forEach((t, i) => {
@@ -89,6 +93,11 @@ function measure(fonts) {
         errors.push(`"${short(t)}" is cut off by ${name} (${px(over)})`);
         break;
       }
+    }
+    if (windows) {
+      const cx = (b.left + b.right) / 2;
+      const cy = (b.top + b.bottom) / 2;
+      if (!windows.some((w) => w.left <= cx && w.right >= cx && w.top <= cy && w.bottom >= cy)) warns.push(`"${short(t)}" is in no SVG slice (fine if an image there shows it)`);
     }
     const x = b.left + 2;
     const y = (b.top + b.bottom) / 2;
@@ -119,31 +128,54 @@ for (const file of files) {
   const sizes = new Map(); // svg -> [narrowest, widest] shown width
   const { list, remote, missing } = svgImages(cfg.root, dir, parseImages(blankFences(readFileSync(join(cfg.root, file), "utf8"))));
   const noText = new Set();
+  const drawn = [];
   for (const { p, src, path } of list) {
-      const svg = readFileSync(path, "utf8");
-      if (!/<text\b/.test(svg)) {
-        noText.add(src);
-        continue;
+    const svg = readFileSync(path, "utf8");
+    if (!/<text\b/.test(svg)) {
+      noText.add(src);
+      continue;
+    }
+    const tag = svg.match(/<svg\b[^>]*>/)?.[0] ?? "";
+    const vb = tag.match(/\sviewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number);
+    const px = (k) => parseFloat(tag.match(new RegExp(`\\s${k}="([\\d.]+)(?:px)?"`))?.[1]);
+    const body = svg.slice(svg.indexOf(tag) + tag.length);
+    drawn.push({ p, src, path, svg, vb, body, own: vb?.[2] || px("width") || Infinity, ownH: vb?.[3] || px("height") });
+  }
+  const size = (key, fig, w) => {
+    const s = sizes.get(key) ?? { ...fig, lo: w, hi: w };
+    sizes.set(key, { ...s, lo: Math.min(s.lo, w), hi: Math.max(s.hi, w) });
+  };
+  for (const v of checkWidths(cfg)) {
+    const shown = drawn.filter((d) => !hiddenAt(d.p, v));
+    for (const sb of scrollbarsAt(v, cfg)) {
+      const col = columnWidth(v, cfg.pageSpec, sb);
+      const together = new Map(); // same content -> the versions on screen at this width
+      for (const d of shown) {
+        const it = { ...d, w: shownWidth(d.p, d.own, d.ownH, col) };
+        together.set(d.body, [...(together.get(d.body) ?? []), it]);
       }
-      const tag = svg.match(/<svg\b[^>]*>/)?.[0] ?? "";
-      const vb = tag.match(/\sviewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number);
-      const px = (k) => parseFloat(tag.match(new RegExp(`\\s${k}="([\\d.]+)(?:px)?"`))?.[1]);
-      const own = vb?.[2] || px("width") || Infinity;
-      const ownH = vb?.[3] || px("height");
-      for (const v of checkWidths(cfg)) {
-        if (hiddenAt(p, v)) continue;
-        for (const sb of scrollbarsAt(v, cfg)) {
-          const col = columnWidth(v, cfg.pageSpec, sb);
-          const w = shownWidth(p, own, ownH, col);
-          const s = sizes.get(path) ?? { src, svg, lo: w, hi: w };
-          sizes.set(path, { ...s, lo: Math.min(s.lo, w), hi: Math.max(s.hi, w) });
+      for (const its of together.values()) {
+        const slices = [...new Map(its.map((d) => [d.vb?.join(" "), d])).values()];
+        const scales = slices.map((d) => d.w / d.own);
+        // Slices sit side by side at one scale. A crop beside its full figure does not.
+        if (slices.length < 2 || !slices.every((d) => d.vb) || Math.max(...scales) > Math.min(...scales) * 1.05) {
+          for (const d of its) size(d.path, { src: d.src, svg: d.svg }, d.w);
+          continue;
         }
+        const x = Math.min(...slices.map((d) => d.vb[0]));
+        const y = Math.min(...slices.map((d) => d.vb[1]));
+        const w = Math.max(...slices.map((d) => d.vb[0] + d.vb[2])) - x;
+        const h = Math.max(...slices.map((d) => d.vb[1] + d.vb[3])) - y;
+        const svg = slices[0].svg.replace(/(<svg\b[^>]*\sviewBox=")[^"]+/, `$1${x} ${y} ${w} ${h}`).replace(/<svg\b[^>]*>/, (t) => t.replace(/\s(?:width|height)="[^"]*"/g, ""));
+        const src = `${slices[0].src} (+${slices.length - 1} slices)`;
+        size(slices.map((d) => d.path).join("|"), { src, svg, slices: slices.map((d) => d.vb) }, w * Math.min(...scales));
       }
+    }
   }
   let bad = 0;
   let warned = 0;
   let checked = 0;
-  for (const { src, svg, lo, hi } of sizes.values()) {
+  for (const { src, svg, slices, lo, hi } of sizes.values()) {
     const found = new Map();
     for (const w of new Set([lo, hi])) {
       for (const f of stacks) {
@@ -154,7 +186,7 @@ for (const file of files) {
           await Promise.all([...document.fonts].map((x) => x.load().catch(() => {})));
           await document.fonts.ready;
         });
-        const r = await page.evaluate(measure, f);
+        const r = await page.evaluate(measure, [f, slices]);
         checked += r.n;
         const at = `${Math.round(w)}px wide, ${f ?? "this machine's fonts"}`;
         for (const [kind, list] of [["error", r.errors], ["warn ", r.warns]])

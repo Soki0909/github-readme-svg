@@ -45,6 +45,9 @@ Images outside `<picture>` (`<img>`, `![alt](file)`) are checked for a missing f
 Warnings are worth reading: alt text repeated on every version or missing from the desktop one, or an alt-less group that shows
 nothing at some width (fine for slices of a pieced figure).
 
+Neighbouring pictures count as versions of one figure when their names differ only by a tier suffix or one
+word (`hero-xs`, `hero`, `hero-wide`) and they never show together, so names outside the config work too.
+
 ## 2. Text size: `text-size.mjs`
 
 ```sh
@@ -72,7 +75,8 @@ node <skill>/scripts/text-fit.mjs [--fonts "Noto Sans,Noto Sans JP;Arial,Meiryo"
 The reader's fonts draw the text, and an `<img>` cuts off whatever leaves its edge. No other check
 sees that. The script draws every figure at its narrowest and widest size, with this machine's
 fonts and with stand-ins. Text cut off by the figure (or by a nested `<svg>`) is an error; text
-running out of its box or over other text is a warning to look at. It names stand-in fonts that
+running out of its box or over other text is a warning to look at. Slices of one drawing (files with
+the same content and different `viewBox`es) are measured together, as the one figure the reader sees. It names stand-in fonts that
 are not installed, so nothing passes untested unnoticed.
 
 The usual causes are a figure height that did not grow with one more line, and a heading moved to
