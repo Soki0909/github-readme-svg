@@ -39,6 +39,7 @@ match neither an `<a id>` nor the automatic anchor of a text heading.
 
 At level 4 set `"textLinks": false` in the config. Every link that is still text (a Markdown link, an
 `<a>` around words, a bare URL) is then an error; links around images, code and comments are not.
+A URL alone in backticks gets a warning, unless a linked figure leads to the same address: it may be a link that was lost.
 
 Images outside `<picture>` (`<img>`, `![alt](file)`) are checked for a missing file or `alt` as well.
 

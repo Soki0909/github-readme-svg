@@ -293,7 +293,10 @@ function check(file) {
   }
   REGION.lastIndex = 0;
   for (const w of brokenAnchors(text, file)) warns.push(w);
-  if (cfg.textLinks === false) errors.push(...textLinks(text, file));
+  if (cfg.textLinks === false) {
+    errors.push(...textLinks(text, file));
+    warns.push(...codeUrls(readFileSync(join(cfg.root, file), "utf8"), file)); // text has its code blanked
+  }
   if (!existsSync(join(cfg.root, cfg.hide)) && pics.some((p) => p.sources.some((s) => s.zero)))
     errors.push(`${cfg.hide} does not exist (copy assets/hide.svg from the skill)`);
   return { errors, warns, count: pics.length, plain: plain.length };
@@ -317,6 +320,21 @@ function textLinks(text, file) {
   t = blank(t, /!\[[^\]]*\]\([^)]*\)|<\/?(?!https?:)[a-z][^>]*>/gi);
   for (const m of t.matchAll(/https?:\/\/[^\s<>]+/g)) add(m.index, m[0]);
   return out.sort((a, b) => a[0] - b[0]).map((o) => o[1]);
+}
+
+// A URL alone in backticks cannot be clicked, so it may be a link that was lost on the way to "no blue
+// text". Fine when a link in the README leads to the same address.
+function codeUrls(text, file) {
+  const t = text.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " "));
+  const same = (u) => u.replace(/&amp;/g, "&").replace(/\/$/, "");
+  const linked = new Set([...t.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => same(m[1])));
+  const out = [];
+  for (const m of t.matchAll(/(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g)) {
+    const url = m[2].trim();
+    if (/^https?:\/\/\S+$/.test(url) && !/\n/.test(m[2]) && !linked.has(same(url)))
+      out.push(`${file}:${t.slice(0, m.index).split("\n").length} URL as code "${url.slice(0, 60)}" cannot be clicked (config textLinks is false: if it was a link, draw it as a linked figure)`);
+  }
+  return out;
 }
 
 // In-page links (#anchor) whose target is neither an explicit id nor the automatic anchor of a text
