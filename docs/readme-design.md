@@ -38,7 +38,7 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 
 ## Sources
 
-- The Overview figure: `scripts/readme/src/profile/`, the author's profile README shot on github.com (signed out) with `preview.mjs --url https://github.com/Soki0909 --scale 2 --clip 0,700` at viewports 390 and 1280 (columns 308 and 846).
+- The Overview figure: `scripts/readme/src/profile/`, the author's profile README shot on github.com (signed out, 2026-12-27) at viewports 390 and 1280 (columns 308 and 846). Shoot the visible part of the page about ten seconds after it opens, once the opening animation is over: a full-length shot, as `preview.mjs` takes, can catch that animation at its start.
 
 ## Decision log
 
