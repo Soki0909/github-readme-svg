@@ -8,9 +8,6 @@
 <!-- github-readme-svg:ja-b-lang -->
 <a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-lang-dark.svg"><img src="assets/readme/ja-b-lang-light.svg" align="absbottom" alt="English"></picture></a>
 <!-- /github-readme-svg -->
-<!-- github-readme-svg:ja-b-text -->
-<a href="README-text.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-text-dark.svg"><img src="assets/readme/ja-b-text-light.svg" align="absbottom" alt="README-text.ja.md"></picture></a>
-<!-- /github-readme-svg -->
 </p>
 
 GitHub の README に載せる図を、SVG で作るエージェントスキルです。

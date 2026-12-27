@@ -114,11 +114,6 @@
       "href": "README.ja.md",
       "native": true
     },
-    "b-text": {
-      "alt": "README-text.md",
-      "href": "README-text.md",
-      "native": true
-    },
     "b-facts": {
       "alt": "See all the rules",
       "href": "skills/github-readme-svg/references/github-constraints.md",
@@ -297,11 +292,6 @@
     "ja-b-lang": {
       "alt": "English",
       "href": "README.md",
-      "native": true
-    },
-    "ja-b-text": {
-      "alt": "README-text.ja.md",
-      "href": "README-text.ja.md",
       "native": true
     },
     "ja-b-facts": {

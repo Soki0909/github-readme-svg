@@ -77,7 +77,7 @@ export function writePages(root) {
     const fig = (...n) => say(`<p>\n${n.map(mark).join("\n")}\n</p>`), either = (n, text) => (drawn ? fig(n) : say(text));
     const head = (h) => { const k = SUBS.includes(h) ? 3 : 2; say(drawn ? `<h${k}><a id="${h}"></a>\n${mark(`h-${h}`)}\n</h${k}>` : `${"#".repeat(k)} ${c.heads[HEADS.indexOf(h)]}`); };
     const list = (rows) => rows.map(([a, b]) => `- **${a}**${t.colon}${code(b)}`).join("\n");
-    if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang", "b-text"); } else say("# github-readme-svg", t.links);
+    if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang"); } else say("# github-readme-svg", t.links);
     say(...t.intro, "```sh\nnpx skills add Soki0909/github-readme-svg\n```");
     if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); fig(...TOC.map((h) => `toc-${h}`)); }
     head("can"); say(...t.can); either("can", list(c.can));

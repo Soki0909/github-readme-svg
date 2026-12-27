@@ -13,7 +13,7 @@ node skills/github-readme-svg/scripts/preview.mjs --local README.md
 
 | File | What it holds |
 |---|---|
-| `pages.mjs` | The manuscript. It writes `README.md`, `README.ja.md` and the two text-only versions, so edit it and not those files |
+| `pages.mjs` | The manuscript. It writes `README.md`, `README.ja.md`, `README-text.md` and `README-text.ja.md`, so edit it and not those files |
 | `content.mjs` | Every word in the figures, in both languages. The alt texts come from the same data |
 | `looks.mjs` | The sample README "sprout", laid out for a desktop or a phone, in six looks |
 | `marks.mjs` | The section marks |

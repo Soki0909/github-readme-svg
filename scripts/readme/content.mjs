@@ -34,7 +34,7 @@ export const C = {
     title: "github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。",
     widths: "作者の GitHub の Overview に出る README.md を、PC とスマホの幅で並べたもの。ライトとダークが切り替わる。PC では題名の右に大きなメガネの絵が付き、説明が1行に収まる。スマホでは絵が小さくなり、説明とポートフォリオの案内が幅に合わせて改行される。",
     closing: "見本の README の6つの姿。文字だけ、ドット絵、浮世絵、設計図、ポップ、アール・デコ。内容、ページの背景、本文の色はどれも同じ。",
-    buttons: { overview: ["実際の Overview を見る", "https://github.com/Soki0909"], lang: ["English", "README.md"], text: ["README-text.ja.md", "README-text.ja.md"], facts: ["すべてのルールを見る", "skills/github-readme-svg/references/github-constraints.md"], mit: ["MIT ライセンスの全文", "LICENSE"], notes: ["この README の作り方", "docs/readme-design.md"], tools: ["同梱のツールの一覧", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
+    buttons: { overview: ["実際の Overview を見る", "https://github.com/Soki0909"], lang: ["English", "README.md"], facts: ["すべてのルールを見る", "skills/github-readme-svg/references/github-constraints.md"], mit: ["MIT ライセンスの全文", "LICENSE"], notes: ["この README の作り方", "docs/readme-design.md"], tools: ["同梱のツールの一覧", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
     sep: "、", colon: "：", stop: "。",
   },
   en: {
@@ -67,7 +67,7 @@ export const C = {
     title: "github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone.",
     widths: "The README.md on the author's GitHub Overview, side by side at desktop and phone width, switching between light and dark. On the desktop a large drawing of glasses sits beside the title and the introduction fits on one line. On the phone the drawing is smaller, and the introduction and the portfolio card wrap to fit.",
     closing: "The sample README in its six looks: text only, pixel art, woodblock print, blueprint, pop and art deco. The content, the page background and the text colour are the same in all of them.",
-    buttons: { overview: ["See the live Overview", "https://github.com/Soki0909"], lang: ["日本語", "README.ja.md"], text: ["README-text.md", "README-text.md"], facts: ["See all the rules", "skills/github-readme-svg/references/github-constraints.md"], mit: ["Full MIT License", "LICENSE"], notes: ["How this README is made", "docs/readme-design.md"], tools: ["The bundled tools", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
+    buttons: { overview: ["See the live Overview", "https://github.com/Soki0909"], lang: ["日本語", "README.ja.md"], facts: ["See all the rules", "skills/github-readme-svg/references/github-constraints.md"], mit: ["Full MIT License", "LICENSE"], notes: ["How this README is made", "docs/readme-design.md"], tools: ["The bundled tools", "skills/github-readme-svg/SKILL.md#bundled-scripts"] },
     sep: ", ", colon: ": ", stop: ". ",
   },
 };
