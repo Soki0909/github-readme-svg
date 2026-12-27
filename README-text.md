@@ -67,7 +67,7 @@ The skill includes rules based on what has been tested on GitHub itself. It foll
 
 All the rules, and how to check them again, are in [`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md).
 
-Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest adding a file that puts their content into plain Markdown, like [`README-text.md`](README-text.md) here.
+Find-in-page and automatic translation do not reach text inside figures. If you use many figures, we suggest adding a file that puts their content into plain Markdown, like `README-text.md` here.
 
 ## Usage
 
