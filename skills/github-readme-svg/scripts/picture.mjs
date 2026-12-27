@@ -185,6 +185,17 @@ function baseName(src) {
   return b;
 }
 
+// Do two names differ only by one word that is not a number or a slice (hero-xs and hero-wide, not toc-01
+// and toc-02 or map-1a and map-1b)?
+function sameFigure(a, b) {
+  const without = (n) => {
+    const w = n.split("-");
+    return [n, ...w.flatMap((x, i) => (i && !/^\d+[a-z]?$/.test(x) ? [w.filter((_, j) => j !== i).join("-")] : []))];
+  };
+  const other = new Set(without(b));
+  return without(a).some((n) => other.has(n));
+}
+
 function check(file) {
   const errors = [];
   const warns = [];
@@ -221,6 +232,22 @@ function check(file) {
     const gap = g ? text.slice(g.at(-1).end, p.index).replace(/<\/?a\b[^>]*>|\s/g, "") : null;
     if (g && gap === "" && baseName(g[0].src) === baseName(p.src)) g.push(p);
     else groups.push([p]);
+  }
+  // Versions of one figure may carry size names of their own (hero-xs, hero-wide) that the config does
+  // not list. Neighbours whose names differ by such a word, and that never show together, are one figure.
+  const hiddenIn = (p, v, reduce) => p.sources.some((s) => s.zero && s.media && matches(s.media, v, reduce));
+  const partial = (g) => g.some((p) => p.sources.some((s) => s.zero && s.media));
+  for (let i = 1; i < groups.length; i++) {
+    const [a, b] = [groups[i - 1], groups[i]];
+    if (text.slice(a.at(-1).end, b[0].index).replace(/<\/?a\b[^>]*>|\s/g, "") !== "" || !partial(a) || !partial(b)) continue;
+    if (!sameFigure(baseName(a[0].src), baseName(b[0].src))) continue;
+    const clash = [false, true].some((reduce) => {
+      for (let v = 0; v <= 3000; v++) if (a.some((p) => !hiddenIn(p, v, reduce)) && b.some((p) => !hiddenIn(p, v, reduce))) return true;
+      return false;
+    });
+    if (clash) continue;
+    a.push(...b);
+    groups.splice(i--, 1);
   }
   for (const g of groups) {
     const named = g.filter((p) => p.alt);
