@@ -137,7 +137,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 <!-- /github-readme-svg -->
 </p>
 
-図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の [`README-text.ja.md`](README-text.ja.md) のように、図の内容を文章にしたファイルも用意することをおすすめします。
+図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の `README-text.ja.md` のように、図の内容を文章にしたファイルも用意することをおすすめします。
 
 <h2><a id="usage"></a>
 <!-- github-readme-svg:ja-h-usage -->

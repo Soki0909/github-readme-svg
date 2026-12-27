@@ -67,7 +67,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 
 すべてのルールと確かめ方は、[`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md) にまとめています。
 
-図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の [`README-text.ja.md`](README-text.ja.md) のように、図の内容を文章にしたファイルも用意することをおすすめします。
+図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の `README-text.ja.md` のように、図の内容を文章にしたファイルも用意することをおすすめします。
 
 ## 使い方
 
