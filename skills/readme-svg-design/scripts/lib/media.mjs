@@ -3,7 +3,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-/** Evaluate the media queries github-readme-svg writes (min/max-width, reduced motion, color scheme). */
+/** Evaluate the media queries readme-svg-design writes (min/max-width, reduced motion, color scheme). */
 export function matches(media, v, reduce = false) {
   return media.split(",").some((q) => {
     q = q.trim();

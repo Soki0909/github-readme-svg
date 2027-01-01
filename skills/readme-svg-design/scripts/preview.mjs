@@ -53,7 +53,7 @@ async function markdown(body) {
     console.error(`note  gh did not answer (${why}); using the API without signing in`);
   }
   try {
-    const r = await fetch("https://api.github.com/markdown", { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "github-readme-svg" }, body: input });
+    const r = await fetch("https://api.github.com/markdown", { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "readme-svg-design" }, body: input });
     if (r.ok) return await r.text();
     console.error(`error: GitHub's Markdown API answered ${r.status}. Install gh and run \`gh auth login\`, then try again.`);
   } catch (e) {

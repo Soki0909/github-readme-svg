@@ -1,4 +1,4 @@
-# github-readme-svg
+# readme-svg-design
 
 [README.ja.md](README.ja.md) | [English](README-text.md)
 
@@ -7,7 +7,7 @@ GitHub の README を、SVG でデザインするエージェントスキルで�
 タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
 
 ```sh
-npx skills add Soki0909/github-readme-svg
+npx skills add Soki0909/readme-svg-design
 ```
 
 ## できること
@@ -65,7 +65,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 | クリックで開閉する見出し | 使える | `<details>` の見出しに図を入れる | 2026-12 |
 | Markdown に直接書いた SVG | 使えない | ファイルに保存して、画像として読み込む | 2026-12 |
 
-すべてのルールと確かめ方は、[`github-constraints.md`](skills/github-readme-svg/references/github-constraints.md) にまとめています。
+すべてのルールと確かめ方は、[`github-constraints.md`](skills/readme-svg-design/references/github-constraints.md) にまとめています。
 
 図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の `README-text.ja.md` のように、図の内容を文章にしたファイルも用意することをおすすめします。
 
@@ -153,4 +153,4 @@ Playwright はスキルのフォルダーに入れられるので、作業する
 
 [MIT](LICENSE)
 
-[`README.ja.md`](README.ja.md) の図は、このスキルで作りました。作り方は [`docs/readme-design.md`](docs/readme-design.md)、同梱のツールの一覧は [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts) にあります。
+[`README.ja.md`](README.ja.md) の図は、このスキルで作りました。作り方は [`docs/readme-design.md`](docs/readme-design.md)、同梱のツールの一覧は [`SKILL.md`](skills/readme-svg-design/SKILL.md#bundled-scripts) にあります。

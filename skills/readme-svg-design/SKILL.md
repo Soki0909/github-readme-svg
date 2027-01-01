@@ -1,12 +1,12 @@
 ---
-name: github-readme-svg
+name: readme-svg-design
 description: Makes and fixes the images in a GitHub README or profile README - SVG titles, section headings, diagrams, cards, tables, buttons, framed screenshots and animation - drawn for light and dark themes and every screen width, and checked on a real github.com page. Use it when the README the user describes needs drawn or moving parts, even if they never mention SVG or this skill. It should look like a landing page, open with a title image, have designed headings, show how something works in a figure, have a character that moves, match the look of the app or site, or read well on phones and in dark mode. Also use it when README images are blurry, tiny, cut off, wrong on phones or in one theme, or not shown by GitHub. Japanese examples - 「READMEの図を作って」「READMEをLPみたいにしたい」「READMEの見出しをデザインして」「READMEに動くイラストを入れたい」「プロフィールのREADMEを凝ったものにしたい」「スマホでREADMEの画像が崩れる」. Not for writing or tidying README text, adding badges, or pages shown outside GitHub.
 license: MIT
 metadata:
   version: "1.0.0"
 ---
 
-# github-readme-svg
+# readme-svg-design
 
 Builds a README out of SVG figures that show correctly on GitHub: sharp, in both themes, at every column
 width, with nothing lost from the text. What it offers is the mechanism: how GitHub treats images, how to
@@ -202,6 +202,8 @@ image in the hand-over.
 - `github-readme-svg.config.json` in the repository root holds the alt text of each figure
   (`figures.<name>.alt`), so the script writes it too. Add other settings only when the defaults do not
   fit, as on a profile README, whose column differs (`references/tiers.md`).
+  This file and the region markers below keep the skill's former name, so that existing READMEs still
+  work. Write them exactly as shown.
 - Mark where each figure goes. `node <skill>/scripts/picture.mjs rebuild` fills the region from the
   files it finds (`features-narrow-light.svg`, ..., `features-dark.svg`):
 

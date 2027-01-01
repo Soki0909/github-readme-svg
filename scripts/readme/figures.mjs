@@ -67,7 +67,7 @@ function sheet(x, y, s, o, a, g) {
 
 // ---------------------------------------------------------------- title: one README that changes clothes
 export function title(W, d) {
-  const g = GH(d), t = "github-readme-svg";
+  const g = GH(d), t = "readme-svg-design";
   const q = W > 700 ? { s: 1, z: 54, x: W - 480, y: 12, pw: 124, H: 340 } : W > 555 ? { s: 0.8, z: 37, x: W - 386, y: 12, pw: 101, H: 276 } : W > 400 ? { s: 0.95, z: 42, x: 1, y: 92, pw: 118, H: 416 } : { s: 0.67, z: 30, x: 1, y: 74, pw: 108, H: 380 };
   const side = W > 555, dw = 400 * q.s, dh = 26 + 274 * q.s, ps = q.pw / 124, ph = 248 * ps;
   const mx = W - q.pw - 7, my = side ? q.y + 66 * q.s : q.H - ph - 9;
@@ -88,7 +88,7 @@ export function title(W, d) {
     css += k ? `.o${k}{opacity:${k === 1 ? 1 : 0};animation:o${k} ${L.toFixed(1)}s step-end infinite}@keyframes o${k}{0%{opacity:0}${pc(on[0], L)}{opacity:1}${pc(on[1], L)},100%{opacity:0}}` : `.o0{opacity:0;animation:o0 ${L.toFixed(1)}s step-end infinite}@keyframes o0{0%{opacity:1}${pc(at[1] + mv / 2, L)}{opacity:0}${pc(at[6] + mv / 2, L)},100%{opacity:1}}`;
     return `<circle cx="${dx + k * 18}" cy="${dy}" r="4.5" fill="none" stroke="${g.mu}" stroke-width="1.4"/><circle class="o${k}" cx="${dx + k * 18}" cy="${dy}" r="4.5" fill="${g.ink}"/>`;
   }).join("");
-  const T = side ? txt(0, W > 700 ? 136 : 110, q.z, "github-", g.ink, B) + txt(0, W > 700 ? 198 : 154, q.z, "readme-svg", g.ink, B) : txt(0, W > 400 ? 44 : 32, q.z, t, g.ink, B);
+  const T = side ? txt(0, W > 700 ? 136 : 110, q.z, "readme-", g.ink, B) + txt(0, W > 700 ? 198 : 154, q.z, "svg-design", g.ink, B) : txt(0, W > 400 ? 44 : 32, q.z, t, g.ink, B);
   const id = `c${W}`, cl = `<clipPath id="${id}a"><path d="M${q.x} ${q.y + 26}h${dw}v${r1(dh - 36)}a10 10 0 0 1 -10 10h${-(dw - 20)}a10 10 0 0 1 -10 -10z"/></clipPath><clipPath id="${id}b"><rect x="${r1(mx)}" y="${r1(my)}" width="${q.pw}" height="${r1(ph)}" rx="14"/></clipPath>`;
   return svg(W, q.H, `${T}${dots}<rect x="${q.x}" y="${q.y}" width="${dw}" height="${r1(dh)}" rx="10" fill="${g.pa}"/><g clip-path="url(#${id}a)"><g transform="translate(${q.x} ${q.y + 26}) scale(${q.s})">${desk}</g></g>
   <rect x="${q.x}" y="${q.y}" width="${dw}" height="${r1(dh)}" rx="10" fill="none" stroke="${g.ln}" stroke-width="1.5"/>${[0, 1, 2].map((k) => `<circle cx="${q.x + 15 + k * 12}" cy="${q.y + 13}" r="3.4" fill="${g.ln}"/>`).join("")}

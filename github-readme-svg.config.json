@@ -2,7 +2,7 @@
   "textLinks": false,
   "figures": {
     "title": {
-      "alt": "github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone."
+      "alt": "readme-svg-design. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone."
     },
     "widths": {
       "alt": "The README.md on the author's GitHub Overview, side by side at desktop and phone width, switching between light and dark. On the desktop a large drawing of glasses sits beside the title and the introduction fits on one line. On the phone the drawing is smaller, and the introduction and the portfolio card wrap to fit."
@@ -130,7 +130,7 @@
     },
     "b-facts": {
       "alt": "See all the rules",
-      "href": "skills/github-readme-svg/references/github-constraints.md",
+      "href": "skills/readme-svg-design/references/github-constraints.md",
       "native": true
     },
     "b-mit": {
@@ -145,7 +145,7 @@
     },
     "b-tools": {
       "alt": "The bundled tools",
-      "href": "skills/github-readme-svg/SKILL.md#bundled-scripts",
+      "href": "skills/readme-svg-design/SKILL.md#bundled-scripts",
       "native": true
     },
     "use-1": {
@@ -195,7 +195,7 @@
     },
     "ja-title": {
       "files": "title",
-      "alt": "github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。"
+      "alt": "readme-svg-design。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。"
     },
     "ja-widths": {
       "alt": "作者の GitHub の Overview に出る README.md を、PC とスマホの幅で並べたもの。ライトとダークが切り替わる。PC では題名の右に大きなメガネの絵が付き、説明が1行に収まる。スマホでは絵が小さくなり、説明とポートフォリオの案内が幅に合わせて改行される。"
@@ -325,7 +325,7 @@
     },
     "ja-b-facts": {
       "alt": "すべてのルールを見る",
-      "href": "skills/github-readme-svg/references/github-constraints.md",
+      "href": "skills/readme-svg-design/references/github-constraints.md",
       "native": true
     },
     "ja-b-mit": {
@@ -340,7 +340,7 @@
     },
     "ja-b-tools": {
       "alt": "同梱のツールの一覧",
-      "href": "skills/github-readme-svg/SKILL.md#bundled-scripts",
+      "href": "skills/readme-svg-design/SKILL.md#bundled-scripts",
       "native": true
     },
     "ja-use-1": {

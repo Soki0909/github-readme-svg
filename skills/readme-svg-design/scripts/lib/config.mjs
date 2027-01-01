@@ -1,4 +1,4 @@
-// Shared configuration for the github-readme-svg scripts.
+// Shared configuration for the readme-svg-design scripts.
 //
 // A target repository may put `github-readme-svg.config.json` at its root. Every key is optional;
 // anything left out falls back to DEFAULTS below. See references/tiers.md for the reasoning.

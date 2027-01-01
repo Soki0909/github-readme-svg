@@ -1,6 +1,6 @@
 // Writes the four README files, every figure in them, and the alt texts (github-readme-svg.config.json):
 //   node scripts/readme/build.mjs
-//   node skills/github-readme-svg/scripts/picture.mjs rebuild README.md README.ja.md
+//   node skills/readme-svg-design/scripts/picture.mjs rebuild README.md README.ja.md
 // pages.mjs has the manuscript, content.mjs the words in figures, looks.mjs the README that changes its look, figures.mjs the figures. The
 // intent behind them is in docs/readme-design.md.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";

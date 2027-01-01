@@ -1,6 +1,6 @@
-<h1><a id="github-readme-svg"></a>
+<h1><a id="readme-svg-design"></a>
 <!-- github-readme-svg:title -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-narrow-dark.svg"><img src="assets/readme/title-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-compact-dark.svg"><img src="assets/readme/title-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-mid-dark.svg"><img src="assets/readme/title-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-dark.svg"><img src="assets/readme/title-light.svg" align="absbottom" alt="github-readme-svg. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone."></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-narrow-dark.svg"><img src="assets/readme/title-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-compact-dark.svg"><img src="assets/readme/title-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-mid-dark.svg"><img src="assets/readme/title-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-dark.svg"><img src="assets/readme/title-light.svg" align="absbottom" alt="readme-svg-design. The figures of a sample README change from text only to pixel art, woodblock print, blueprint, pop and art deco, one after another, while the page background and the text keep GitHub's colours. The parts are arranged differently on a desktop and a phone."></picture>
 <!-- /github-readme-svg -->
 </h1>
 
@@ -15,7 +15,7 @@ An agent skill that designs your GitHub README with SVG.
 Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page.
 
 ```sh
-npx skills add Soki0909/github-readme-svg
+npx skills add Soki0909/readme-svg-design
 ```
 
 <p>
@@ -150,7 +150,7 @@ The skill includes rules based on what has been tested on GitHub itself. It foll
 
 <p>
 <!-- github-readme-svg:b-facts -->
-<a href="skills/github-readme-svg/references/github-constraints.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-facts-dark.svg"><img src="assets/readme/b-facts-light.svg" align="absbottom" alt="See all the rules"></picture></a>
+<a href="skills/readme-svg-design/references/github-constraints.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-facts-dark.svg"><img src="assets/readme/b-facts-light.svg" align="absbottom" alt="See all the rules"></picture></a>
 <!-- /github-readme-svg -->
 </p>
 
@@ -296,7 +296,7 @@ The figures in this README were made with this skill too.
 <a href="docs/readme-design.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-notes-dark.svg"><img src="assets/readme/b-notes-light.svg" align="absbottom" alt="How this README is made"></picture></a>
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:b-tools -->
-<a href="skills/github-readme-svg/SKILL.md#bundled-scripts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-tools-dark.svg"><img src="assets/readme/b-tools-light.svg" align="absbottom" alt="The bundled tools"></picture></a>
+<a href="skills/readme-svg-design/SKILL.md#bundled-scripts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-tools-dark.svg"><img src="assets/readme/b-tools-light.svg" align="absbottom" alt="The bundled tools"></picture></a>
 <!-- /github-readme-svg -->
 </p>
 
