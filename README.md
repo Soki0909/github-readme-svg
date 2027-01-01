@@ -10,7 +10,7 @@
 <!-- /github-readme-svg -->
 </p>
 
-An agent skill that makes the figures for a GitHub README as SVG.
+An agent skill that designs your GitHub README with SVG.
 
 Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page.
 

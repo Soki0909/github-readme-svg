@@ -5,7 +5,7 @@ import { C, HEADS, SUBS, TOC } from "./content.mjs";
 
 const T = {
   ja: {
-    intro: ["GitHub の README に載せる図を、SVG で作るエージェントスキルです。", "タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
+    intro: ["GitHub の README を、SVG でデザインするエージェントスキルです。", "タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
     widths: "これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
     examples: "ほかの実用例として、作者が個人で開発している2つのアプリの README も紹介します。スマホで開いたページを、上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。",
     usage: "スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。",
@@ -36,7 +36,7 @@ const T = {
     colon: "：",
   },
   en: {
-    intro: ["An agent skill that makes the figures for a GitHub README as SVG.", "Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
+    intro: ["An agent skill that designs your GitHub README with SVG.", "Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
     widths: "This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.",
     examples: "Here are two more READMEs in real use, from apps the author develops. Each page scrolls from the top, as it looks on a phone. The headings and figures are drawn to match each app.",
     usage: "Once the skill is installed, tell your agent what you want, like this.",

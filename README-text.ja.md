@@ -2,7 +2,7 @@
 
 [README.ja.md](README.ja.md) | [English](README-text.md)
 
-GitHub の README に載せる図を、SVG で作るエージェントスキルです。
+GitHub の README を、SVG でデザインするエージェントスキルです。
 
 タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
 
