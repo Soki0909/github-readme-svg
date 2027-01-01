@@ -2,11 +2,11 @@
 // figure and its alt text cannot drift apart.
 export const HEADS = ["usage", "problems", "flow", "design", "github", "needs", "elsewhere", "license", "can", "screens"];
 export const SUBS = ["screens", "problems", "github"]; // inside "can"
-export const TOC = ["can", "problems", "usage", "flow", "design", "needs", "elsewhere", "license"];
+export const TOC = ["design", "can", "problems", "usage", "flow", "needs", "elsewhere", "license"];
 export const C = {
   ja: {
-    heads: ["使い方", "よくある崩れと対応", "作業の進み方", "元のデザインと文章の活用", "GitHub で使える機能と使えない機能", "必要なもの", "ほかの方法がおすすめの作業", "ライセンス", "できること", "画面の幅とテーマへの対応"],
-    toc: ["使い方", "崩れと対応", "進み方", "デザインと文章", "作り方", "必要なもの", "ほかの方法", "ライセンス", "できること"],
+    heads: ["使い方", "よくある崩れと対応", "作業の進み方", "見た目と文章の決め方", "GitHub で使える機能と使えない機能", "必要なもの", "ほかの方法がおすすめの作業", "ライセンス", "できること", "画面の幅とテーマへの対応"],
+    toc: ["使い方", "崩れと対応", "進み方", "見た目と文章", "作り方", "必要なもの", "ほかの方法", "ライセンス", "できること"],
     usage: [["README 全体をデザインしたい", "タイトルから見出し、図、ボタンまで、まとめて作ります。"], ["処理の流れを図にしたい", "文章で説明している流れを、1枚の図にまとめます。"], ["Overview を作り直したい", "GitHub のプロフィールページに出る README を、自分のサイトの色や雰囲気に合わせます。"], ["今ある図を直したい", "スマホやダークモードで読みにくい図を、読めるように描き直します。"]],
     can: [["タイトル", "名前と紹介を大きく見せる"], ["見出し", "章ごとに絵や色を付ける"], ["仕組みの図", "処理の流れや構成を見せる"], ["画面の紹介", "実際の画面を枠に入れる"], ["表とボタン", "比較やリンクを見やすくする"], ["動くイラスト", "絵や図に動きを付ける"]],
     bugs: [
@@ -25,7 +25,7 @@ export const C = {
     screensAlt: "1つの図を、スマホの縦向き、タブレットの縦向き、タブレットの横向き、PC の全画面の4つの幅に合わせて描いた例。それぞれにライトとダークがあり、合わせて8枚。幅が変わると、絵と文字と手順の並べ方も変わる。",
     checks: [["切り替えの設定", "幅とテーマごとの図を、自動で README に組み込む"], ["文字の大きさ", "スマホから PC まで、12.5px 以上で出るかを調べる"], ["文字のはみ出し", "複数のフォントで、枠に収まるかを調べる"], ["GitHub での表示", "GitHub のページに当てはめて、幅とテーマごとに撮影する"]],
     directionAlt: "方向を決めるときに見せる画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。",
-    roles: [["製品に合わせたデザイン", "製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。参考にできるものがないときは、いくつか案を出して、選んでもらってから描きます。", ["画面とロゴ", "DESIGN.md", "依頼の内容"]], ["元の説明を使った文章", "README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。", ["文章", "図"]]],
+    roles: [["希望に沿った見た目", "伝えられた画風や雰囲気で描きます。希望がなければ、製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。どちらもないときは、いくつか案を出して、選んでもらってから描きます。", ["依頼の内容", "画面とロゴ", "DESIGN.md"]], ["元の説明を使った文章", "README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。", ["文章", "図"]]],
     tried: ["機能", "使えるか", "このスキルでの作り方", "確認"],
     works: ["使えない", "使える"],
     github: [["SVG の中のアニメーション", 1, "図やイラストを動かすときに使う", "2026-12"], ["マウスを重ねたときの動き", 0, "自動で動くアニメーションに替える", "2026-12"], ["SVG から読み込む外部ファイル", 0, "写真やフォントを SVG の中に埋め込む", "2026-12"], ["クリックで開閉する見出し", 1, "<details> の見出しに図を入れる", "2026-12"], ["Markdown に直接書いた SVG", 0, "ファイルに保存して、画像として読み込む", "2026-12"]],
@@ -39,8 +39,8 @@ export const C = {
     sep: "、", colon: "：", stop: "。",
   },
   en: {
-    heads: ["Usage", "Common problems, and what the skill does", "How it works", "Your own design and text", "What works on GitHub, and what does not", "Requirements", "Tasks better done another way", "License", "What it can do", "Every screen width, light and dark"],
-    toc: ["Usage", "Problems", "How it works", "Design, text", "On GitHub", "Requirements", "Other ways", "License", "What it does"],
+    heads: ["Usage", "Common problems, and what the skill does", "How it works", "How the look and the text are decided", "What works on GitHub, and what does not", "Requirements", "Tasks better done another way", "License", "What it can do", "Every screen width, light and dark"],
+    toc: ["Usage", "Problems", "How it works", "Look, text", "On GitHub", "Requirements", "Other ways", "License", "What it does"],
     usage: [["Design a whole README", "Makes everything together, from the title to headings, figures and buttons."], ["Turn a process into a figure", "Puts a flow that is explained in text into one figure."], ["Rebuild a GitHub Overview", "Matches the README on your profile page to the colours and feel of your own site."], ["Repair existing figures", "Redraws figures that are hard to read on phones or in dark mode."]],
     can: [["Titles", "show the name and introduction large"], ["Headings", "give each section a picture and colour"], ["Diagrams", "show a flow or a structure"], ["Screens", "put screenshots in a frame"], ["Tables", "make comparisons and links clear"], ["Animation", "make figures and characters move"]],
     bugs: [
@@ -59,7 +59,7 @@ export const C = {
     screensAlt: "One figure drawn for four widths: a phone in portrait, a tablet in portrait, a tablet in landscape and a desktop with a full window. Each has a light and a dark version, eight in all. The picture, the text and the steps are arranged differently at each width.",
     checks: [["Switching", "Sets up the README to show each width and theme its own figure"], ["Text size", "Checks that text shows at 12.5px or more, from phones to desktops"], ["Text fit", "Checks in several fonts that text stays inside its box"], ["On GitHub", "Takes screenshots on a GitHub page, at each width and in both themes"]],
     directionAlt: "An example of the image used to settle on a direction: the sample README for desktop and phone, in light and dark, side by side.",
-    roles: [["Design based on your product", "Colours and feel come from the product's screens and logo, or the repository's DESIGN.md. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.", ["Screens, logo", "DESIGN.md", "Your request"]], ["Text based on your README", "Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.", ["Text", "Figures"]]],
+    roles: [["The look you ask for", "Figures follow the style and feel you describe. Without a request, colours and feel come from the product's screens and logo, or the repository's DESIGN.md. With neither, the agent suggests a few options and draws once you have chosen.", ["Your request", "Screens, logo", "DESIGN.md"]], ["Text based on your README", "Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.", ["Text", "Figures"]]],
     tried: ["Feature", "Works?", "How the skill does it", "Checked"],
     works: ["No", "Yes"],
     github: [["Animation inside an SVG", 1, "Used to make figures and illustrations move", "2026-12"], ["Hover effects", 0, "Replaced with animation that plays by itself", "2026-12"], ["Files loaded from inside an SVG", 0, "Photos and fonts are embedded in the SVG", "2026-12"], ["Headings that open and close", 1, "A figure is used as the heading of <details>", "2026-12"], ["SVG written in the Markdown", 0, "Saved as a file and loaded as an image", "2026-12"]],

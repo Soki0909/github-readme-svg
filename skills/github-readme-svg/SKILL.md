@@ -1,6 +1,6 @@
 ---
 name: github-readme-svg
-description: Makes and fixes the images in a GitHub README or profile README - SVG titles, section headings, diagrams, cards, tables, buttons, framed screenshots and animation - drawn for light and dark themes and every screen width, and checked on a real github.com page. Use it when the README the user describes needs drawn or moving parts, even if they never mention SVG or this skill. It should look like a landing page, open with a title image, have designed headings, show how something works in a figure, have a character that moves, match the look of the app or site, or read well on phones and in dark mode. Also use it when README images are blurry, tiny, cut off, wrong on phones or in one theme, or not shown by GitHub. Japanese examples - 「READMEの図を作って」「READMEをLPみたいにしたい」「READMEの見出しをデザインして」「READMEに動くイラストを入れたい」「プロフィールのREADMEを凝ったものにしたい」「スマホでREADMEの画像が崩れる」. Not for writing or tidying README text, adding badges, or pages shown outside GitHub.
+description: Makes and fixes the images in a GitHub README or profile README - SVG titles, section headings, diagrams, cards, tables, buttons, framed screenshots and animation - in any style the user wants, drawn for light and dark themes and every screen width, and checked on a real github.com page. Use it when the README the user describes needs drawn or moving parts, even if they never mention SVG or this skill. It should look like a landing page, open with a title image, have designed headings, show how something works in a figure, have a character that moves, match the look of the app or site, or read well on phones and in dark mode. Also use it when README images are blurry, tiny, cut off, wrong on phones or in one theme, or not shown by GitHub. Japanese examples - 「READMEの図を作って」「READMEをLPみたいにしたい」「READMEの見出しをデザインして」「READMEに動くイラストを入れたい」「プロフィールのREADMEを凝ったものにしたい」「スマホでREADMEの画像が崩れる」. Not for writing or tidying README text, adding badges, or pages shown outside GitHub.
 license: MIT
 metadata:
   version: "1.0.0"
@@ -10,7 +10,8 @@ metadata:
 
 Builds a README out of SVG figures that show correctly on GitHub: sharp, in both themes, at every column
 width, with nothing lost from the text. What it offers is the mechanism: how GitHub treats images, how to
-generate and serve the versions, and how to check them on a real github.com page.
+generate and serve the versions, and how to check them on a real github.com page. It guarantees a floor, a
+README that reads well and never breaks, and sets no ceiling on what the README can look like.
 
 | | Decided by |
 |---|---|
@@ -131,7 +132,8 @@ explained.
 Figures state facts, so take every number and feature from the code, docs or author. Keep a claim
 that nothing backs out of the figures.
 
-This skill does not decide the look. Take it from the first of these that gives a direction, and say in the
+This skill does not decide the look, so that it never limits it: any style or world the user has in mind is
+possible, as far as GitHub can show it. Take the look from the first of these that gives a direction, and say in the
 hand-over which it was:
 
 1. what the user asked for, including a named style;

@@ -2,13 +2,24 @@
 
 [README.md](README.md) | [日本語](README-text.ja.md)
 
-An agent skill that designs your GitHub README with SVG.
+An agent skill for giving your GitHub README the look you have in mind.
 
-Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page.
+What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.
+
+The skill's job is to make sure that look reaches every reader intact. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page.
 
 ```sh
 npx skills add Soki0909/github-readme-svg
 ```
+
+## How the look and the text are decided
+
+You decide the look. Any style or world is fine, as long as GitHub can display it. Tell your agent about the feel you want, sites you like, your product's screens or its logo. The more specific your wishes and material are, the more the README will feel like your own work.
+
+The text comes from what your README already says.
+
+- **The look you ask for**: Figures follow the style and feel you describe. Without a request, colours and feel come from the product's screens and logo, or the repository's `DESIGN.md`. With neither, the agent suggests a few options and draws once you have chosen.
+- **Text based on your README**: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.
 
 ## What it can do
 
@@ -79,6 +90,10 @@ Once the skill is installed, tell your agent what you want, like this.
 Make this README look like a landing page
 ```
 
+```text
+Make this README feel like the screen of a pixel art game
+```
+
 **Turn a process into a figure**: Puts a flow that is explained in text into one figure.
 
 ```text
@@ -122,13 +137,6 @@ Along the way, it checks two things with you.
 | 4. Everything | Level 3, plus tables, lists, link buttons and so on |
 
 **The design direction**: before drawing everything, the agent shows you drafts on one image. You see how they look on desktop and phone, in light and dark, before it goes on to the rest.
-
-## Your own design and text
-
-This skill does not make up a design or text of its own. It turns the text you already have into figures, in keeping with your product.
-
-- **Design based on your product**: Colours and feel come from the product's screens and logo, or the repository's `DESIGN.md`. When there is nothing to follow, the agent suggests a few options and draws once you have chosen.
-- **Text based on your README**: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it.
 
 ## Requirements
 

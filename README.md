@@ -10,9 +10,11 @@
 <!-- /github-readme-svg -->
 </p>
 
-An agent skill that designs your GitHub README with SVG.
+An agent skill for giving your GitHub README the look you have in mind.
 
-Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page.
+What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.
+
+The skill's job is to make sure that look reaches every reader intact. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page.
 
 ```sh
 npx skills add Soki0909/github-readme-svg
@@ -50,6 +52,9 @@ Here are two more READMEs in real use, from apps the author develops. Each page 
 </p>
 
 <p>
+<!-- github-readme-svg:toc-design -->
+<a href="#design"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-design-narrow-dark.svg"><img src="assets/readme/toc-design-narrow-light.svg" width="49%" align="absbottom" alt="Look, text"></picture></a>
+<!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-can -->
 <a href="#can"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-can-narrow-dark.svg"><img src="assets/readme/toc-can-narrow-light.svg" width="49%" align="absbottom" alt="What it does"></picture></a>
 <!-- /github-readme-svg -->
@@ -62,9 +67,6 @@ Here are two more READMEs in real use, from apps the author develops. Each page 
 <!-- github-readme-svg:toc-flow -->
 <a href="#flow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-flow-narrow-dark.svg"><img src="assets/readme/toc-flow-narrow-light.svg" width="49%" align="absbottom" alt="How it works"></picture></a>
 <!-- /github-readme-svg -->
-<!-- github-readme-svg:toc-design -->
-<a href="#design"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-design-narrow-dark.svg"><img src="assets/readme/toc-design-narrow-light.svg" width="49%" align="absbottom" alt="Design, text"></picture></a>
-<!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-needs -->
 <a href="#needs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-needs-narrow-dark.svg"><img src="assets/readme/toc-needs-narrow-light.svg" width="49%" align="absbottom" alt="Requirements"></picture></a>
 <!-- /github-readme-svg -->
@@ -73,6 +75,22 @@ Here are two more READMEs in real use, from apps the author develops. Each page 
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:toc-license -->
 <a href="#license"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/toc-license-narrow-dark.svg"><img src="assets/readme/toc-license-narrow-light.svg" width="49%" align="absbottom" alt="License"></picture></a>
+<!-- /github-readme-svg -->
+</p>
+
+<h2><a id="design"></a>
+<!-- github-readme-svg:h-design -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-narrow-dark.svg"><img src="assets/readme/h-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-compact-dark.svg"><img src="assets/readme/h-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-mid-dark.svg"><img src="assets/readme/h-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-dark.svg"><img src="assets/readme/h-design-light.svg" align="absbottom" alt="How the look and the text are decided"></picture>
+<!-- /github-readme-svg -->
+</h2>
+
+You decide the look. Any style or world is fine, as long as GitHub can display it. Tell your agent about the feel you want, sites you like, your product's screens or its logo. The more specific your wishes and material are, the more the README will feel like your own work.
+
+The text comes from what your README already says.
+
+<p>
+<!-- github-readme-svg:design -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-narrow-dark.svg"><img src="assets/readme/design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-compact-dark.svg"><img src="assets/readme/design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-mid-dark.svg"><img src="assets/readme/design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-dark.svg"><img src="assets/readme/design-light.svg" align="absbottom" alt="The look you ask for: Figures follow the style and feel you describe. Without a request, colours and feel come from the product's screens and logo, or the repository's DESIGN.md. With neither, the agent suggests a few options and draws once you have chosen. Text based on your README: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it."></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -174,6 +192,10 @@ Once the skill is installed, tell your agent what you want, like this.
 Make this README look like a landing page
 ```
 
+```text
+Make this README feel like the screen of a pixel art game
+```
+
 <p>
 <!-- github-readme-svg:use-2 -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-narrow-dark.svg"><img src="assets/readme/use-2-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-compact-dark.svg"><img src="assets/readme/use-2-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-mid-dark.svg"><img src="assets/readme/use-2-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/use-2-dark.svg"><img src="assets/readme/use-2-light.svg" align="absbottom" alt="Turn a process into a figure: Puts a flow that is explained in text into one figure."></picture>
@@ -235,20 +257,6 @@ Along the way, it checks two things with you.
 <p>
 <!-- github-readme-svg:direction -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-narrow-dark.svg"><img src="assets/readme/direction-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-compact-dark.svg"><img src="assets/readme/direction-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-mid-dark.svg"><img src="assets/readme/direction-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/direction-dark.svg"><img src="assets/readme/direction-light.svg" align="absbottom" alt="An example of the image used to settle on a direction: the sample README for desktop and phone, in light and dark, side by side."></picture>
-<!-- /github-readme-svg -->
-</p>
-
-<h2><a id="design"></a>
-<!-- github-readme-svg:h-design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-narrow-dark.svg"><img src="assets/readme/h-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-compact-dark.svg"><img src="assets/readme/h-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-mid-dark.svg"><img src="assets/readme/h-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/h-design-dark.svg"><img src="assets/readme/h-design-light.svg" align="absbottom" alt="Your own design and text"></picture>
-<!-- /github-readme-svg -->
-</h2>
-
-This skill does not make up a design or text of its own. It turns the text you already have into figures, in keeping with your product.
-
-<p>
-<!-- github-readme-svg:design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-narrow-dark.svg"><img src="assets/readme/design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-compact-dark.svg"><img src="assets/readme/design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-mid-dark.svg"><img src="assets/readme/design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-dark.svg"><img src="assets/readme/design-light.svg" align="absbottom" alt="Design based on your product: Colours and feel come from the product's screens and logo, or the repository's DESIGN.md. When there is nothing to follow, the agent suggests a few options and draws once you have chosen. Text based on your README: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it."></picture>
 <!-- /github-readme-svg -->
 </p>
 
