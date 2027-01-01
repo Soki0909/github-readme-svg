@@ -10,11 +10,11 @@
 <!-- /github-readme-svg -->
 </p>
 
-GitHub の README を、思い描いたとおりの見た目にするためのエージェントスキルです。
+GitHub の README を、思い描いたとおりの見た目にするエージェントスキルです。
 
-どんな見た目にするかは、あなたが決めます。このスキルに決まった画風はありません。作りたい雰囲気を伝えると、エージェントがタイトルや見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。仕上がりは、使うエージェントと渡す素材によって変わります。
+見た目はあなたが決めます。ランディングページ風でも、ドット絵のゲーム画面風でもかまいません。作りたい雰囲気を伝えると、エージェントがタイトル、見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。
 
-スキルの役割は、その見た目が崩れないように支えることです。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
+スマホでもダークモードでも、その見た目を崩しません。図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
 
 ```sh
 npx skills add Soki0909/draw-readme
@@ -26,7 +26,7 @@ npx skills add Soki0909/draw-readme
 <!-- /github-readme-svg -->
 </p>
 
-これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。
+これは作者の GitHub の Overview で、このスキルのもとになった README です。PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。
 
 <p>
 <!-- github-readme-svg:ja-b-overview -->
@@ -34,7 +34,7 @@ npx skills add Soki0909/draw-readme
 <!-- /github-readme-svg -->
 </p>
 
-ほかの実用例として、作者が個人で開発している2つのアプリの README も紹介します。スマホで開いたページを、上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。
+次は、作者が個人で開発している2つのアプリの README を、スマホで上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。
 
 <p>
 <!-- github-readme-svg:ja-examples -->
@@ -84,13 +84,13 @@ npx skills add Soki0909/draw-readme
 <!-- /github-readme-svg -->
 </h2>
 
-見た目を決めるのは、あなたです。GitHub で表示できるものなら、どんな画風や世界観でもかまいません。作りたい雰囲気、好きなサイト、製品の画面、ロゴなどを、エージェントに伝えてください。希望や素材が具体的なほど、その作品らしい README になります。
+GitHub で表示できるものなら、どんな画風や世界観でも選べます。作りたい雰囲気、好きなサイト、製品の画面、ロゴなどを、エージェントに伝えてください。
 
-文章は、すでに README にあるものを使います。
+仕上がりは、使うエージェントと渡す素材で決まります。希望や素材が具体的なほど、その作品らしい README になります。
 
 <p>
 <!-- github-readme-svg:ja-design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-narrow-dark.svg"><img src="assets/readme/ja-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-compact-dark.svg"><img src="assets/readme/ja-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-mid-dark.svg"><img src="assets/readme/ja-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-dark.svg"><img src="assets/readme/ja-design-light.svg" align="absbottom" alt="希望に沿った見た目：伝えられた画風や雰囲気で描きます。希望がなければ、製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。どちらもないときは、いくつか案を出して、選んでもらってから描きます。元の説明を使った文章：README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。"></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-narrow-dark.svg"><img src="assets/readme/ja-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-compact-dark.svg"><img src="assets/readme/ja-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-mid-dark.svg"><img src="assets/readme/ja-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-dark.svg"><img src="assets/readme/ja-design-light.svg" align="absbottom" alt="希望に沿った見た目：伝えられた画風や雰囲気で描きます。希望がなければ、製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。どちらもないときは、いくつか案を出して選んでもらいます。元の説明を使った文章：README にある説明から図を作ります。説明が足りなくても、勝手に書き足しません。何が足りないかを伝えて、誰が書くかを相談します。"></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -100,11 +100,11 @@ npx skills add Soki0909/draw-readme
 <!-- /github-readme-svg -->
 </h2>
 
-GitHub の README は Markdown で書くため、文字の色や大きさ、配置を自由に決めることができません。デザインを加えたいときは、その部分を画像にして載せる必要があります。
+GitHub の README では文字の色や大きさ、配置を自由に決められません。デザインを加えるには、その部分を画像にします。
 
-このスキルは、その画像を SVG で作ります。SVG は拡大してもぼやけず、アニメーションも付けられます。文章とコマンドは Markdown のまま残すので、図を増やしても、コマンドはこれまでどおりコピーできます。
+このスキルはその画像を SVG で作ります。SVG は拡大してもぼやけず、アニメーションも付けられます。文章とコマンドは Markdown のまま残すので、コマンドはこれまでどおりコピーできます。
 
-図にできるのは、次のようなものです。
+図にできるのは次のようなものです。
 
 <p>
 <!-- github-readme-svg:ja-can -->
@@ -118,9 +118,7 @@ GitHub の README は Markdown で書くため、文字の色や大きさ、配�
 <!-- /github-readme-svg -->
 </h3>
 
-README は、スマホでも PC でも、ライトモードでもダークモードでも読まれます。GitHub の README では、見る人の画面の幅とテーマに合わせて、表示する画像を切り替えられます。
-
-このスキルは、その仕組みを使います。1つの図を、基本は4種類の幅とライト・ダークの組み合わせで、8枚に描き分けます。見る人には、その中から自分の画面に合った1枚が自動で表示されます。
+README はスマホでも PC でも、ライトモードでもダークモードでも読まれます。そこで、1つの図を、基本は4種類の幅とライト・ダークの8枚に描き分けます。見る人には、自分の画面に合った1枚が自動で表示されます。
 
 <p>
 <!-- github-readme-svg:ja-screens -->
@@ -128,7 +126,7 @@ README は、スマホでも PC でも、ライトモードでもダークモー
 <!-- /github-readme-svg -->
 </p>
 
-枚数が増えても正しく表示されるように、README への組み込みと検査には、スキルに入っている専用のツールを使います。
+README への組み込みと検査には、スキルに入っている専用のツールを使います。
 
 <p>
 <!-- github-readme-svg:ja-checks -->
@@ -142,7 +140,7 @@ README は、スマホでも PC でも、ライトモードでもダークモー
 <!-- /github-readme-svg -->
 </h3>
 
-図を1枚貼っただけでは、見る人の画面や設定によって表示が崩れることがあります。よくある例と、このスキルでの対応をまとめました。
+図を1枚貼っただけでは、見る人の画面や設定によって表示が崩れることがあります。よくある例と、このスキルの対応をまとめました。
 
 <p>
 <!-- github-readme-svg:ja-problems -->
@@ -156,9 +154,9 @@ README は、スマホでも PC でも、ライトモードでもダークモー
 <!-- /github-readme-svg -->
 </h3>
 
-GitHub が Markdown ファイルを表示するときには、使える機能と使えない機能があります。たとえば、SVG に付けたアニメーションは動きますが、マウスを重ねたときの動きは使えません。
+GitHub の README には使える機能と使えない機能があります。たとえば、SVG に付けたアニメーションは動きますが、マウスを重ねたときの動きは使えません。
 
-このスキルには、実際の GitHub で確かめた結果がルールとして入っています。図は、そのルールに沿って、GitHub で使える機能だけで作ります。
+図は、実際の GitHub で確かめたルールに沿って、使える機能だけで作ります。
 
 <p>
 <!-- github-readme-svg:ja-github -->
@@ -172,7 +170,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 <!-- /github-readme-svg -->
 </p>
 
-図の中の文字は、ページ内検索や自動翻訳の対象になりません。図を多く使う場合は、この README の `README-text.ja.md` のように、図の内容を文章にしたファイルも用意することをおすすめします。
+図の中の文字はページ内検索や自動翻訳の対象になりません。図を多く使うなら、この README の `README-text.ja.md` のように、図の内容を文章にしたファイルも用意するのがおすすめです。
 
 <h2><a id="usage"></a>
 <!-- github-readme-svg:ja-h-usage -->
@@ -180,7 +178,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 <!-- /github-readme-svg -->
 </h2>
 
-スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。
+スキルを入れたら、エージェントに次のように頼みます。
 
 <p>
 <!-- github-readme-svg:ja-use-1 -->
@@ -218,7 +216,7 @@ GitHub の Overview に出る README を、ポートフォリオサイトの雰�
 
 <p>
 <!-- github-readme-svg:ja-use-4 -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-narrow-dark.svg"><img src="assets/readme/ja-use-4-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-compact-dark.svg"><img src="assets/readme/ja-use-4-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-mid-dark.svg"><img src="assets/readme/ja-use-4-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-dark.svg"><img src="assets/readme/ja-use-4-light.svg" align="absbottom" alt="今ある図を直したい：スマホやダークモードで読みにくい図を、読めるように描き直します。"></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-narrow-dark.svg"><img src="assets/readme/ja-use-4-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-compact-dark.svg"><img src="assets/readme/ja-use-4-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-mid-dark.svg"><img src="assets/readme/ja-use-4-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-4-dark.svg"><img src="assets/readme/ja-use-4-light.svg" align="absbottom" alt="今ある図を直したい：スマホやダークモードで読みにくい図を描き直します。"></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -226,7 +224,7 @@ GitHub の Overview に出る README を、ポートフォリオサイトの雰�
 README の図がスマホのダークモードで読めないので直して
 ```
 
-図を1枚だけ頼むことも、README 全体を頼むこともできます。
+図を1枚だけ頼むこともできます。
 
 <h2><a id="flow"></a>
 <!-- github-readme-svg:ja-h-flow -->
@@ -234,7 +232,7 @@ README の図がスマホのダークモードで読めないので直して
 <!-- /github-readme-svg -->
 </h2>
 
-頼まれたエージェントは、次の順番で作業します。
+エージェントは次の順番で作業します。
 
 <p>
 <!-- github-readme-svg:ja-flow -->
@@ -242,9 +240,9 @@ README の図がスマホのダークモードで読めないので直して
 <!-- /github-readme-svg -->
 </p>
 
-途中で、次の2つをあなたに確認します。
+次の2つはあなたに決めてもらいます。
 
-**図にする範囲**：次の4段階から選んでもらいます。どの段階でも、文章とコマンドは Markdown のまま残します。
+**図にする範囲**：次の4段階から選びます。どの段階でも、文章とコマンドは Markdown のまま残します。
 
 <p>
 <!-- github-readme-svg:ja-levels -->
@@ -252,7 +250,7 @@ README の図がスマホのダークモードで読めないので直して
 <!-- /github-readme-svg -->
 </p>
 
-**デザインの方向**：すべての図を描く前に、下描きを1枚の画像にまとめて見せます。PC とスマホ、ライトとダークでどう見えるかを確認してから、残りの図に進みます。
+**デザインの方向**：すべての図を描く前に、下描きを1枚の画像で見せます。PC とスマホ、ライトとダークでの見え方を確認してから、残りの図に進みます。
 
 <p>
 <!-- github-readme-svg:ja-direction -->
@@ -268,7 +266,7 @@ README の図がスマホのダークモードで読めないので直して
 
 <p>
 <!-- github-readme-svg:ja-needs -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-narrow-dark.svg"><img src="assets/readme/ja-needs-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-compact-dark.svg"><img src="assets/readme/ja-needs-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-mid-dark.svg"><img src="assets/readme/ja-needs-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-dark.svg"><img src="assets/readme/ja-needs-light.svg" align="absbottom" alt="Agent Skills に対応したエージェント：Claude Code、Codex、Antigravity で動作を確認しています。Node.js 20 以上：図を作るときと、検査するときに使います。Playwright：文字のはみ出しの検査と、画面の撮影に使います。GitHub CLI（gh）：GitHub のページで表示を確認するときに使います。ログインしておくと、回数の制限を気にせず確認できます。"></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-narrow-dark.svg"><img src="assets/readme/ja-needs-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-compact-dark.svg"><img src="assets/readme/ja-needs-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-mid-dark.svg"><img src="assets/readme/ja-needs-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-needs-dark.svg"><img src="assets/readme/ja-needs-light.svg" align="absbottom" alt="Agent Skills に対応したエージェント：Claude Code、Codex、Antigravity で動作を確認しています。Node.js 20 以上：図の作成と検査に使います。Playwright：文字のはみ出しの検査と、画面の撮影に使います。GitHub CLI（gh）：GitHub のページでの表示の確認に使います。ログインしておくと、回数の制限を気にせず確認できます。"></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -280,7 +278,7 @@ Playwright はスキルのフォルダーに入れられるので、作業する
 <!-- /github-readme-svg -->
 </h2>
 
-このスキルは、README の図を作るためのものです。次の作業には、ほかの方法をおすすめします。
+このスキルは README の図を作るためのものです。次の作業には、ほかの方法をおすすめします。
 
 <p>
 <!-- github-readme-svg:ja-elsewhere -->
@@ -308,7 +306,7 @@ Playwright はスキルのフォルダーに入れられるので、作業する
 <!-- /github-readme-svg -->
 </p>
 
-この README に出てくる「sprout」は、説明のために作った架空の見本です。内容は同じまま、図のデザインだけを変えています。
+この README に出てくる「sprout」は、説明のために作った架空の見本です。内容は変えず、図のデザインだけを変えています。
 
 <p>
 <!-- github-readme-svg:ja-closing -->

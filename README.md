@@ -10,11 +10,11 @@
 <!-- /github-readme-svg -->
 </p>
 
-An agent skill for giving your GitHub README the look you have in mind.
+An agent skill that gives your GitHub README the look you have in mind.
 
-What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README. How good the result looks depends on the agent you use and the material you give it.
+You decide the look. It can be a landing page or the screen of a pixel art game. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.
 
-The skill's job is to help keep that look from breaking. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page.
+That look holds up on phones and in dark mode. Each figure is drawn for every screen width and theme, then checked on a real GitHub page.
 
 ```sh
 npx skills add Soki0909/draw-readme
@@ -26,7 +26,7 @@ npx skills add Soki0909/draw-readme
 <!-- /github-readme-svg -->
 </p>
 
-This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.
+This is the author's GitHub Overview, the README this skill grew out of. It shows figures drawn for desktop and phone, in light and dark.
 
 <p>
 <!-- github-readme-svg:b-overview -->
@@ -34,7 +34,7 @@ This is the author's GitHub Overview. This README is what the skill grew out of.
 <!-- /github-readme-svg -->
 </p>
 
-Here are two more READMEs in real use, from apps the author develops. Each page scrolls from the top, as it looks on a phone. The headings and figures are drawn to match each app.
+Next are the READMEs of two apps the author develops, scrolling from the top on a phone. The headings and figures are drawn to match each app.
 
 <p>
 <!-- github-readme-svg:examples -->
@@ -84,13 +84,13 @@ Here are two more READMEs in real use, from apps the author develops. Each page 
 <!-- /github-readme-svg -->
 </h2>
 
-You decide the look. Any style or world is fine, as long as GitHub can display it. Tell your agent about the feel you want, sites you like, your product's screens or its logo. The more specific your wishes and material are, the more the README will feel like your own work.
+Choose any style or world that GitHub can display. Tell your agent about the feel you want, sites you like, your product's screens or its logo.
 
-The text comes from what your README already says.
+The result depends on the agent you use and the material you give it. The more specific your wishes and material are, the more the README will feel like your own work.
 
 <p>
 <!-- github-readme-svg:design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-narrow-dark.svg"><img src="assets/readme/design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-compact-dark.svg"><img src="assets/readme/design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-mid-dark.svg"><img src="assets/readme/design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-dark.svg"><img src="assets/readme/design-light.svg" align="absbottom" alt="The look you ask for: Figures follow the style and feel you describe. Without a request, colours and feel come from the product's screens and logo, or the repository's DESIGN.md. With neither, the agent suggests a few options and draws once you have chosen. Text based on your README: Figures are made from what the README says. When an explanation is missing, the agent does not fill it in by itself: it tells you what is missing and asks who will write it."></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-narrow-dark.svg"><img src="assets/readme/design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-compact-dark.svg"><img src="assets/readme/design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-mid-dark.svg"><img src="assets/readme/design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/design-dark.svg"><img src="assets/readme/design-light.svg" align="absbottom" alt="The look you ask for: Figures follow the style and feel you describe. Without a request, colours and feel come from the product's screens and logo, or the repository's DESIGN.md. With neither, the agent suggests a few options for you to choose from. Text based on your README: Figures are made from what the README says. If an explanation is missing, the agent does not make one up: it tells you what is missing and asks who will write it."></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -100,9 +100,9 @@ The text comes from what your README already says.
 <!-- /github-readme-svg -->
 </h2>
 
-A GitHub README is written in Markdown, which gives you no control over the colour, size or position of text. To add design to a README, you put that part in as an image.
+A GitHub README gives you no control over the colour, size or position of text. To add design, you turn that part into an image.
 
-This skill makes those images as SVG. An SVG stays sharp at any size and can be animated. Paragraphs and commands stay in Markdown, so readers can copy commands as before, however many figures you add.
+This skill makes those images as SVG, which stays sharp at any size and can be animated. Paragraphs and commands stay in Markdown, so readers can copy commands as before.
 
 These are the kinds of things it can draw.
 
@@ -118,9 +118,7 @@ These are the kinds of things it can draw.
 <!-- /github-readme-svg -->
 </h3>
 
-People read a README on phones and desktops, in light mode and dark mode. A GitHub README can switch images to suit the reader's screen width and theme.
-
-This skill makes use of that. By default it draws each figure eight times, for four widths in both light and dark. Readers automatically see the one that suits their screen.
+People read a README on phones and desktops, in light mode and dark mode. So each figure is drawn eight times by default, for four widths in both light and dark. Readers automatically see the one that suits their screen.
 
 <p>
 <!-- github-readme-svg:screens -->
@@ -128,7 +126,7 @@ This skill makes use of that. By default it draws each figure eight times, for f
 <!-- /github-readme-svg -->
 </p>
 
-To keep that many versions displaying correctly, the skill comes with its own tools for putting figures into the README and checking them.
+The skill comes with its own tools for putting figures into the README and checking them.
 
 <p>
 <!-- github-readme-svg:checks -->
@@ -156,9 +154,9 @@ A single image pasted into a README can break, depending on the reader's screen 
 <!-- /github-readme-svg -->
 </h3>
 
-When GitHub displays a Markdown file, some features work and others do not. Animation in an SVG plays, for example, but hover effects do nothing.
+Some features work in a GitHub README and others do not. Animation in an SVG plays, for example, but hover effects do nothing.
 
-The skill includes rules based on what has been tested on GitHub itself. It follows them, and makes figures only with features that work there.
+Figures follow rules tested on GitHub itself, and use only features that work there.
 
 <p>
 <!-- github-readme-svg:github -->
@@ -180,7 +178,7 @@ Find-in-page and automatic translation do not reach text inside figures. If you 
 <!-- /github-readme-svg -->
 </h2>
 
-Once the skill is installed, tell your agent what you want, like this.
+Once the skill is installed, ask your agent like this.
 
 <p>
 <!-- github-readme-svg:use-1 -->
@@ -226,7 +224,7 @@ Redesign the README on my GitHub Overview to match my portfolio site
 The README figures are unreadable on phones in dark mode. Fix them
 ```
 
-You can ask for a single figure or for a whole README.
+You can also ask for a single figure.
 
 <h2><a id="flow"></a>
 <!-- github-readme-svg:h-flow -->
@@ -234,7 +232,7 @@ You can ask for a single figure or for a whole README.
 <!-- /github-readme-svg -->
 </h2>
 
-When you make a request, the agent works in this order.
+The agent works in this order.
 
 <p>
 <!-- github-readme-svg:flow -->
@@ -242,7 +240,7 @@ When you make a request, the agent works in this order.
 <!-- /github-readme-svg -->
 </p>
 
-Along the way, it checks two things with you.
+Two things are yours to decide.
 
 **How much to draw**: you choose one of four levels. Paragraphs and commands stay in Markdown at every level.
 
@@ -308,7 +306,7 @@ The figures in this README were made with this skill too.
 <!-- /github-readme-svg -->
 </p>
 
-The "sprout" in this README is a made-up sample used for explanation. Its content stays the same; only the design of the figures changes.
+The "sprout" in this README is a made-up sample used for explanation. Its content never changes; only the design of the figures does.
 
 <p>
 <!-- github-readme-svg:closing -->
