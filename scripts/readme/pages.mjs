@@ -5,7 +5,7 @@ import { C, HEADS, SUBS, TOC } from "./content.mjs";
 
 const T = {
   ja: {
-    intro: ["GitHub の README を、SVG でデザインするエージェントスキルです。", "タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
+    intro: ["GitHub の README を、思い描いたとおりの見た目にするためのエージェントスキルです。", "どんな見た目にするかは、あなたが決めます。このスキルに決まった画風はありません。作りたい雰囲気を伝えると、エージェントがタイトルや見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。", "スキルの役割は、その見た目を崩さずに届けることです。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
     widths: "これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
     examples: "ほかの実用例として、作者が個人で開発している2つのアプリの README も紹介します。スマホで開いたページを、上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。",
     usage: "スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。",
@@ -24,19 +24,19 @@ const T = {
     level: "**図にする範囲**：次の4段階から選んでもらいます。どの段階でも、文章とコマンドは Markdown のまま残します。",
     levelHead: ["段階", "図にするもの"],
     direction: "**デザインの方向**：すべての図を描く前に、下描きを1枚の画像にまとめて見せます。PC とスマホ、ライトとダークでどう見えるかを確認してから、残りの図に進みます。",
-    design: "このスキルは、デザインや文章を勝手に考えて付け足すことはしません。すでにある文章と、製品の雰囲気をそのまま活かして図にします。",
+    design: "見た目を決めるのは、あなたです。GitHub で表示できるものなら、どんな画風や世界観でもかまいません。作りたい雰囲気、好きなサイト、製品の画面、ロゴなどを、エージェントに伝えてください。希望や素材が具体的なほど、その作品らしい README になります。\n\n文章は、すでに README にあるものを使います。",
     needsHead: ["", "用途"],
     needs: "Playwright はスキルのフォルダーに入れられるので、作業するリポジトリには何も追加されません。",
     elsewhere: "このスキルは、README の図を作るためのものです。次の作業には、ほかの方法をおすすめします。",
     made: "この README の図も、このスキルで作りました。",
     madeText: "[`README.ja.md`](README.ja.md) の図は、このスキルで作りました。作り方は [`docs/readme-design.md`](docs/readme-design.md)、同梱のツールの一覧は [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts) にあります。",
     sprout: "この README に出てくる「sprout」は、説明のために作った架空の見本です。内容は同じまま、図のデザインだけを変えています。",
-    prompts: ["この README をランディングページのような見た目にして", "処理の流れを README の図にして。スマホでも読めるように", "GitHub の Overview に出る README を、ポートフォリオサイトの雰囲気に合わせて作り直して", "README の図がスマホのダークモードで読めないので直して"],
+    prompts: [["この README をランディングページのような見た目にして", "この README を、ドット絵のゲーム画面のような世界観にして"], "処理の流れを README の図にして。スマホでも読めるように", "GitHub の Overview に出る README を、ポートフォリオサイトの雰囲気に合わせて作り直して", "README の図がスマホのダークモードで読めないので直して"],
     links: "[README.ja.md](README.ja.md) | [English](README-text.md)",
     colon: "：",
   },
   en: {
-    intro: ["An agent skill that designs your GitHub README with SVG.", "Your agent draws titles, headings, diagrams and animated illustrations, and puts them into the README. So that they read well on phones and in dark mode, each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
+    intro: ["An agent skill for giving your GitHub README the look you have in mind.", "What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.", "The skill's job is to make sure that look reaches every reader intact. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page."],
     widths: "This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.",
     examples: "Here are two more READMEs in real use, from apps the author develops. Each page scrolls from the top, as it looks on a phone. The headings and figures are drawn to match each app.",
     usage: "Once the skill is installed, tell your agent what you want, like this.",
@@ -55,14 +55,14 @@ const T = {
     level: "**How much to draw**: you choose one of four levels. Paragraphs and commands stay in Markdown at every level.",
     levelHead: ["Level", "What is drawn"],
     direction: "**The design direction**: before drawing everything, the agent shows you drafts on one image. You see how they look on desktop and phone, in light and dark, before it goes on to the rest.",
-    design: "This skill does not make up a design or text of its own. It turns the text you already have into figures, in keeping with your product.",
+    design: "You decide the look. Any style or world is fine, as long as GitHub can display it. Tell your agent about the feel you want, sites you like, your product's screens or its logo. The more specific your wishes and material are, the more the README will feel like your own work.\n\nThe text comes from what your README already says.",
     needsHead: ["", "What it is for"],
     needs: "Playwright can be installed in the skill's own folder, so nothing is added to the repository you work on.",
     elsewhere: "This skill is for making README figures. For the following, we suggest other ways.",
     made: "The figures in this README were made with this skill too.",
     madeText: "The figures in [`README.md`](README.md) were made with this skill. How they are made is described in [`docs/readme-design.md`](docs/readme-design.md), and the bundled tools are listed in [`SKILL.md`](skills/github-readme-svg/SKILL.md#bundled-scripts).",
     sprout: "The \"sprout\" in this README is a made-up sample used for explanation. Its content stays the same; only the design of the figures changes.",
-    prompts: ["Make this README look like a landing page", "Turn the processing flow into a figure for the README. It should be readable on phones too", "Redesign the README on my GitHub Overview to match my portfolio site", "The README figures are unreadable on phones in dark mode. Fix them"],
+    prompts: [["Make this README look like a landing page", "Make this README feel like the screen of a pixel art game"], "Turn the processing flow into a figure for the README. It should be readable on phones too", "Redesign the README on my GitHub Overview to match my portfolio site", "The README figures are unreadable on phones in dark mode. Fix them"],
     links: "[README.md](README.md) | [日本語](README-text.ja.md)",
     colon: ": ",
   },
@@ -82,6 +82,7 @@ export function writePages(root) {
     if (drawn) { say(`<h1><a id="github-readme-svg"></a>\n${mark("title")}\n</h1>`); fig("b-lang"); } else say("# github-readme-svg", t.links);
     say(...t.intro, "```sh\nnpx skills add Soki0909/github-readme-svg\n```");
     if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); say(t.examples); fig("examples"); fig("b-utatane", "b-shortcut"); fig(...TOC.map((h) => `toc-${h}`)); }
+    head("design"); say(t.design); either("design", list(c.roles));
     head("can"); say(...t.can); either("can", list(c.can));
     head("screens"); say(...t.screens); if (drawn) fig("screens"); say(t.checks); either("checks", list(c.checks));
     head("problems"); say(t.problems); either("problems", table(t.problemsHead, c.bugs));
@@ -89,12 +90,11 @@ export function writePages(root) {
     if (drawn) fig("b-facts"); else say(...t.facts);
     say(t.search);
     head("usage"); say(t.usage);
-    t.prompts.forEach((s, i) => { if (drawn) fig(`use-${i + 1}`); else say(`**${c.usage[i][0]}**${t.colon}${c.usage[i][1]}`); say("```text\n" + s + "\n```"); });
+    t.prompts.forEach((s, i) => { if (drawn) fig(`use-${i + 1}`); else say(`**${c.usage[i][0]}**${t.colon}${c.usage[i][1]}`); for (const q of [s].flat()) say("```text\n" + q + "\n```"); });
     say(t.usageEnd);
     head("flow"); say(t.flow); either("flow", t.flowText.map((s, i) => `${i + 1}. **${c.flow[i][0]}**${t.colon}${s}`).join("\n"));
     say(t.ask, t.level); either("levels", table(t.levelHead, c.levels));
     say(t.direction); if (drawn) fig("direction");
-    head("design"); say(t.design); either("design", list(c.roles));
     head("needs"); either("needs", table(t.needsHead, c.needs)); say(t.needs);
     head("elsewhere"); say(t.elsewhere); either("elsewhere", list(c.notfor));
     head("license");

@@ -10,9 +10,11 @@
 <!-- /github-readme-svg -->
 </p>
 
-GitHub の README を、SVG でデザインするエージェントスキルです。
+GitHub の README を、思い描いたとおりの見た目にするためのエージェントスキルです。
 
-タイトルや見出し、仕組みの図、動くイラストをエージェントが描き、README に組み込みます。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
+どんな見た目にするかは、あなたが決めます。このスキルに決まった画風はありません。作りたい雰囲気を伝えると、エージェントがタイトルや見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。
+
+スキルの役割は、その見た目を崩さずに届けることです。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
 
 ```sh
 npx skills add Soki0909/github-readme-svg
@@ -50,6 +52,9 @@ npx skills add Soki0909/github-readme-svg
 </p>
 
 <p>
+<!-- github-readme-svg:ja-toc-design -->
+<a href="#design"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-design-narrow-dark.svg"><img src="assets/readme/ja-toc-design-narrow-light.svg" width="49%" align="absbottom" alt="見た目と文章"></picture></a>
+<!-- /github-readme-svg -->
 <!-- github-readme-svg:ja-toc-can -->
 <a href="#can"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-can-narrow-dark.svg"><img src="assets/readme/ja-toc-can-narrow-light.svg" width="49%" align="absbottom" alt="できること"></picture></a>
 <!-- /github-readme-svg -->
@@ -62,9 +67,6 @@ npx skills add Soki0909/github-readme-svg
 <!-- github-readme-svg:ja-toc-flow -->
 <a href="#flow"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-flow-narrow-dark.svg"><img src="assets/readme/ja-toc-flow-narrow-light.svg" width="49%" align="absbottom" alt="進み方"></picture></a>
 <!-- /github-readme-svg -->
-<!-- github-readme-svg:ja-toc-design -->
-<a href="#design"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-design-narrow-dark.svg"><img src="assets/readme/ja-toc-design-narrow-light.svg" width="49%" align="absbottom" alt="デザインと文章"></picture></a>
-<!-- /github-readme-svg -->
 <!-- github-readme-svg:ja-toc-needs -->
 <a href="#needs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-needs-narrow-dark.svg"><img src="assets/readme/ja-toc-needs-narrow-light.svg" width="49%" align="absbottom" alt="必要なもの"></picture></a>
 <!-- /github-readme-svg -->
@@ -73,6 +75,22 @@ npx skills add Soki0909/github-readme-svg
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:ja-toc-license -->
 <a href="#license"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-toc-license-narrow-dark.svg"><img src="assets/readme/ja-toc-license-narrow-light.svg" width="49%" align="absbottom" alt="ライセンス"></picture></a>
+<!-- /github-readme-svg -->
+</p>
+
+<h2><a id="design"></a>
+<!-- github-readme-svg:ja-h-design -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-narrow-dark.svg"><img src="assets/readme/ja-h-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-compact-dark.svg"><img src="assets/readme/ja-h-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-mid-dark.svg"><img src="assets/readme/ja-h-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-dark.svg"><img src="assets/readme/ja-h-design-light.svg" align="absbottom" alt="見た目と文章の決め方"></picture>
+<!-- /github-readme-svg -->
+</h2>
+
+見た目を決めるのは、あなたです。GitHub で表示できるものなら、どんな画風や世界観でもかまいません。作りたい雰囲気、好きなサイト、製品の画面、ロゴなどを、エージェントに伝えてください。希望や素材が具体的なほど、その作品らしい README になります。
+
+文章は、すでに README にあるものを使います。
+
+<p>
+<!-- github-readme-svg:ja-design -->
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-narrow-dark.svg"><img src="assets/readme/ja-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-compact-dark.svg"><img src="assets/readme/ja-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-mid-dark.svg"><img src="assets/readme/ja-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-dark.svg"><img src="assets/readme/ja-design-light.svg" align="absbottom" alt="希望に沿った見た目：伝えられた画風や雰囲気で描きます。希望がなければ、製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。どちらもないときは、いくつか案を出して、選んでもらってから描きます。元の説明を使った文章：README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。"></picture>
 <!-- /github-readme-svg -->
 </p>
 
@@ -174,6 +192,10 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 この README をランディングページのような見た目にして
 ```
 
+```text
+この README を、ドット絵のゲーム画面のような世界観にして
+```
+
 <p>
 <!-- github-readme-svg:ja-use-2 -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-2-narrow-dark.svg"><img src="assets/readme/ja-use-2-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-2-compact-dark.svg"><img src="assets/readme/ja-use-2-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-2-mid-dark.svg"><img src="assets/readme/ja-use-2-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-use-2-dark.svg"><img src="assets/readme/ja-use-2-light.svg" align="absbottom" alt="処理の流れを図にしたい：文章で説明している流れを、1枚の図にまとめます。"></picture>
@@ -235,20 +257,6 @@ README の図がスマホのダークモードで読めないので直して
 <p>
 <!-- github-readme-svg:ja-direction -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-direction-narrow-dark.svg"><img src="assets/readme/ja-direction-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-direction-compact-dark.svg"><img src="assets/readme/ja-direction-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-direction-mid-dark.svg"><img src="assets/readme/ja-direction-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-direction-dark.svg"><img src="assets/readme/ja-direction-light.svg" align="absbottom" alt="方向を決めるときに見せる画像の例。見本の README を、PC とスマホ、ライトとダークの4通りで1枚に並べてある。"></picture>
-<!-- /github-readme-svg -->
-</p>
-
-<h2><a id="design"></a>
-<!-- github-readme-svg:ja-h-design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-narrow-dark.svg"><img src="assets/readme/ja-h-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-compact-dark.svg"><img src="assets/readme/ja-h-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-mid-dark.svg"><img src="assets/readme/ja-h-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-h-design-dark.svg"><img src="assets/readme/ja-h-design-light.svg" align="absbottom" alt="元のデザインと文章の活用"></picture>
-<!-- /github-readme-svg -->
-</h2>
-
-このスキルは、デザインや文章を勝手に考えて付け足すことはしません。すでにある文章と、製品の雰囲気をそのまま活かして図にします。
-
-<p>
-<!-- github-readme-svg:ja-design -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-narrow-dark.svg"><img src="assets/readme/ja-design-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-compact-dark.svg"><img src="assets/readme/ja-design-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-mid-dark.svg"><img src="assets/readme/ja-design-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-design-dark.svg"><img src="assets/readme/ja-design-light.svg" align="absbottom" alt="製品に合わせたデザイン：製品の画面やロゴ、リポジトリの DESIGN.md から、色や雰囲気を引き継ぎます。参考にできるものがないときは、いくつか案を出して、選んでもらってから描きます。元の説明を使った文章：README にある説明をもとに図を作ります。説明が足りないときは、勝手に書き足さずに、何が足りないかを伝えて、誰が書くかを相談します。"></picture>
 <!-- /github-readme-svg -->
 </p>
 
