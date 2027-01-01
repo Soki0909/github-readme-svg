@@ -5,7 +5,7 @@ import { C, HEADS, SUBS, TOC } from "./content.mjs";
 
 const T = {
   ja: {
-    intro: ["GitHub の README を、思い描いたとおりの見た目にするためのエージェントスキルです。", "どんな見た目にするかは、あなたが決めます。このスキルに決まった画風はありません。作りたい雰囲気を伝えると、エージェントがタイトルや見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。", "スキルの役割は、その見た目を崩さずに届けることです。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
+    intro: ["GitHub の README を、思い描いたとおりの見た目にするためのエージェントスキルです。", "どんな見た目にするかは、あなたが決めます。このスキルに決まった画風はありません。作りたい雰囲気を伝えると、エージェントがタイトルや見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。仕上がりは、使うエージェントと渡す素材によって変わります。", "スキルの役割は、その見た目が崩れないように支えることです。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
     widths: "これは、作者の GitHub の Overview です。このスキルのもとになった README で、PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
     examples: "ほかの実用例として、作者が個人で開発している2つのアプリの README も紹介します。スマホで開いたページを、上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。",
     usage: "スキルを入れたら、やりたいことに合わせて、以下のようにエージェントに頼みます。",
@@ -36,7 +36,7 @@ const T = {
     colon: "：",
   },
   en: {
-    intro: ["An agent skill for giving your GitHub README the look you have in mind.", "What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.", "The skill's job is to make sure that look reaches every reader intact. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page."],
+    intro: ["An agent skill for giving your GitHub README the look you have in mind.", "What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README. How good the result looks depends on the agent you use and the material you give it.", "The skill's job is to help keep that look from breaking. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page."],
     widths: "This is the author's GitHub Overview. This README is what the skill grew out of. It shows figures drawn for desktop and phone, in light and dark.",
     examples: "Here are two more READMEs in real use, from apps the author develops. Each page scrolls from the top, as it looks on a phone. The headings and figures are drawn to match each app.",
     usage: "Once the skill is installed, tell your agent what you want, like this.",
