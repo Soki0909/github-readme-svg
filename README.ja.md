@@ -1,6 +1,6 @@
-<h1><a id="github-readme-svg"></a>
+<h1><a id="draw-readme"></a>
 <!-- github-readme-svg:ja-title -->
-<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-narrow-dark.svg"><img src="assets/readme/title-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-compact-dark.svg"><img src="assets/readme/title-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-mid-dark.svg"><img src="assets/readme/title-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-dark.svg"><img src="assets/readme/title-light.svg" align="absbottom" alt="github-readme-svg。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。"></picture>
+<picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-narrow-dark.svg"><img src="assets/readme/title-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-compact-dark.svg"><img src="assets/readme/title-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-mid-dark.svg"><img src="assets/readme/title-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/title-dark.svg"><img src="assets/readme/title-light.svg" align="absbottom" alt="draw-readme。見本の README の図が、文字だけの状態から、ドット絵、浮世絵、設計図、ポップ、アール・デコへ順に切り替わる。ページの背景と本文は GitHub の色のまま。PC とスマホでは部品の並べ方も変わる。"></picture>
 <!-- /github-readme-svg -->
 </h1>
 
@@ -17,7 +17,7 @@ GitHub の README を、思い描いたとおりの見た目にするための�
 スキルの役割は、その見た目を崩さずに届けることです。スマホでもダークモードでも読みやすいように、図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。
 
 ```sh
-npx skills add Soki0909/github-readme-svg
+npx skills add Soki0909/draw-readme
 ```
 
 <p>
@@ -168,7 +168,7 @@ GitHub が Markdown ファイルを表示するときには、使える機能と
 
 <p>
 <!-- github-readme-svg:ja-b-facts -->
-<a href="skills/github-readme-svg/references/github-constraints.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-facts-dark.svg"><img src="assets/readme/ja-b-facts-light.svg" align="absbottom" alt="すべてのルールを見る"></picture></a>
+<a href="skills/draw-readme/references/github-constraints.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-facts-dark.svg"><img src="assets/readme/ja-b-facts-light.svg" align="absbottom" alt="すべてのルールを見る"></picture></a>
 <!-- /github-readme-svg -->
 </p>
 
@@ -304,7 +304,7 @@ Playwright はスキルのフォルダーに入れられるので、作業する
 <a href="docs/readme-design.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-notes-dark.svg"><img src="assets/readme/ja-b-notes-light.svg" align="absbottom" alt="この README の作り方"></picture></a>
 <!-- /github-readme-svg -->
 <!-- github-readme-svg:ja-b-tools -->
-<a href="skills/github-readme-svg/SKILL.md#bundled-scripts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-tools-dark.svg"><img src="assets/readme/ja-b-tools-light.svg" align="absbottom" alt="同梱のツールの一覧"></picture></a>
+<a href="skills/draw-readme/SKILL.md#bundled-scripts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-tools-dark.svg"><img src="assets/readme/ja-b-tools-light.svg" align="absbottom" alt="同梱のツールの一覧"></picture></a>
 <!-- /github-readme-svg -->
 </p>
 
