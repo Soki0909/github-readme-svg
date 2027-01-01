@@ -10,8 +10,8 @@ metadata:
 
 Builds a README out of SVG figures that show correctly on GitHub: sharp, in both themes, at every column
 width, with nothing lost from the text. What it offers is the mechanism: how GitHub treats images, how to
-generate and serve the versions, and how to check them on a real github.com page. It guarantees a floor, a
-README that reads well and never breaks, and sets no ceiling on what the README can look like.
+generate and serve the versions, and how to check them on a real github.com page. It prevents the
+breakages that are known and checks for them, and sets no ceiling on what the README can look like.
 
 | | Decided by |
 |---|---|

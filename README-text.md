@@ -4,9 +4,9 @@
 
 An agent skill for giving your GitHub README the look you have in mind.
 
-What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.
+What it looks like is up to you: the skill has no style of its own. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README. How good the result looks depends on the agent you use and the material you give it.
 
-The skill's job is to make sure that look reaches every reader intact. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page.
+The skill's job is to help keep that look from breaking. So that figures read well on phones and in dark mode, each one is drawn for every screen width and theme, then checked on a real GitHub page.
 
 ```sh
 npx skills add Soki0909/draw-readme
