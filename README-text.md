@@ -12,6 +12,10 @@ That look holds up on phones and in dark mode. Each figure is drawn for every sc
 npx skills add Soki0909/draw-readme
 ```
 
+This is a public beta, tested on Windows. Please open an issue for problems and feedback.
+
+[Open an issue](https://github.com/Soki0909/draw-readme/issues/new/choose)
+
 ## How the look and the text are decided
 
 Choose any style or world that GitHub can display. Tell your agent about the feel you want, sites you like, your product's screens or its logo.

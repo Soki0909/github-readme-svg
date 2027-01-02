@@ -20,6 +20,14 @@ GitHub の README を、思い描いたとおりの見た目にするエージ�
 npx skills add Soki0909/draw-readme
 ```
 
+試験公開中です。動作は Windows で確認しています。不具合や感想は Issue で教えてください。
+
+<p>
+<!-- draw-readme:ja-b-issue -->
+<a href="https://github.com/Soki0909/draw-readme/issues/new/choose"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-b-issue-dark.svg"><img src="assets/readme/ja-b-issue-light.svg" align="absbottom" alt="Issue を書く"></picture></a>
+<!-- /draw-readme -->
+</p>
+
 <p>
 <!-- draw-readme:ja-widths -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-widths-narrow-dark.svg"><img src="assets/readme/ja-widths-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-widths-compact-dark.svg"><img src="assets/readme/ja-widths-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-widths-mid-dark.svg"><img src="assets/readme/ja-widths-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/ja-widths-dark.svg"><img src="assets/readme/ja-widths-light.svg" align="absbottom" alt="作者の GitHub の Overview に出る README.md を、PC とスマホの幅で並べたもの。ライトとダークが切り替わる。PC では題名の右に大きなメガネの絵が付き、説明が1行に収まる。スマホでは絵が小さくなり、説明とポートフォリオの案内が幅に合わせて改行される。"></picture>

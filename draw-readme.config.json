@@ -108,6 +108,11 @@
     "h-screens": {
       "alt": "Every screen width, light and dark"
     },
+    "b-issue": {
+      "alt": "Open an issue",
+      "href": "https://github.com/Soki0909/draw-readme/issues/new/choose",
+      "native": true
+    },
     "b-overview": {
       "alt": "See the live Overview",
       "href": "https://github.com/Soki0909",
@@ -302,6 +307,11 @@
     },
     "ja-h-screens": {
       "alt": "画面の幅とテーマへの対応"
+    },
+    "ja-b-issue": {
+      "alt": "Issue を書く",
+      "href": "https://github.com/Soki0909/draw-readme/issues/new/choose",
+      "native": true
     },
     "ja-b-overview": {
       "alt": "実際の Overview を見る",

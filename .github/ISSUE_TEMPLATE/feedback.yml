@@ -1,0 +1,10 @@
+name: 感想・要望 / Feedback
+description: 使ってみた感想、分かりにくかった所、ほしい機能 / How it went, what was unclear, what you would like
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: 内容 / Your feedback
+      description: 作った README を見せてもらえるとうれしいです。 / A link to the README you made is welcome.
+    validations:
+      required: true

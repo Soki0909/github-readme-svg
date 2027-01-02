@@ -159,10 +159,13 @@ wrapping link the page adds), so behaviour that depends on it is checked on the 
 
 When it is unclear whether GitHub allows something, test it rather than guess:
 
+This publishes the test page when the repository is public, so get the user's yes before pushing. A private test
+repository works too.
+
 1. Make a branch with a test page (`experiments/<topic>/README.md`), one numbered section per
    variant, each drawn so that success is visible at a glance (a figure that turns green when the
    method works).
 2. Push and open the page on github.com, signed out when the repository is public; check light
    and dark, a phone and a desktop width, and inspect the rendered HTML for what was rewritten.
 3. Write the result into a table like the one above: what was tried, the result, the date, and
-   whether it was seen or inferred. Keep the branch until the finding is recorded, then delete it.
+   whether it was seen or inferred. Keep the branch until the finding is recorded, then ask before deleting it.

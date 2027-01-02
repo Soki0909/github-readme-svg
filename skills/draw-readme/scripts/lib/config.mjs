@@ -6,6 +6,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
+// Report a problem in one line rather than a stack trace (missing files, missing alt text, bad config).
+process.on("uncaughtException", (e) => {
+  console.error(`error: ${e.code === "ENOENT" && e.path ? `no such file: ${e.path}` : e.message}`);
+  process.exit(2);
+});
+
 export const INF = 100000;
 
 // Width of GitHub's README column (article.markdown-body content box) as a function of the

@@ -3,7 +3,7 @@ name: draw-readme
 description: Makes and fixes the images in a GitHub README or profile README - SVG titles, section headings, diagrams, cards, tables, buttons, framed screenshots and animation - in any style the user wants, drawn for light and dark themes and every screen width, and checked on a real github.com page. Use it when the README the user describes needs drawn or moving parts, even if they never mention SVG or this skill. It should look like a landing page, open with a title image, have designed headings, show how something works in a figure, have a character that moves, match the look of the app or site, or read well on phones and in dark mode. Also use it when README images are blurry, tiny, cut off, wrong on phones or in one theme, or not shown by GitHub. Japanese examples - 「READMEの図を作って」「READMEをLPみたいにしたい」「READMEの見出しをデザインして」「READMEに動くイラストを入れたい」「プロフィールのREADMEを凝ったものにしたい」「スマホでREADMEの画像が崩れる」. Not for writing or tidying README text, adding badges, or pages shown outside GitHub.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # draw-readme
@@ -44,6 +44,9 @@ reasons.
   (step 2) every link, a bare URL in a sentence too, is drawn as a button and no blue text is left. Below level 4 links
   stay text. Putting a URL in backticks is not a way out at any level: it removes the link GitHub makes from it.
 - **The title stays the page's `<h1>`**, and a drawn heading stays inside its heading tag.
+- **The user's work is safe.** Ask before committing, and before pushing, opening a pull request or merging; one
+  question can cover several of them. What the user already asked for needs no second question. Leave files and
+  changes that are not yours as they are.
 - **Nothing is invented.** Facts come from the source, and a drawn screen never passes for a real one.
 - **Generate every file from code** with its alt text in the same data. Never edit an SVG by hand.
 - **Look at the result inside a github.com page** before calling it done.
@@ -61,6 +64,14 @@ writes it, and stop without changing a file. This holds when nobody can answer, 
 | Headings | `references/headings.md`, then steps 3 and 5 to 9 |
 | Existing figures fail on phones or in dark mode | Draw the missing versions, `picture.mjs rebuild`, then step 8 |
 | A figure is blurry, tiny, cut off or not shown | Locate it with `picture.mjs check`, `text-size.mjs`, `text-fit.mjs` and `preview.mjs`, fix the source, then step 8 |
+
+Before the first change of any of these:
+
+- Run `git status`. If the README has uncommitted changes, or the folder is not a git repository, copy every README
+  you will edit to `readme-shots/before/`, so that the user's version can be compared and put back. Do not use
+  `git stash`, `git checkout` or `git reset` on the user's changes.
+- Use figure names that are still free in the figure folder. Files there that the request is not about may be in use
+  elsewhere: do not overwrite or delete them without asking.
 
 `<skill>` below is the folder holding this file. Run its scripts from the target repository.
 
@@ -200,12 +211,14 @@ image in the hand-over.
 - Check the repository's CI path filters and formatters before choosing folders.
 - Copy `assets/hide.svg` from this skill into the figure folder (default `assets/readme/`) when a
   figure has several width versions.
-- Keep `readme-shots/`, where the tools write, out of git.
+- Keep `readme-shots/`, where the tools write, out of git (one line in `.gitignore`).
 - `draw-readme.config.json` in the repository root holds the alt text of each figure
   (`figures.<name>.alt`), so the script writes it too. Add other settings only when the defaults do not
   fit, as on a profile README, whose column differs (`references/tiers.md`).
 - Mark where each figure goes. `node <skill>/scripts/picture.mjs rebuild` fills the region from the
-  files it finds (`features-narrow-light.svg`, ..., `features-dark.svg`):
+  files it finds (`features-narrow-light.svg`, ..., `features-dark.svg`). It replaces everything between the two
+  markers, so nothing else goes in there; it stops when it finds something. Read its
+  `note` lines: an alt text or a link that the user had changed in the README belongs in the config first:
 
   ```markdown
   <p>
@@ -233,8 +246,8 @@ Repeat this cycle on your own; the user need not watch it (`references/verificat
 1. Run the scripts.
 2. Open the screenshots taken inside the github.com page and look: phone, tablet, half-screen and full
    desktop, light and dark. Scripts miss awkward breaks, crowding and empty sides.
-3. Run `git diff README.md`. Each removed line must still be there, unchanged, in a figure and its alt text; put back
-   anything else. Added sentences go too, unless the user asked for them. Check that every link and bare URL of the old
+3. Run `git diff README.md`, or compare with the copy in `readme-shots/before/`. Each removed line must still be there,
+   unchanged, in a figure and its alt text; put back anything else. Added sentences go too, unless the user asked for them. Check that every link and bare URL of the old
    text can still be clicked: as a button at level 4, as text below it.
 4. Write down every fault, fix them in the generator, and start again at 1.
 
@@ -250,20 +263,25 @@ node <skill>/scripts/preview.mjs --local    # the working copy inside a real git
 node <skill>/scripts/frames.mjs <figure>    # an animation, frame by frame
 ```
 
+`preview.mjs --local` sends the README's text and the repository's name to GitHub's Markdown API. When the text is
+confidential or not on GitHub yet, ask first; after a no, run the other scripts and say that the page was not checked.
+
 `preview.mjs` takes two to three minutes for its default widths. If your commands have a time limit or move to the
 background, run it in parts, each waited for (`--widths 390,768 --out readme-shots/a`, then `--widths 1024,1280
 --out readme-shots/b`). Do not end the task while a check is still running: its screenshots have not been looked at.
 
-When it is unclear whether GitHub allows something, test it on a branch and record the result
-(`references/github-constraints.md` section 7).
+When it is unclear whether GitHub allows something, test it and record the result
+(`references/github-constraints.md` section 7). A test that needs a push waits for the user's yes.
 
 ## 9. Hand over
 
 Show the finished README as screenshots. Fix what the user points out and run step 8 again; if they want another
 direction, go back to step 5.
 
-Commit on a new branch. Push, open a pull request or merge only when the user asks or agrees; on a
-public repository a pushed branch is public. Report what changed, where the look came from, what was
+The real test is the page on GitHub. So ask whether to commit the work to a new branch and push it, and say that
+on a public repository the branch is public. After a yes, commit only the files of this work, push, and check the branch
+page (`references/verification.md` section 8). Opening a pull request or merging needs a yes too. When nobody can
+answer, leave the work uncommitted and say how to go on. Report what changed, where the look came from, what was
 checked and how, and what was not. Offer the next level if a lower one was chosen.
 
 When most of the README is images and there is no text-only version, offer one.
@@ -283,7 +301,9 @@ Node.js 20+ (Playwright needs it). Each prints its options with `--help`. Those 
 | `palette.mjs` * | Colours a product already uses, from its images and code |
 | `measure-column.mjs` * | GitHub's README column widths, measured again |
 
-\* Needs Playwright, found in the current folder, this skill's folder, the global npm folder, or the
-`node_modules` named by `DRAW_README_NODE_MODULES`. Installing it into the skill leaves the
+\* Needs Playwright, found in the `node_modules` named by `DRAW_README_NODE_MODULES`, this skill's folder, the
+global npm folder, or the current folder. Installing it into the skill leaves the
 user's repository untouched: `npm i --prefix <skill> playwright && npx --prefix <skill> playwright
-install chromium`.
+install chromium --only-shell`. This downloads a browser (about 330 MB on disk on
+Windows), so tell the user first. Updating or reinstalling the skill can remove it; install it again then. Where it cannot be installed, run the other scripts and say in the
+hand-over that text fit and the GitHub page were not checked.

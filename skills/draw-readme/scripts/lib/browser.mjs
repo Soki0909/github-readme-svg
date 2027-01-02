@@ -1,23 +1,26 @@
-// Load Playwright from whichever place has it: the folder the command runs in, the skill's own
-// folder, the global npm folder, or DRAW_README_NODE_MODULES. Installing into the skill keeps
+// Load Playwright from whichever place has it: DRAW_README_NODE_MODULES, the skill's own folder, the
+// global npm folder, or the folder the command runs in. Installing into the skill keeps
 // the user's repository untouched:
-//   npm i --prefix <skill> playwright && npx --prefix <skill> playwright install chromium
+//   npm i --prefix <skill> playwright && npx --prefix <skill> playwright install chromium --only-shell
 
 import { createRequire } from "node:module";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
+import "./config.mjs"; // one-line error messages for the scripts that read no config
 
 const skillDir = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 function bases() {
-  const list = [process.cwd(), skillDir];
-  if (process.env.DRAW_README_NODE_MODULES) list.push(dirname(resolve(process.env.DRAW_README_NODE_MODULES)));
+  // The repository comes last: its copy is code that someone else may have put there.
+  const list = [skillDir];
+  if (process.env.DRAW_README_NODE_MODULES) list.unshift(dirname(resolve(process.env.DRAW_README_NODE_MODULES)));
   try {
     const g = execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     if (g) list.push(dirname(g));
   } catch {}
+  list.push(process.cwd());
   return list;
 }
 
@@ -34,7 +37,7 @@ export async function chromium({ optional = false } = {}) {
   }
   if (optional) return null;
   console.error(`Playwright is not installed. Install it into the skill (the repository stays untouched):
-  npm i --prefix "${skillDir}" playwright && npx --prefix "${skillDir}" playwright install chromium`);
+  npm i --prefix "${skillDir}" playwright && npx --prefix "${skillDir}" playwright install chromium --only-shell`);
   process.exit(2);
 }
 

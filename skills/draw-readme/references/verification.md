@@ -132,8 +132,8 @@ GitHub's page replaced the local README (`injection-lost`). The default run can 
 minutes, so give it a long timeout or run it in the background.
 
 It needs Playwright and the network. A logged-in `gh` is used when there is one; without it the API allows 60
-requests an hour. Only the README's text goes to GitHub's Markdown API, to be
-turned into HTML; nothing is published or stored in a repository. The host page is a public repository page (`--host` to change
+requests an hour. Only the README's text and the repository's name go to GitHub's Markdown API, to be
+turned into HTML (ask first when that text is confidential or not on GitHub yet); nothing is published or stored in a repository. The host page is a public repository page (`--host` to change
 it), or the owner's profile for a profile README, so a private or unpushed repository is checked the
 same way.
 
@@ -153,8 +153,8 @@ and 1920, in light and dark. Look for:
   github.com after pushing;
 - anything that merely looks off. Automatic checks never catch ugliness.
 
-Also confirm that the committed figures are what the generator makes now: run it once more and
-check that `git status` shows no changed files under the assets folder.
+Also confirm that the figures are what the generator makes now: run it once more and check that no file under the
+assets folder changes.
 
 ## 7. Motion: `frames.mjs`
 
@@ -187,7 +187,7 @@ branch page in a browser where the user is signed in, with their consent, and co
 figure loads in both themes. If they do not load for the user, fetch each file's `download_url` from
 `gh api repos/<owner>/<repo>/contents/<folder>?ref=<branch>`: a 200 with `image/svg+xml` means that the files are
 fine and the fault is in how that page is served. Images are cached for about 5 minutes, so a just-pushed figure may still
-show its old version; wait or check the file's own URL. Use a branch (and a pull request) rather than the default branch while iterating.
+show its old version; wait or check the file's own URL. Push only with the user's yes, and use a branch (and, after another yes, a pull request) rather than the default branch while iterating.
 
 ## 9. A real phone
 

@@ -20,6 +20,14 @@ That look holds up on phones and in dark mode. Each figure is drawn for every sc
 npx skills add Soki0909/draw-readme
 ```
 
+This is a public beta, tested on Windows. Please open an issue for problems and feedback.
+
+<p>
+<!-- draw-readme:b-issue -->
+<a href="https://github.com/Soki0909/draw-readme/issues/new/choose"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/b-issue-dark.svg"><img src="assets/readme/b-issue-light.svg" align="absbottom" alt="Open an issue"></picture></a>
+<!-- /draw-readme -->
+</p>
+
 <p>
 <!-- draw-readme:widths -->
 <picture><source media="(min-width: 481px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/widths-narrow-dark.svg"><img src="assets/readme/widths-narrow-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 480px), (min-width: 668px) and (max-width: 767px), (min-width: 932px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/widths-compact-dark.svg"><img src="assets/readme/widths-compact-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 667px), (min-width: 768px) and (max-width: 931px), (min-width: 1266px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/widths-mid-dark.svg"><img src="assets/readme/widths-mid-light.svg" width="100%" align="absbottom" alt=""></picture><picture><source media="(max-width: 1265px)" srcset="assets/readme/hide.svg" width="0" height="0"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/widths-dark.svg"><img src="assets/readme/widths-light.svg" align="absbottom" alt="The README.md on the author's GitHub Overview, side by side at desktop and phone width, switching between light and dark. On the desktop a large drawing of glasses sits beside the title and the introduction fits on one line. On the phone the drawing is smaller, and the introduction and the portfolio card wrap to fit."></picture>
