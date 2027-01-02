@@ -30,7 +30,7 @@ Errors (fix all of them):
   media, so the width condition is lost);
 - a missing file, a missing `alt` attribute, a missing `hide.svg`;
 - two versions of one figure visible at the same width, or none, in either motion setting;
-- a `github-readme-svg:` region whose content no longer matches what `rebuild` would write.
+- a `draw-readme:` region whose content no longer matches what `rebuild` would write.
 
 It also lists files in the figure folder that no `.md` or `.html` file mentions: old versions to
 delete, or sources a generator uses (a backdrop a recording is baked into), which you name in the

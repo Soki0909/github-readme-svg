@@ -201,18 +201,16 @@ image in the hand-over.
 - Copy `assets/hide.svg` from this skill into the figure folder (default `assets/readme/`) when a
   figure has several width versions.
 - Keep `readme-shots/`, where the tools write, out of git.
-- `github-readme-svg.config.json` in the repository root holds the alt text of each figure
+- `draw-readme.config.json` in the repository root holds the alt text of each figure
   (`figures.<name>.alt`), so the script writes it too. Add other settings only when the defaults do not
   fit, as on a profile README, whose column differs (`references/tiers.md`).
-  This file and the region markers below keep the skill's former name, so that existing READMEs still
-  work. Write them exactly as shown.
 - Mark where each figure goes. `node <skill>/scripts/picture.mjs rebuild` fills the region from the
   files it finds (`features-narrow-light.svg`, ..., `features-dark.svg`):
 
   ```markdown
   <p>
-  <!-- github-readme-svg:features -->
-  <!-- /github-readme-svg -->
+  <!-- draw-readme:features -->
+  <!-- /draw-readme -->
   </p>
   ```
 
@@ -286,6 +284,6 @@ Node.js 20+ (Playwright needs it). Each prints its options with `--help`. Those 
 | `measure-column.mjs` * | GitHub's README column widths, measured again |
 
 \* Needs Playwright, found in the current folder, this skill's folder, the global npm folder, or the
-`node_modules` named by `GITHUB_README_SVG_NODE_MODULES`. Installing it into the skill leaves the
+`node_modules` named by `DRAW_README_NODE_MODULES`. Installing it into the skill leaves the
 user's repository untouched: `npm i --prefix <skill> playwright && npx --prefix <skill> playwright
 install chromium`.

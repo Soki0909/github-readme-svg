@@ -17,7 +17,7 @@ import { blankFences, hiddenAt, parseImages, shownWidth, svgImages, unseen, with
 import { args } from "./lib/browser.mjs";
 
 const a = args({ flags: ["verbose"] });
-const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "github-readme-svg.config.json");
+const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "draw-readme.config.json");
 const MIN = Number(a.min ?? cfg.minText);
 const files = a._.length ? a._ : [cfg.readme];
 const widths = checkWidths(cfg);
