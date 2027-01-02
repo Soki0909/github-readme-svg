@@ -1,0 +1,40 @@
+name: 不具合の報告 / Bug report
+description: うまく動かない、表示が崩れる、README が意図しない形で変わった / Something fails, looks wrong, or changed your README in a way you did not want
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        分かる範囲で書いてください。認証情報や公開できない内容は貼らないでください。
+        Fill in what you can. Please leave out credentials and anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと / What happened
+      description: 頼んだ内容、期待した結果、実際の結果。エラーの文や画像があれば貼ってください。 / What you asked for, what you expected and what you got, with any error text or screenshots.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: エージェントとモデル / Agent and model
+      placeholder: Claude Code, Codex, Antigravity…
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS と Node.js の版 / OS and Node.js version
+      placeholder: Windows 11, Node.js 24
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: スキルの版 / Skill version
+      description: SKILL.md の先頭にある version / The version at the top of SKILL.md
+  - type: input
+    id: readme
+    attributes:
+      label: README の URL / README URL
+      description: 公開しているときだけ。表示の崩れは、見ていた端末とブラウザも教えてください。 / Only if it is public. For display problems, add the device and browser.

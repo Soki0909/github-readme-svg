@@ -19,17 +19,11 @@ import { gzipSync } from "node:zlib";
 import { blankFences, localFile, matches, parseImages, parsePictures, parsePlainImages } from "./lib/media.mjs";
 import { INF, columnWidth, scrollbarsAt, complement, loadConfig, mediaOf, tierBands, tierViewports, unionIntervals } from "./lib/config.mjs";
 
-// Report a problem in one line rather than a stack trace (missing files, missing alt text, bad config).
-process.on("uncaughtException", (e) => {
-  console.error(`error: ${e.message}`);
-  process.exit(2);
-});
-
 const EXTS = ["svg", "webp", "png", "jpg", "gif"];
 const DARK = "(prefers-color-scheme: dark)";
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const NO_PREF = "(prefers-reduced-motion: no-preference)";
-const REGION = /<!--\s*draw-readme:([\w./-]+)([^>]*?)-->([\s\S]*?)<!--\s*\/draw-readme\s*-->/g;
+const MARK = /<!--\s*(?:draw-readme:([\w./-]+)([^>]*?)|(\/)draw-readme\s*)-->/g;
 
 function arg(name, def) {
   const i = process.argv.indexOf(`--${name}`);
@@ -159,16 +153,55 @@ function stillOf(p) {
   return [a, b].find((s) => existsSync(join(cfg.root, s))) ?? null;
 }
 
+/**
+ * The regions of a Markdown text, outside its code. What stands between two markers is replaced, so a
+ * marker without its partner, or anything between them but the markup of a figure, stops the run before a file is written.
+ */
+function regions(text, file) {
+  const out = [];
+  let open = null;
+  const stop = (i, why) => { throw new Error(`${file}:${text.slice(0, i).split("\n").length} ${why}. Nothing was changed.`); };
+  for (const m of blankFences(text).matchAll(MARK)) {
+    const [all, name, opts, close] = m;
+    if (!close) {
+      if (open) stop(open.index, `the region "${open.name}" has no <!-- /draw-readme --> before the next one starts`);
+      open = { name, opts, index: m.index, body: m.index + all.length };
+      continue;
+    }
+    if (!open) stop(m.index, "<!-- /draw-readme --> closes no region");
+    const inside = text.slice(open.body, m.index);
+    const extra = inside.replace(/<picture>(?:\s*<(?:source|img)\b(?:"[^"]*"|[^"<>])*>)*\s*<\/picture>/g, "\0").replace(/<a href="[^"]*">\s*\0\s*<\/a>/g, "").replace(/\0/g, "").trim();
+    if (extra) stop(open.index, `the region "${open.name}" holds something that is not a figure and would be lost ("${extra.slice(0, 40)}"); move it out of the region`);
+    out.push({ ...open, inside, end: m.index + all.length });
+    open = null;
+  }
+  if (open) stop(open.index, `the region "${open.name}" has no <!-- /draw-readme -->`);
+  return out;
+}
+
 // A checkout with CRLF line endings (Git's autocrlf on Windows) keeps them; regions are compared
 // without regard to line endings.
 const lf = (t) => t.replace(/\r\n/g, "\n");
-function rebuildText(text, file) {
-  const crlf = text.includes("\r\n");
-  const out = lf(text).replace(REGION, (all, name, optStr) => {
-    const body = buildFigure(name, parseOpts(optStr), file);
-    return `<!-- draw-readme:${name}${optStr.trimEnd() ? optStr.trimEnd() + " " : " "}-->\n${body}\n<!-- /draw-readme -->`;
-  });
-  return crlf ? out.replace(/\n/g, "\r\n") : out;
+function rebuildText(text, file, notes = []) {
+  const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  let out = "";
+  let at = 0;
+  for (const r of regions(text, file)) {
+    const opts = r.opts.trimEnd();
+    const body = buildFigure(r.name, parseOpts(r.opts), file);
+    // The link and the alt text come from the config. One that somebody wrote into the README by hand is not
+    // thrown away: a link the config does not know stops the run, and any other change is named.
+    const was = (re, s) => s.match(re)?.[1] ?? "";
+    const newHref = was(/<a href="([^"]*)"/, body);
+    const hrefs = [...new Set([...r.inside.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]))].filter((h) => h !== newHref);
+    const [alt, newAlt] = [r.inside, body].map((s) => was(/\salt="([^"]+)"/, s));
+    if (hrefs.length && !newHref) throw new Error(`${file}:${text.slice(0, r.index).split("\n").length} the region "${r.name}" links to ${hrefs.join(", ")}, which the config does not have: set figures.${r.name}.href, or delete the link. Nothing was changed.`);
+    for (const href of hrefs) notes.push(`note  ${file}: "${r.name}" linked to ${href}, now to ${newHref}`);
+    if (alt && alt !== newAlt) notes.push(`note  ${file}: the alt text of "${r.name}" was "${alt}"; now it is the one in the config`);
+    out += `${text.slice(at, r.index)}<!-- draw-readme:${r.name}${opts} -->${eol}${body}${eol}<!-- /draw-readme -->`;
+    at = r.end;
+  }
+  return out + text.slice(at);
 }
 
 // ---- check ---------------------------------------------------------------------------------
@@ -283,15 +316,14 @@ function check(file) {
       }
     }
   }
-  if (REGION.test(text)) {
-    REGION.lastIndex = 0;
+  {
+    const raw = readFileSync(join(cfg.root, file), "utf8");
     try {
-      if (lf(rebuildText(text, file)) !== lf(text)) errors.push(`${file}: draw-readme regions are stale. Run: node picture.mjs rebuild ${file}`);
+      if (lf(rebuildText(raw, file)) !== lf(raw)) errors.push(`${file}: draw-readme regions are stale. Run: node "${process.argv[1]}" rebuild "${file}"`);
     } catch (e) {
-      errors.push(`${file}: ${e.message}`);
+      errors.push(e.message.startsWith(`${file}:`) ? e.message : `${file}: ${e.message}`);
     }
   }
-  REGION.lastIndex = 0;
   for (const w of brokenAnchors(text, file)) warns.push(w);
   if (cfg.textLinks === false) {
     const raw = readFileSync(join(cfg.root, file), "utf8"); // text has its code blanked
@@ -429,11 +461,17 @@ if (cmd === "tiers") {
   const [name, ...kv] = rest;
   console.log(buildFigure(name, parseOpts(kv.join(" "))));
 } else if (cmd === "rebuild") {
-  for (const f of rest.length ? rest : [cfg.readme]) {
+  // Every file is worked out before the first one is written, so that an error leaves all of them as they were.
+  const done = (rest.length ? rest : [cfg.readme]).map((f) => {
     const t = readFileSync(join(cfg.root, f), "utf8");
-    const n = rebuildText(t, f);
+    const found = regions(t, f).length;
+    const notes = [];
+    return { f, t, found, notes, n: rebuildText(t, f, notes) };
+  });
+  for (const { f, t, n, found, notes } of done) {
     if (n !== t) writeFileSync(join(cfg.root, f), n);
-    console.log(`${f}: ${n === t ? "up to date" : "rebuilt"}`);
+    for (const l of notes) console.log(l);
+    console.log(`${f}: ${!found ? "no <!-- draw-readme:NAME --> region to fill" : n === t ? "up to date" : "rebuilt"}`);
   }
 } else if (cmd === "check") {
   let failed = false;

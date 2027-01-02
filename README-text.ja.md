@@ -12,6 +12,10 @@ GitHub の README を、思い描いたとおりの見た目にするエージ�
 npx skills add Soki0909/draw-readme
 ```
 
+試験公開中です。動作は Windows で確認しています。不具合や感想は Issue で教えてください。
+
+[Issue を書く](https://github.com/Soki0909/draw-readme/issues/new/choose)
+
 ## 見た目と文章の決め方
 
 GitHub で表示できるものなら、どんな画風や世界観でも選べます。作りたい雰囲気、好きなサイト、製品の画面、ロゴなどを、エージェントに伝えてください。

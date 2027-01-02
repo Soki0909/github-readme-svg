@@ -28,6 +28,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { args, chromium } from "./lib/browser.mjs";
 import { checkWidths, loadConfig } from "./lib/config.mjs";
+import { localFile } from "./lib/media.mjs";
 
 const a = args({ flags: ["reduced-motion", "local"], defaults: { themes: "light,dark", wait: "1.5", height: "900", scale: "1", out: "readme-shots" } });
 const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "draw-readme.config.json");
@@ -101,8 +102,8 @@ if (a.local || !a.url) {
   const types = { svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif" };
   html = html.replace(/(src|srcset)="([^"]+)"/g, (all, attr, url) => {
     if (/^(https?:|data:|#)/.test(url)) return all;
-    const p = join(base, decodeURI(url.split("?")[0]));
-    if (!existsSync(p)) return all;
+    const p = localFile(cfg.root, base, url);
+    if (!p || !existsSync(p)) return all;
     if (!cache.has(p)) cache.set(p, `data:${types[p.split(".").pop().toLowerCase()] ?? "application/octet-stream"};base64,${readFileSync(p).toString("base64")}`);
     // Keep the original path so the double-version check can still name the figure.
     return `${attr}="${cache.get(p)}" data-dr-${attr}="${url}"`;

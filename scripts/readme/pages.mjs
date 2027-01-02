@@ -6,6 +6,8 @@ import { C, HEADS, SUBS, TOC } from "./content.mjs";
 const T = {
   ja: {
     intro: ["GitHub の README を、思い描いたとおりの見た目にするエージェントスキルです。", "見た目はあなたが決めます。ランディングページ風でも、ドット絵のゲーム画面風でもかまいません。作りたい雰囲気を伝えると、エージェントがタイトル、見出し、仕組みの図、動くイラストを SVG で描き、README に組み込みます。", "スマホでもダークモードでも、その見た目を崩しません。図は画面の幅とテーマごとに描き、実際の GitHub のページで表示を確認します。"],
+    beta: "試験公開中です。動作は Windows で確認しています。不具合や感想は Issue で教えてください。",
+    issue: "[Issue を書く](https://github.com/Soki0909/draw-readme/issues/new/choose)",
     widths: "これは作者の GitHub の Overview で、このスキルのもとになった README です。PC とスマホ、ライトとダークのそれぞれに合わせた図が表示されます。",
     examples: "次は、作者が個人で開発している2つのアプリの README を、スマホで上からスクロールした様子です。見出しも図も、アプリごとの雰囲気に合わせて描いています。",
     usage: "スキルを入れたら、エージェントに次のように頼みます。",
@@ -37,6 +39,8 @@ const T = {
   },
   en: {
     intro: ["An agent skill that gives your GitHub README the look you have in mind.", "You decide the look. It can be a landing page or the screen of a pixel art game. Describe the feel you want, and your agent draws titles, headings, diagrams and animated illustrations as SVG and puts them into the README.", "That look holds up on phones and in dark mode. Each figure is drawn for every screen width and theme, then checked on a real GitHub page."],
+    beta: "This is a public beta, tested on Windows. Please open an issue for problems and feedback.",
+    issue: "[Open an issue](https://github.com/Soki0909/draw-readme/issues/new/choose)",
     widths: "This is the author's GitHub Overview, the README this skill grew out of. It shows figures drawn for desktop and phone, in light and dark.",
     examples: "Next are the READMEs of two apps the author develops, scrolling from the top on a phone. The headings and figures are drawn to match each app.",
     usage: "Once the skill is installed, ask your agent like this.",
@@ -80,7 +84,8 @@ export function writePages(root) {
     const head = (h) => { const k = SUBS.includes(h) ? 3 : 2; say(drawn ? `<h${k}><a id="${h}"></a>\n${mark(`h-${h}`)}\n</h${k}>` : `${"#".repeat(k)} ${c.heads[HEADS.indexOf(h)]}`); };
     const list = (rows) => rows.map(([a, b]) => `- **${a}**${t.colon}${code(b)}`).join("\n");
     if (drawn) { say(`<h1><a id="draw-readme"></a>\n${mark("title")}\n</h1>`); fig("b-lang"); } else say("# draw-readme", t.links);
-    say(...t.intro, "```sh\nnpx skills add Soki0909/draw-readme\n```");
+    say(...t.intro, "```sh\nnpx skills add Soki0909/draw-readme\n```", t.beta);
+    if (drawn) fig("b-issue"); else say(t.issue);
     if (drawn) { fig("widths"); say(t.widths); fig("b-overview"); say(t.examples); fig("examples"); fig("b-utatane", "b-shortcut"); fig(...TOC.map((h) => `toc-${h}`)); }
     head("design"); say(t.design); either("design", list(c.roles));
     head("can"); say(...t.can); either("can", list(c.can));

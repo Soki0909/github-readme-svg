@@ -37,10 +37,13 @@ const sheets = [];
 let count = 0;
 for (const file of a._) {
   const svg = readFileSync(file, "utf8").replace(/^\uFEFF?<\?xml[^>]*>\s*/, "");
+  // a figure that names only a viewBox would collapse to nothing here
+  const root = svg.match(/<svg\b[^>]*>/)?.[0] ?? "";
+  const width = a.width ?? (/\swidth="/.test(root) ? null : root.match(/\sviewBox="[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)/)?.[1]);
   const bg = /-dark\b/.test(file) ? "#0d1117" : "#ffffff";
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.setContent(
-    `<body style="margin:0;background:${bg}"><div id="w" style="display:inline-block;${a.width ? `width:${a.width}px;` : ""}">${svg.replace(/^<svg\b/, '<svg style="display:block"')}</div></body>`,
+    `<body style="margin:0;background:${bg}"><div id="w" style="display:inline-block;${width ? `width:${width}px;` : ""}">${svg.replace(/^<svg\b/, '<svg style="display:block"')}</div></body>`,
   );
   await page.waitForTimeout(200);
   const box = await page.locator("#w > svg").boundingBox();
