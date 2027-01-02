@@ -1,6 +1,6 @@
 // Shared configuration for the draw-readme scripts.
 //
-// A target repository may put `github-readme-svg.config.json` at its root. Every key is optional;
+// A target repository may put `draw-readme.config.json` at its root. Every key is optional;
 // anything left out falls back to DEFAULTS below. See references/tiers.md for the reasoning.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -48,7 +48,7 @@ export const DEFAULTS = {
   keep: [], // figure files that are used by generators, not by any page (silences check's unused warning)
 };
 
-export function loadConfig(root = process.cwd(), file = "github-readme-svg.config.json") {
+export function loadConfig(root = process.cwd(), file = "draw-readme.config.json") {
   root = resolve(root);
   const path = resolve(root, file);
   let user = {};

@@ -75,7 +75,7 @@ const table = (head, rows) => [row(...head), `|${"---|".repeat(head.length)}`, .
 export function writePages(root) {
   for (const l of ["ja", "en"]) for (const drawn of [true, false]) {
     const t = T[l], c = C[l], p = l === "ja" ? "ja-" : "", out = [];
-    const mark = (n) => `<!-- github-readme-svg:${p}${n} -->\n<!-- /github-readme-svg -->`, say = (...s) => out.push(...s);
+    const mark = (n) => `<!-- draw-readme:${p}${n} -->\n<!-- /draw-readme -->`, say = (...s) => out.push(...s);
     const fig = (...n) => say(`<p>\n${n.map(mark).join("\n")}\n</p>`), either = (n, text) => (drawn ? fig(n) : say(text));
     const head = (h) => { const k = SUBS.includes(h) ? 3 : 2; say(drawn ? `<h${k}><a id="${h}"></a>\n${mark(`h-${h}`)}\n</h${k}>` : `${"#".repeat(k)} ${c.heads[HEADS.indexOf(h)]}`); };
     const list = (rows) => rows.map(([a, b]) => `- **${a}**${t.colon}${code(b)}`).join("\n");

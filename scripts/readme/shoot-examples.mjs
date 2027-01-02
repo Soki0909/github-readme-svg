@@ -1,12 +1,12 @@
 // Collects what the "examples" figure shows: two live READMEs on github.com, signed out, at phone width (column 324).
 // Every SVG figure is kept as it is, so it stays sharp and moves; the rest (paragraphs, screenshots) becomes one picture.
-//   GITHUB_README_SVG_NODE_MODULES=<folder with playwright> node scripts/readme/shoot-examples.mjs   (needs ffmpeg)
+//   DRAW_README_NODE_MODULES=<folder with playwright> node scripts/readme/shoot-examples.mjs   (needs ffmpeg)
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-const { chromium } = createRequire(`${process.env.GITHUB_README_SVG_NODE_MODULES}/`)("playwright");
+const { chromium } = createRequire(`${process.env.DRAW_README_NODE_MODULES}/`)("playwright");
 const out = new URL("src/examples/", import.meta.url);
 mkdirSync(out, { recursive: true });
 // [file, repository, how far down the figure scrolls]

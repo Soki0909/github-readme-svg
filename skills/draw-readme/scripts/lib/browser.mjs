@@ -1,5 +1,5 @@
 // Load Playwright from whichever place has it: the folder the command runs in, the skill's own
-// folder, the global npm folder, or GITHUB_README_SVG_NODE_MODULES. Installing into the skill keeps
+// folder, the global npm folder, or DRAW_README_NODE_MODULES. Installing into the skill keeps
 // the user's repository untouched:
 //   npm i --prefix <skill> playwright && npx --prefix <skill> playwright install chromium
 
@@ -13,7 +13,7 @@ const skillDir = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 function bases() {
   const list = [process.cwd(), skillDir];
-  if (process.env.GITHUB_README_SVG_NODE_MODULES) list.push(dirname(resolve(process.env.GITHUB_README_SVG_NODE_MODULES)));
+  if (process.env.DRAW_README_NODE_MODULES) list.push(dirname(resolve(process.env.DRAW_README_NODE_MODULES)));
   try {
     const g = execSync("npm root -g", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     if (g) list.push(dirname(g));

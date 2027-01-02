@@ -50,7 +50,7 @@ Mix freely. Each item says what it gives and what it costs.
   `picture.mjs check` does not warn about it there). Wrap it in `<a href="#that-heading">` so
   GitHub does not wrap it in a link to the image file, and give the heading `<a id="that-heading"></a>`, because the
   space after the mark changes the automatic anchor (section 1). Write this markup by hand or from the
-  generator: a `github-readme-svg:` region cannot sit on a `## ` line. A region does work inside
+  generator: a `draw-readme:` region cannot sit on a `## ` line. A region does work inside
   `<h1>…</h1>` on lines of its own.
 - **A heading that matches GitHub's exactly.** Draw text at GitHub's heading size (h1 32px, h2
   24px, h3 20px, weight 600) with glyphs placed at widths measured from GitHub's own rendering,

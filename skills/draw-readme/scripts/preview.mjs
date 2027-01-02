@@ -30,7 +30,7 @@ import { args, chromium } from "./lib/browser.mjs";
 import { checkWidths, loadConfig } from "./lib/config.mjs";
 
 const a = args({ flags: ["reduced-motion", "local"], defaults: { themes: "light,dark", wait: "1.5", height: "900", scale: "1", out: "readme-shots" } });
-const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "github-readme-svg.config.json");
+const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "draw-readme.config.json");
 const widths =
   a.widths === "all"
     ? checkWidths(cfg)

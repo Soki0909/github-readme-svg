@@ -20,7 +20,7 @@ import { blankFences, hiddenAt, parseImages, shownWidth, svgImages, unseen, with
 import { args, chromium } from "./lib/browser.mjs";
 
 const a = args({ flags: ["verbose"], defaults: { fonts: "Noto Sans,Noto Sans JP;Arial,Meiryo" } });
-const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "github-readme-svg.config.json");
+const cfg = loadConfig(a.root ?? process.cwd(), a.config ?? "draw-readme.config.json");
 const files = a._.length ? a._ : [cfg.readme];
 const stacks = [null, ...a.fonts.split(";").filter(Boolean)];
 const browser = await (await chromium()).launch();

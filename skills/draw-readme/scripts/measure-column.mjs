@@ -92,5 +92,5 @@ if (!segs.length) {
 segs[0][0] = 0;
 segs.at(-1)[1] = "INF";
 console.log("(column = viewport - scrollbar + offset)");
-console.log(`for github-readme-svg.config.json:  "page": ${JSON.stringify({ cap, segments: segs })}`);
+console.log(`for draw-readme.config.json:  "page": ${JSON.stringify({ cap, segments: segs })}`);
 console.log(`for PAGES in lib/config.mjs:      { cap: ${cap}, segments: ${JSON.stringify(segs).replace(/"INF"/g, "INF")} }`);

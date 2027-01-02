@@ -11,7 +11,7 @@ versions each figure needs is decided per figure (see "How many versions a figur
 3. Choosing the drawn width: scaled figures vs fluid figures
 4. How many versions a figure needs
 5. Snapping slivers
-6. `github-readme-svg.config.json`
+6. `draw-readme.config.json`
 
 ## 1. Why tiers, and why by column width
 
@@ -79,7 +79,7 @@ defaults, 768-776px would get the phone version, because the side panel appears 
 Ranges narrower than `snap` (16px) go to the next tier. `text-size.mjs` then checks that the text
 there is still large enough.
 
-## 6. `github-readme-svg.config.json`
+## 6. `draw-readme.config.json`
 
 Optional, at the repository root. Every key has a default.
 
@@ -124,7 +124,7 @@ Optional, at the repository root. Every key has a default.
   should reach the column's right edge, since it stops short between tiers); `fluid` (auto-detected from the
   SVG); `borrow` (`native` or `stretch`); `href` (wrap each version in a link); `align`; `files` (use
   another figure's files under this region's name, for the same figure with alt text in another language).
-  The same options can be written in a region marker: `<!-- github-readme-svg:toc-01 width=49% href=#overview -->`.
+  The same options can be written in a region marker: `<!-- draw-readme:toc-01 width=49% href=#overview -->`.
 - A figure with only `<name>-light.svg`/`<name>-dark.svg` (no tier suffix) is one version for every
   width, shown at native size.
 - A `…-still.webp` (either `name-light-still.webp` or `name-still-light.webp`) next to an animated

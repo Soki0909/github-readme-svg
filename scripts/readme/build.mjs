@@ -1,4 +1,4 @@
-// Writes the four README files, every figure in them, and the alt texts (github-readme-svg.config.json):
+// Writes the four README files, every figure in them, and the alt texts (draw-readme.config.json):
 //   node scripts/readme/build.mjs
 //   node skills/draw-readme/scripts/picture.mjs rebuild README.md README.ja.md
 // pages.mjs has the manuscript, content.mjs the words in figures, looks.mjs the README that changes its look, figures.mjs the figures. The
@@ -42,6 +42,6 @@ for (const l of ["en", "ja"]) {
   add("needs", (W, d) => F.needs(W, d, l), text(c.needs));
   add("elsewhere", (W, d) => F.notFor(W, d, l), text(c.notfor));
 }
-writeFileSync(`${root}github-readme-svg.config.json`, JSON.stringify({ textLinks: false, figures }, null, 2) + "\n");
+writeFileSync(`${root}draw-readme.config.json`, JSON.stringify({ textLinks: false, figures }, null, 2) + "\n");
 console.log(`wrote ${readdirSync(out).length} files`);
 writePages(root);

@@ -3,7 +3,7 @@
 //
 //   node picture.mjs tiers                      # show each tier: column band, viewport ranges, scale
 //   node picture.mjs build <name> [key=value…]  # print the markup for one figure
-//   node picture.mjs rebuild [file…]            # rewrite every <!-- github-readme-svg:NAME --> region
+//   node picture.mjs rebuild [file…]            # rewrite every <!-- draw-readme:NAME --> region
 //   node picture.mjs check [file…]              # lint every image in the files (default: README)
 //   node picture.mjs weight [file…]             # what one reader downloads, by width and theme
 //   options: --root <dir> (target repo, default cwd)  --config <file>
@@ -29,7 +29,7 @@ const EXTS = ["svg", "webp", "png", "jpg", "gif"];
 const DARK = "(prefers-color-scheme: dark)";
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const NO_PREF = "(prefers-reduced-motion: no-preference)";
-const REGION = /<!--\s*github-readme-svg:([\w./-]+)([^>]*?)-->([\s\S]*?)<!--\s*\/github-readme-svg\s*-->/g;
+const REGION = /<!--\s*draw-readme:([\w./-]+)([^>]*?)-->([\s\S]*?)<!--\s*\/draw-readme\s*-->/g;
 
 function arg(name, def) {
   const i = process.argv.indexOf(`--${name}`);
@@ -39,7 +39,7 @@ function arg(name, def) {
   return v;
 }
 const root = arg("root", process.cwd());
-const cfg = loadConfig(root, arg("config", "github-readme-svg.config.json"));
+const cfg = loadConfig(root, arg("config", "draw-readme.config.json"));
 const [cmd = "help", ...rest] = process.argv.slice(2);
 
 const rel = (fromFile, repoPath) => {
@@ -166,7 +166,7 @@ function rebuildText(text, file) {
   const crlf = text.includes("\r\n");
   const out = lf(text).replace(REGION, (all, name, optStr) => {
     const body = buildFigure(name, parseOpts(optStr), file);
-    return `<!-- github-readme-svg:${name}${optStr.trimEnd() ? optStr.trimEnd() + " " : " "}-->\n${body}\n<!-- /github-readme-svg -->`;
+    return `<!-- draw-readme:${name}${optStr.trimEnd() ? optStr.trimEnd() + " " : " "}-->\n${body}\n<!-- /draw-readme -->`;
   });
   return crlf ? out.replace(/\n/g, "\r\n") : out;
 }
@@ -286,7 +286,7 @@ function check(file) {
   if (REGION.test(text)) {
     REGION.lastIndex = 0;
     try {
-      if (lf(rebuildText(text, file)) !== lf(text)) errors.push(`${file}: github-readme-svg regions are stale. Run: node picture.mjs rebuild ${file}`);
+      if (lf(rebuildText(text, file)) !== lf(text)) errors.push(`${file}: draw-readme regions are stale. Run: node picture.mjs rebuild ${file}`);
     } catch (e) {
       errors.push(`${file}: ${e.message}`);
     }
