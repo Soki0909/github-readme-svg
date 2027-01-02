@@ -132,7 +132,7 @@ export function widths(W, d, l) {
 // ---------------------------------------------------------------- two READMEs made with the skill, scrolling (parts: shoot-examples.mjs)
 const EXAMPLES = [ // [file, name in the bar, where the page stops, in px of the column]
   ["utatane", "Utatane", [0, 712, 1390, 2955, 4190, 5305]],
-  ["shortcut", "windows-shortcut-manager", [0, 212, 1500, 3490, 4125, 4985]],
+  ["shortcut", "windows-shortcut-manager", [0, 212, 1374, 3258, 3893, 4737]],
 ];
 // A figure of another README, put inside this one: its styles, ids and animation names must stay its own.
 function inline(f, id) {

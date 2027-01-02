@@ -39,7 +39,7 @@ node skills/draw-readme/scripts/preview.mjs --local README.md
 ## Sources
 
 - The Overview figure: `scripts/readme/src/profile/`, the author's profile README shot on github.com (signed out, 2026-12-27) at viewports 390 and 1280 (columns 308 and 846). Shoot the visible part of the page about ten seconds after it opens, once the opening animation is over: a full-length shot, as `preview.mjs` takes, can catch that animation at its start.
-- The two project READMEs: `scripts/readme/src/examples/`, collected from github.com (signed out, 2026-12-27) at viewport 390 with `scripts/readme/shoot-examples.mjs`. Their SVG figures are used as they are, so they stay sharp and keep moving; paragraphs and screenshots are one WebP picture under them. The stops of the scroll are in `EXAMPLES` in `figures.mjs`: look at every stop again after collecting.
+- The two project READMEs: `scripts/readme/src/examples/`, collected from github.com (signed out, 2027-01-02) at viewport 390 with `scripts/readme/shoot-examples.mjs`. Their SVG figures are used as they are, so they stay sharp and keep moving; paragraphs and screenshots are one WebP picture under them. The stops of the scroll are in `EXAMPLES` in `figures.mjs`: look at every stop again after collecting.
 
 ## Decision log
 
