@@ -25,7 +25,7 @@ export function blankFences(text, fill = " ") {
   return text
     .split("\n")
     .map((l) => {
-      const m = l.match(/^(`{3,}|~{3,})/);
+      const m = l.match(/^[ \t]*(`{3,}|~{3,})/);
       if (fence) {
         if (m && m[1][0] === fence[0] && m[1].length >= fence.length) fence = null;
         return " ".repeat(l.length);

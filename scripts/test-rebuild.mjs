@@ -43,6 +43,7 @@ function stops(name, text) {
 fills("empty region", "# a\n", R, "\nend\n");
 fills("mixed line endings", "a\r\nb\nc\r\n", `${O}\r\n${C}`, "\r\n");
 fills("fenced example", "", R, `\n\n${F}md\n${O}\nx\n${C}\n${F}\n`);
+fills("fence inside a list item", `1. a\n\n   ${F}md\n   ${O}\n   x\n   ${C}\n   ${F}\n\n`, R, "\n");
 fills("tilde fence holding backticks", `~~~\n${F}\n${O}\n~~~\n`, R, "\n");
 fills("inline code", `Write \`${O}\` here.\n`, R, "\n");
 fills("four spaces inside <p>", "<p>\n    ", `${O}\n    ${C}`, "\n</p>\n");
@@ -52,6 +53,8 @@ stops("no end at all", `${R}\nmine\n${O}\nmine\n`);
 stops("a link the config does not have", `${O}\n<a href="https://example.com/guide"><picture><img src="assets/readme/title-light.svg" alt="Read the guide"></picture></a>\n${C}\n`);
 writeFileSync(file("R.md"), `${O}\n<picture><img src="assets/readme/title-light.svg" alt="by hand"></picture>\n${C}\n`);
 say(/note .*"by hand"/.test(run("picture.mjs", "rebuild", "R.md").stdout), "a replaced alt text is named");
+writeFileSync(file("R.md"), `<!-- draw-readme:title href=https://a.example -->\n<a href="https://a.example"><picture><img src="a.svg" alt=""></picture></a><a href="https://b.example"><picture><img src="b.svg" alt="x"></picture></a>\n${C}\n`);
+say(/note .*b\.example/.test(run("picture.mjs", "rebuild", "R.md").stdout), "a replaced link is named, at any width");
 stops("end without a start", `mine\n${C}\n`);
 for (const mine of ["mine", "<https://example.com/docs>", '<a href="https://example.com"><img src="title.svg" alt="keep"></a>', "<!-- compare a > b -->", "<!-- note -->", "![a](b.png)", '<picture><img src="a.svg" alt="x"></picture> mine'])
   stops(`between the markers: ${mine}`, `${O}\n${mine}\n${C}\n`);

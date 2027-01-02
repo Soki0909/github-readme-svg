@@ -192,10 +192,11 @@ function rebuildText(text, file, notes = []) {
     // The link and the alt text come from the config. One that somebody wrote into the README by hand is not
     // thrown away: a link the config does not know stops the run, and any other change is named.
     const was = (re, s) => s.match(re)?.[1] ?? "";
-    const [href, newHref] = [r.inside, body].map((s) => was(/<a href="([^"]*)"/, s));
+    const newHref = was(/<a href="([^"]*)"/, body);
+    const hrefs = [...new Set([...r.inside.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]))].filter((h) => h !== newHref);
     const [alt, newAlt] = [r.inside, body].map((s) => was(/\salt="([^"]+)"/, s));
-    if (href && !newHref) throw new Error(`${file}:${text.slice(0, r.index).split("\n").length} the region "${r.name}" links to ${href}, which the config does not have: set figures.${r.name}.href, or delete the link. Nothing was changed.`);
-    if (href && href !== newHref) notes.push(`note  ${file}: "${r.name}" linked to ${href}, now to ${newHref}`);
+    if (hrefs.length && !newHref) throw new Error(`${file}:${text.slice(0, r.index).split("\n").length} the region "${r.name}" links to ${hrefs.join(", ")}, which the config does not have: set figures.${r.name}.href, or delete the link. Nothing was changed.`);
+    for (const href of hrefs) notes.push(`note  ${file}: "${r.name}" linked to ${href}, now to ${newHref}`);
     if (alt && alt !== newAlt) notes.push(`note  ${file}: the alt text of "${r.name}" was "${alt}"; now it is the one in the config`);
     out += `${text.slice(at, r.index)}<!-- draw-readme:${r.name}${opts} -->${eol}${body}${eol}<!-- /draw-readme -->`;
     at = r.end;
